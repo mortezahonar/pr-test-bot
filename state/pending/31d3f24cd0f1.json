@@ -1,0 +1,18 @@
+{
+    "pr": 48877,
+    "is_update": true,
+    "topic_name": "[#48877] - [6.2] اصلاح مقدار JPATH_PLATFORM در پلاگین Compat6",
+    "thread_id": 1986,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Mohsen sadjadii\n\n<a href=\"https://github.com/sadjadii-sadjadii\">sadjadii-sadjadii</a>\n\n‏۷ آذر ۱۴۰۵ — ساعت ۱۸:۳۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این مورد را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/44f7f1b9495138f018827a6356bef75db3ceb7f0\">44f7f1b</a> تست کردم ✅\n\n‏من این مورد را با موفقیت ✅ روی PR <a href=\"https://github.com/joomla/joomla-cms/pull/48877\">#48877</a> تست کردم\n‏تست‌شده با فعال بودن `Behaviour - Compat6` (`plg_behaviour_compat6`) از طریق خروجی گرفتن از `JPATH_PLATFORM` و `JPATH_LIBRARIES` در `templates/cassiopeia/index.php`:\n‏- **قبل از اعمال این PR:** مقدار `JPATH_PLATFORM` به `.../plugins/behaviour/compat6/src/Extension` ترجمه می‌شد.\n‏- **بعد از اعمال این PR:** مقدار `JPATH_PLATFORM` به `.../libraries` ترجمه می‌شود که با `JPATH_LIBRARIES` مطابقت دارد.\n\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48877\">issues.joomla.org/tracker/joomla-cms/48877</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-11-28T15:02:33Z",
+    "warnings": []
+}
