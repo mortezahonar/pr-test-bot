@@ -1,0 +1,18 @@
+{
+    "pr": 48893,
+    "is_update": true,
+    "topic_name": "[#48893] - [6.3] صفحه‌بندی در صفحه‌نمایش‌های کوچک (جایگزین)",
+    "thread_id": 2261,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Mohsen sadjadii\n\n<a href=\"https://github.com/sadjadii-sadjadii\">sadjadii-sadjadii</a>\n\n‏۱۰ آذر ۱۴۰۵ — ساعت ۱۶:۱۸"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این را مجدداً روی یک `6.3-dev` خام **پیش از** اعمال درخواست ادغام (Pull Request) <a href=\"https://github.com/joomla/joomla-cms/pull/48893\">#48893</a> در ابعاد `320x800` روی Cassiopeia تست کردم، و بله — تداخل با `Page 5 of 16` **حتی قبل از این درخواست ادغام (Pull Request) هم وجود داشت** و بسیار بدتر بود:\n‏- **قبل از درخواست ادغام (Pull Request) <a href=\"https://github.com/joomla/joomla-cms/pull/48893\">#48893</a>:** تمام ۱۴ آیتم صفحه‌بندی در یک ردیف تک `497.88px` رندر می‌شوند، به‌طور کامل `Page 5 of 16` را پشت دکمه‌های صفحه می‌پوشانند و باعث ایجاد یک اسکرول‌بار افقی در سطح کل صفحه می‌شوند (`7` برش خورده و `8` تا `»` خارج از صفحه سرریز می‌کنند).\n‏- **بعد از درخواست ادغام (Pull Request) <a href=\"https://github.com/joomla/joomla-cms/pull/48893\">#48893</a>:** اسکرول‌بار افقی در سطح صفحه کاملاً از بین رفته و نوار صفحه‌بندی از `497.88px` به `186.63px` کاهش می‌یابد. تداخل باقی‌ماندهٔ `9.38px` روی `P` در `Page 5 of 16` در ابعاد `320px` ناشی از لایه (Layout) موجود در Cassiopeia است که `.counter` را در همان ردیف افقی قرار می‌دهد، نه از این درخواست ادغام (Pull Request).\n‏بنابراین این مشکل ربطی به درخواست ادغام (Pull Request) <a href=\"https://github.com/joomla/joomla-cms/pull/48893\">#48893</a> ندارد — این درخواست ادغام (Pull Request) یک بهبود واضح است. تغییر نتیجهٔ تست من به **تست با موفقیت انجام شد** ✅.\n\n‏![test-before-PR.png](<a href=\"https://kanaan-holding.com/images/test-before-PR.png\">https://kanaan-holding.com/images/test-before-PR.png</a> \"test-before-PR.png\")\n‏―――――――――――――――――\n‏این کامنت با <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48893\">issues.joomla.org/tracker/joomla-cms/48893</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-01T12:48:46Z",
+    "warnings": []
+}
