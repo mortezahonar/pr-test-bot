@@ -1,0 +1,110 @@
+{
+    "pr": 48178,
+    "is_update": false,
+    "topic_name": "[#48178] - [6.3] جستجوی هوشمند (Smart Search): پیاده‌سازی ترتیب جستجوی فراوانی معکوس سند (Inverse Document Frequency)",
+    "thread_id": null,
+    "actions": [
+        {
+            "kind": "topic",
+            "name": "[#48178] - [6.3] جستجوی هوشمند (Smart Search): پیاده‌سازی ترتیب جستجوی فراوانی معکوس سند (Inverse Document Frequency)"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Hannes Papenberg\n\n<a href=\"https://github.com/Hackwar\">Hackwar</a>\n\n‏۱۰ مرداد ۱۴۰۵ — ساعت ۱۰:۰۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏[6.3] جستجوی هوشمند (Smart Search): پیاده‌سازی ترتیب جستجوی فراوانی معکوس سند (Inverse Document Frequency)\n\n<a href=\"https://issues.joomla.org/tracker/joomla-cms/48178\">https://issues.joomla.org/tracker/joomla-cms/48178</a>\n<a href=\"https://github.com/joomla/joomla-cms/pull/48178\">https://github.com/joomla/joomla-cms/pull/48178</a>\n\n‏- [x] <a href=\"https://developer.joomla.org/generative-ai-policy.html\">سیاست هوش مصنوعی مولد</a> را مطالعه کردم و مشارکت من یا با کمک هوش مصنوعی ایجاد نشده است و یا با <a href=\"https://t.me/Joomla_PR_test/211\">این سیاست</a> و مجوز GNU/GPL نسخه ۲ یا بالاتر سازگار است.\n\n‏### خلاصه تغییرات (Summary of Changes)\n\n‏مرتب‌سازی «مرتبط بودن» (Relevance) در جستجوی هوشمند (Smart Search)، وزن‌های خامی را که در `#__finder_links_terms` ذخیره شده‌اند، با هم جمع می‌کند. این وزن در زمان نمایه‌سازی (index time) از روی فراوانی عبارت، طول عبارت و ضریب زمینه‌ای که عبارت در آن ظاهر شده، محاسبه می‌شود. این وزن هیچ اطلاعاتی درباره اینکه یک عبارت چقدر *کمیاب* است ندارد، بنابراین تطابق با یک کلمه بسیار رایج، دقیقاً به اندازه تطابق با یک کلمه بسیار متمایز ارزش دارد. در نتیجه، در یک کوئری چندکلمه‌ای، کلمات رایج، کلماتی را که واقعاً مشخص می‌کنند کاربر به دنبال چیست، تحت‌الشعاع قرار می‌دهند.\n\n‏این درخواست ادغام (Pull Request)، هر تطابق را با استفاده از فراوانی معکوس سند (IDF) مربوط به آن عبارت، مقیاس‌بندی می‌کند:\n\n‏```\nLN(1 + totalIndexedLinks / ti.links)\n‏```\n\n‏`ti.links` شمارنده لینک برای هر عبارت است که نمایه‌ساز (indexer) از قبل در `#__finder_terms` نگهداری می‌کند، بنابراین **هیچ تغییر در اسکیما و هیچ نمایه‌سازی مجددی (reindex) نیاز نیست** — داده‌های مورد نیاز برای این کار، هم‌اکنون در هر سایت موجود وجود دارد.\n\n‏دو نکته کوچک:\n‏* از `LN()` به جای `LOG()` استفاده شده است، زیرا `LOG()` در PostgreSQL مبنای ۱۰ و در MySQL مبنای *e* است. `LN()` لگاریتم طبیعی در هر دو است.\n‏* عبارت `* 1.0` در نسبت، نقش کلیدی دارد: هر دو عملوند عدد صحیح هستند و PostgreSQL در غیر این صورت تقسیم صحیح انجام داده و نسبت را به ۰ یا ۱ گرد می‌کند.\n\n‏موارد زیر نیز گنجانده شده‌اند:\n\n‏* یک تست سیستم جدید Cypress با نام `tests/System/integration/site/components/com_finder/Relevance.cy.js` که مجموعه‌ای کوچک از مقالات با توزیع کنترل‌شده عبارات ایجاد کرده و ترتیب حاصل را تأیید می‌کند.\n‏* نام فایل `tests/System/integration/site/components/com_finder/Search.js` به `Search.cy.js` تغییر یافت. الگوی `specPattern` در `cypress.config.dist.mjs` فقط فایل‌های `*.cy.{js,jsx,ts,tsx}` را مطابقت می‌دهد، بنابراین آن تستِ موجودِ جستجوی هوشمند، هرگز واقعاً اجرا نشده بود.\n\n‏در حین پیاده‌سازی و تست این مورد، مشخص شد که باگ‌های دیگری در سیستم وجود دارد که در آن شمارنده در جدول عبارات، پس از حذف به‌درستی به‌روزرسانی نمی‌شود. با این حال، این موضوع خارج از محدوده این درخواست ادغام (Pull Request) است و در یک درخواست ادغام دیگر اصلاح خواهد شد. تغییرات دیگری نیز برای جستجوی هوشمند برنامه‌ریزی شده است که بر نتایج نمایه‌سازی تأثیر می‌گذارد، اما باز هم، آن‌ها خارج از محدوده این درخواست ادغام هستند و باید کمی منتظر بمانند.\n\n‏### دستورالعمل تست\n\n‏۱. مجموعه‌ای از مقالات ایجاد کنید به‌طوری که یک کلمه در سراسر سایت رایج و کلمه دیگری کمیاب باشد. برای مثال:\n‏   * حدود ۱۲ مقاله که هر کدام شامل کلمه `zorbex` برای یک بار باشند.\n‏   * یک مقاله «Decoy» شامل ۵ بار `zorbex` و ۱ بار `quilon`.\n‏   * یک مقاله «Target» شامل ۱ بار `zorbex` و ۴ بار `quilon`.\n‏۲. در سایت، عبارت `zorbex quilon` را جستجو کرده و ترتیب را روی «مرتبط بودن» (Relevance) تنظیم کنید.\n‏۳. سپس فقط `zorbex` را جستجو کرده و دوباره ترتیب را بررسی کنید.\n\n‏به‌عنوان جایگزین، تست سیستم جدید را اجرا کنید:\n‏`npx cypress run --spec tests/System/integration/site/components/com_finder/Relevance.cy.js`\n\n‏### نتیجه واقعی پیش از اعمال این درخواست ادغام (Pull Request)\n\n‏جستجوی `zorbex quilon` مقاله «Decoy» را بالاتر از «Target» قرار می‌دهد. این مقاله در مجموع شش کلمه منطبق در برابر پنج کلمه هدف دارد، و از آنجا که هر تطابق صرف‌نظر از میزان رایج بودن عبارتش ارزش یکسانی دارد، تعداد خام بیشتر برنده می‌شود — حتی با اینکه همه تطابق‌های «Decoy» به‌جز یکی، مربوط به کلمه‌ای است که در همه جای سایت ظاهر شده و هیچ اطلاعاتی به شما نمی‌دهد.\n\n‏### نتیجه مورد انتظار پس از اعمال این درخواست ادغام (Pull Request)\n\n‏جستجوی `zorbex quilon` مقاله «Target» را بالاتر از «Decoy» قرار می‌دهد. تطابق‌های آن در عبارت کمیاب متمرکز شده است، که همان عبارتی است که آن را از بقیه مجموعه متمایز می‌کند.\n\n‏جستجوی `zorbex` به‌تنهایی بدون تغییر باقی می‌ماند: یک کوئری تک‌عبارتی، یک ضریب یکسان را برای هر تطابق اعمال می‌کند، بنابراین مرتب‌سازی بر اساس فراوانی ساده همچنان اعمال شده و «Decoy» همچنان در اول است.\n\n<b>پیوند به مستندات</b>\n\n‏لطفاً انتخاب کنید:\n\n‏- [ ] پیوند مستندات برای guide.joomla.org:\n\n‏- [x] نیازی به تغییر مستندات برای guide.joomla.org نیست\n\n‏- [ ] پیوند Pull Request برای manual.joomla.org:\n\n‏- [x] نیازی به تغییر مستندات برای manual.joomla.org نیست"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «PR-6.2-dev» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «Unit/System Tests» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۴ شهریور ۱۴۰۵ — ساعت ۱۸:۳۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/444961154e9d8982aff1350a0a5904cf18c5e055\">4449611</a> تست کردم.\n\n‏قصد ندارم وانمود کنم که متوجه آن شده‌ام، اما می‌توانم نتایج قبل و بعد را تأیید کنم.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48178\">issues.joomla.org/tracker/joomla-cms/48178</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Heiko Lübbe\n\n<a href=\"https://github.com/muhme\">muhme</a>\n\n‏۱۰ مهر ۱۴۰۵ — ساعت ۱۸:۵۸"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این مورد 🔴 را روی <a href=\"https://github.com/joomla/joomla-cms/commit/444961154e9d8982aff1350a0a5904cf18c5e055\">4449611</a> با نتیجه ناموفق تست کردم.\n\n‏تست را با System Test شروع کردم، اما متأسفانه این تست برای من به‌صورت محلی و همچنین در CI با خطا مواجه می‌شود:\n‏```\nAnother category with the same parent category has the same alias.\n\n‏```\n‏حتی اجرای این System Test پس از `install/Installation.cy.js` (نصب تازه جوملا)\n\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48178\">issues.joomla.org/tracker/joomla-cms/48178</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏عنوان از «[6.2] Smart Search: Implement inverse document frequency search order» به «[6.3] Smart Search: Implement inverse document frequency search order» تغییر کرد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «PR-6.3-dev» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏ارجاع به: Overview of open Smart Search pull requests (<a href=\"https://github.com/joomla/joomla-cms/issues/48983\">https://github.com/joomla/joomla-cms/issues/48983</a>)"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «PR-6.2-dev» توسط <a href=\"https://github.com/exlemor\">exlemor</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۱۰ آذر ۱۴۰۵ — ساعت ۰۸:۲۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این مورد را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/9f5f0c885b56388d946f756c61f7e9b56db2fc27\">9f5f0c8</a> تست کردم ✅\n\n‏من توانستم این PR را با موفقیت تست کنم و نتایج قبل (BEFORE) و بعد (AFTER) را تأیید کنم. متشکرم <a href=\"https://github.com/Hackwar\">@Hackwar</a>!\n\n‏تست cypress را اجرا نکردم، چون نمی‌دانم با تنظیمات فعلی‌ام چطور باید این کار را انجام دهم.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48178\">issues.joomla.org/tracker/joomla-cms/48178</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Heiko Lübbe\n\n<a href=\"https://github.com/muhme\">muhme</a>\n\n‏۱۰ آذر ۱۴۰۵ — ساعت ۱۷:۱۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏> تست‌های Cypress را اجرا نکردم چون نمی‌دانم با تنظیمات فعلی‌ام چطور باید این کار را انجام دهم.\n\n<a href=\"https://github.com/exlemor\">@exlemor</a> در <a href=\"https://github.com/joomla/joomla-cms/tree/6.2-dev/tests/System\">تست‌های سیستم جوملا (Joomla System Tests)</a> برای این PR مستند شده است:\n‏```\nnpx cypress run --spec 'tests/System/integration/site/components/com_finder/*.cy.js'\n‏```"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Heiko Lübbe\n\n<a href=\"https://github.com/muhme\">muhme</a>\n\n‏۱۰ آذر ۱۴۰۵ — ساعت ۱۷:۲۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این مورد را در <a href=\"https://github.com/joomla/joomla-cms/commit/9f5f0c885b56388d946f756c61f7e9b56db2fc27\">9f5f0c8</a> با موفقیت تست نکردم 🔴\n\n‏تست‌شده با JBT روی شاخه 6.3-dev با PHP 8.5\n‏* مقالات را طبق دستورالعمل تست ایجاد کردم\n‏* قبل از اعمال شرط، جستجو برای <a href=\"https://localhost:7163/index.php?option=com_finder&amp;view=search&amp;q=zorbex+quilon\">zorbex quilon</a>، «Decoy» را بالاتر از «Target» قرار می‌دهد.\n‏* درخواست ادغام (Pull Request) را با دستور `gh pr checkout 48178` اعمال کردم\n‏  * ✅ «Target» قبل از «Decoy» نمایش داده می‌شود\n‏  * ❌ تست سیستم `Relevance.cy.js` با خطای زیر شکست می‌خورد:\n‏    * `400: Bad Request` `Save failed with the following error: Another category with the same parent category has the same alias.`\n\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48178\">issues.joomla.org/tracker/joomla-cms/48178</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۱۰ آذر ۱۴۰۵ — ساعت ۱۷:۲۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏> > تست‌های Cypress را اجرا نکردم چون نمی‌دانم با تنظیمات فعلی‌ام چطور باید این کار را انجام دهم.\n‏> \n‏> <a href=\"https://github.com/exlemor\">@exlemor</a> در <a href=\"https://github.com/joomla/joomla-cms/tree/6.2-dev/tests/System\">تست‌های سیستم جوملا (Joomla System Tests)</a> مستند شده است، برای این PR:\n‏> \n‏> ```\n‏> npx cypress run --spec 'tests/System/integration/site/components/com_finder/*.cy.js'\n‏> ```\n\n‏( من هنوز چنین تنظیماتی ندارم که بتوانم این کار را انجام دهم )."
+        },
+        {
+            "kind": "message",
+            "text": "Mohsen sadjadii\n\n<a href=\"https://github.com/sadjadii-sadjadii\">sadjadii-sadjadii</a>\n\n‏۱۲ آذر ۱۴۰۵ — ساعت ۰۹:۴۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این مورد را با موفقیت در ✅ روی <a href=\"https://github.com/joomla/joomla-cms/commit/9f5f0c885b56388d946f756c61f7e9b56db2fc27\">9f5f0c8</a> تست کردم.\n\n‏من این مورد را ✅ با موفقیت در PR <a href=\"https://github.com/joomla/joomla-cms/pull/48178\">#48178</a> تست کردم.\n\n‏تست‌شده روی `6.3-dev` با ۱۲ مقاله پرکننده (filler) که شامل `zorbex` (یک‌بار)، `Decoy` (`zorbex` ×5، `quilon` ×1) و `Target` (`zorbex` ×1، `quilon` ×4) بودند، که از طریق `php cli/joomla.php finder:index` نمایه‌سازی شدند:\n\n‏- **پیش از اعمال PR:**\n‏  - جستجوی `zorbex quilon` (مرتبط بودن): `Decoy` در رتبه اول، `Target` در رتبه دوم قرار گرفت.\n‏  - جستجوی `zorbex`: `Decoy` در رتبه اول قرار گرفت.\n‏- **پس از اعمال PR (بدون نمایه‌سازی مجدد):**\n‏  - جستجوی `zorbex quilon` (مرتبط بودن): `Target` اکنون در رتبه اول و بالاتر از `Decoy` قرار می‌گیرد.\n‏  - جستجوی `zorbex`: `Decoy` همچنان در رتبه اول قرار دارد (`Zorbex Filler 1..4` بعد از آن)، همان‌طور که انتظار می‌رفت تغییری نکرد.\n\n‏دستور `php -l` روی `components/com_finder/src/Model/SearchModel.php` بدون هیچ خطای نحوی (syntax error) با موفقیت اجرا شد.\n‏―――――――――――――――――\n‏این نظر با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48178\">issues.joomla.org/tracker/joomla-cms/48178</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Hannes Papenberg\n\n<a href=\"https://github.com/Hackwar\">Hackwar</a>\n\n‏۱۳ آذر ۱۴۰۵ — ساعت ۰۰:۰۱"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/muhme\">@muhme</a> حق با شما بود، تست‌ها یک باگ داشتند. آن را برطرف کردم. لطفاً دوباره تست کنید؟"
+        }
+    ],
+    "last_item_at": "2026-12-03T20:31:47Z",
+    "warnings": []
+}
