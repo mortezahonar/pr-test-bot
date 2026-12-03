@@ -1,0 +1,38 @@
+{
+    "pr": 48943,
+    "is_update": true,
+    "topic_name": "[#48943] - [6.3] گنجاندن فایل‌های RTL بوت‌استرپ (Bootstrap) در media/vendor",
+    "thread_id": 2286,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏ادغام شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏بسته شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «RTC» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۱۱ آذر ۱۴۰۵ — ساعت ۲۳:۱۲"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/brianteeman\">@brianteeman</a> از PR شما سپاسگزارم و از <a href=\"https://github.com/exlemor\">@exlemor</a> <a href=\"https://github.com/sadjadii-sadjadii\">@sadjadii-sadjadii</a> بابت تست کردن آن متشکرم."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱۲ آذر ۱۴۰۵ — ساعت ۰۰:۳۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏خواهش می‌کنم."
+        }
+    ],
+    "last_item_at": "2026-12-02T21:07:43Z",
+    "warnings": []
+}
