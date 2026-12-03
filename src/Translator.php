@@ -193,6 +193,12 @@ final class Translator
             return $this->atom('emoji', ['text' => '✅']);
         }, $s) ?? $s;
 
+        // GitHub stores a failed test status as this shortcode, while its web UI renders 🔴.
+        // Protect it so the translator cannot rewrite it.
+        $s = preg_replace_callback('/:red_circle:/', function (): string {
+            return $this->atom('emoji', ['text' => '🔴']);
+        }, $s) ?? $s;
+
         // mentions
         $s = preg_replace_callback('#@([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))#', function (array $m): string {
             return $this->atom('mention', ['login' => $m[1]]);
