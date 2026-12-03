@@ -101,6 +101,80 @@ final class PrService
         ];
     }
 
+    /** @param array{type:string,number:int,url:string,key:string} $target */
+    public function planTarget(array $target): array
+    {
+        $type = $target['type'];
+        $number = (int) $target['number'];
+        $item = $type === 'issue' ? $this->github->issue($number) : $this->github->discussion($number);
+
+        if ($type === 'issue' && isset($item['pull_request'])) {
+            throw new RuntimeException('The supplied issue URL is a pull request URL.');
+        }
+
+        $author = $type === 'discussion'
+            ? (string) ($item['author']['login'] ?? '')
+            : (string) ($item['user']['login'] ?? '');
+        $createdAt = $type === 'discussion'
+            ? (string) ($item['createdAt'] ?? '')
+            : (string) ($item['created_at'] ?? '');
+        $title = (string) ($item['title'] ?? '');
+
+        if ($title === '' || $author === '') {
+            throw new RuntimeException(ucfirst($type) . ' #' . $number . ' response is incomplete.');
+        }
+
+        $topicName = $this->targetTopicName($type, $number, $title);
+        $association = $type === 'discussion'
+            ? (string) ($item['authorAssociation'] ?? 'NONE')
+            : (string) ($item['author_association'] ?? 'NONE');
+        $actions = [
+            ['kind' => 'topic', 'name' => $topicName],
+            ['kind' => 'message', 'text' => $this->header($author, $association, $createdAt)],
+        ];
+        $body = $this->translator->translateBody((string) ($item['body'] ?? ''));
+        $actions[] = ['kind' => 'message', 'text' => Persian::rtl(
+            $this->translator->translateTitle($title) . "\n\n"
+            . '<a href="' . $target['url'] . '">' . $target['url'] . '</a>' . "\n\n" . $body
+        )];
+
+        $comments = $type === 'discussion'
+            ? (array) (($item['comments']['nodes'] ?? []))
+            : $this->github->issueComments($number);
+
+        foreach ($comments as $comment) {
+            $commentAuthor = $type === 'discussion'
+                ? (string) ($comment['author']['login'] ?? '')
+                : (string) ($comment['user']['login'] ?? '');
+            $commentBody = (string) ($comment['body'] ?? '');
+
+            if ($commentAuthor === '' || $commentBody === '') {
+                continue;
+            }
+
+            $actions = array_merge($actions, $this->itemActions([
+                'type'               => 'comment',
+                'created_at'         => $type === 'discussion' ? (string) ($comment['createdAt'] ?? '') : (string) ($comment['created_at'] ?? ''),
+                'login'              => $commentAuthor,
+                'author_association' => $type === 'discussion' ? (string) ($comment['authorAssociation'] ?? 'NONE') : (string) ($comment['author_association'] ?? 'NONE'),
+                'body'               => $commentBody,
+            ]));
+        }
+
+        return [
+            'pr'           => $number,
+            'source_type'  => $type,
+            'source_url'   => $target['url'],
+            'topic_key'    => $target['key'],
+            'is_update'    => false,
+            'topic_name'   => $topicName,
+            'thread_id'    => null,
+            'actions'      => $actions,
+            'last_item_at' => $createdAt,
+            'warnings'     => [],
+        ];
+    }
+
     private function initialLinks(int $pr): string
     {
         $trackerUrl = 'https://issues.joomla.org/tracker/joomla-cms/' . $pr;
@@ -108,6 +182,14 @@ final class PrService
 
         return '<a href="' . $trackerUrl . '">' . $trackerUrl . '</a>' . "\n"
             . '<a href="' . $githubUrl . '">' . $githubUrl . '</a>';
+    }
+
+    private function targetTopicName(string $type, int $number, string $rawTitle): string
+    {
+        $translated = $this->translator->translateTitle($rawTitle);
+        $label = $type === 'discussion' ? 'بحث' : 'ایشو';
+
+        return '[' . $label . ' #' . $number . '] - ' . trim($translated);
     }
 
     private function conversationItems(int $pr, ?string $after): array

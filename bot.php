@@ -283,6 +283,22 @@ function handleUpdate(array $update): void
     // stray trailing characters.
     $command = rtrim($text, "/ \t");
 
+    $target = GitHub::parseTargetUrl($command);
+
+    if ($target !== null && $target['type'] === 'pr') {
+        $store->clearAwaiting((string) $userId);
+        askAbout((int) $target['number'], $store->topicExists((int) $target['number']));
+
+        return;
+    }
+
+    if ($target !== null) {
+        $store->clearAwaiting((string) $userId);
+        runTarget($target);
+
+        return;
+    }
+
     $awaiting = $store->getAwaiting((string) $userId);
     $pr = 0;
     $isUpdate = false;
@@ -368,9 +384,9 @@ function askAbout(int $pr, bool $hasTopic): void
 function menuText(): string
 {
     return Persian::rtl(
-        'ربات ترجمهٔ PRهای جوملا' . "\n\n"
-        . 'کامنت‌های هر PR را به فارسی ترجمه می‌کند و در تاپیک همان PR می‌گذارد.' . "\n"
-        . 'برای شروع، شمارهٔ PR را بفرست.'
+        'ربات ترجمهٔ PR، issue و discussion جوملا' . "\n\n"
+        . 'لینک کامل مورد را بفرست تا نوع آن خودکار تشخیص داده و به فارسی ترجمه شود.' . "\n"
+        . 'نمونه: https://github.com/joomla/joomla-cms/issues/123'
     );
 }
 
@@ -431,6 +447,37 @@ function runPlan(int $pr, bool $isUpdate): void
     ), null, $keyboard);
 }
 
+/** @param array{type:string,number:int,url:string,key:string} $target */
+function runTarget(array $target): void
+{
+    global $telegram, $service, $store, $chatId, $log;
+
+    $label = $target['type'] === 'discussion' ? 'دیسکاشن' : 'ایشو';
+    $number = (int) $target['number'];
+    $status = $telegram->sendMessage($chatId, Persian::rtl('در حال آماده‌سازی ' . $label . ' #' . $number . ' ...'));
+
+    try {
+        $job = $service->planTarget($target);
+    } catch (Throwable $e) {
+        $log('target plan error: ' . get_class($e) . ': ' . $e->getMessage());
+        $telegram->editMessageText($chatId, $status['message_id'], Persian::rtl('خطا: ' . $e->getMessage()));
+
+        return;
+    }
+
+    $jobId = bin2hex(random_bytes(6));
+    $store->savePending($jobId, $job);
+    $telegram->editMessageText($chatId, $status['message_id'], buildPreview($job));
+    $telegram->sendMessage($chatId, Persian::rtl(
+        'تأیید می‌کنی؟' . "\n" . $label . ' #' . $number
+    ), null, [
+        'inline_keyboard' => [[
+            ['text' => '✅ تأیید و ارسال', 'callback_data' => 'approve:' . $jobId],
+            ['text' => 'لغو', 'callback_data' => 'cancel:' . $jobId],
+        ]],
+    ]);
+}
+
 function answerCallback(string $callbackId, string $text): void
 {
     global $telegram, $log;
@@ -474,9 +521,11 @@ function buildPreview(array $job): string
     $counts = PrJobExecutor::previewCounts($job['actions']);
     $count = $counts['messages'];
     $photos = $counts['photos'];
+    $type = (string) ($job['source_type'] ?? 'pr');
+    $label = $type === 'discussion' ? 'دیسکاشن' : ($type === 'issue' ? 'ایشو' : 'PR');
 
     $lines = [
-        'پیش‌نمایش #' . $job['pr'] . ($job['is_update'] ? ' (آپدیت)' : ' (تاپیک جدید)'),
+        'پیش‌نمایش ' . $label . ' #' . $job['pr'] . ($job['is_update'] ? ' (آپدیت)' : ' (تاپیک جدید)'),
         '',
         'عنوان تاپیک: ' . $job['topic_name'],
         'تعداد پیام: ' . $count,

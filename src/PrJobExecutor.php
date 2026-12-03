@@ -97,14 +97,22 @@ final class PrJobExecutor
                     $this->store->updateLastCommentAt((int) $job['pr'], (string) $job['last_item_at']);
                 }
             } else {
-                $this->store->saveTopic((int) $job['pr'], [
+                $topic = [
                     'thread_id'       => $threadId,
                     'topic'           => (string) ($job['topic_name'] ?? ''),
-                    'tracker'         => 'https://issues.joomla.org/tracker/joomla-cms/' . (int) $job['pr'],
-                    'github'          => 'https://github.com/joomla/joomla-cms/pull/' . (int) $job['pr'],
+                    'source_type'     => (string) ($job['source_type'] ?? 'pr'),
+                    'source_url'      => (string) ($job['source_url'] ?? ''),
                     'last_comment_at' => (string) ($job['last_item_at'] ?? ''),
                     'created_at'      => gmdate('Y-m-d\TH:i:s\Z'),
-                ]);
+                ];
+
+                if (isset($job['topic_key'])) {
+                    $this->store->saveTypedTopic((string) $job['topic_key'], $topic);
+                } else {
+                    $topic['tracker'] = 'https://issues.joomla.org/tracker/joomla-cms/' . (int) $job['pr'];
+                    $topic['github'] = 'https://github.com/joomla/joomla-cms/pull/' . (int) $job['pr'];
+                    $this->store->saveTopic((int) $job['pr'], $topic);
+                }
             }
 
             $job['state_saved'] = true;

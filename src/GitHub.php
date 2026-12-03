@@ -54,6 +54,82 @@ final class GitHub
         return $this->paginate('/repos/' . self::REPO . '/pulls/' . $number);
     }
 
+    /** @return array{type:string,number:int,url:string,key:string}|null */
+    public static function parseTargetUrl(string $url): ?array
+    {
+        $parts = parse_url(trim($url));
+
+        if (($parts['scheme'] ?? '') !== 'https' || strtolower((string) ($parts['host'] ?? '')) !== 'github.com') {
+            return null;
+        }
+
+        $segments = explode('/', trim((string) ($parts['path'] ?? ''), '/'));
+
+        if (count($segments) !== 4 || strtolower($segments[0]) !== 'joomla' || strtolower($segments[1]) !== 'joomla-cms') {
+            return null;
+        }
+
+        $type = match (strtolower($segments[2])) {
+            'pull' => 'pr',
+            'issues' => 'issue',
+            'discussions' => 'discussion',
+            default => null,
+        };
+        $number = ctype_digit($segments[3]) ? (int) $segments[3] : 0;
+
+        if ($type === null || $number < 1 || $number > 99999999) {
+            return null;
+        }
+
+        return [
+            'type'   => $type,
+            'number' => $number,
+            'url'    => 'https://github.com/joomla/joomla-cms/' . $segments[2] . '/' . $number,
+            'key'    => $type . '-' . $number,
+        ];
+    }
+
+    public function issue(int $number): array
+    {
+        return $this->paginate('/repos/' . self::REPO . '/issues/' . $number);
+    }
+
+    public function discussion(int $number): array
+    {
+        $query = <<<'GRAPHQL'
+query ($number: Int!) {
+  repository(owner: "joomla", name: "joomla-cms") {
+    discussion(number: $number) {
+      number
+      url
+      title
+      body
+      createdAt
+      author { login }
+      comments(first: 100) {
+        nodes {
+          body
+          createdAt
+          author { login }
+          authorAssociation
+          url
+        }
+      }
+    }
+  }
+}
+GRAPHQL;
+
+        $json = $this->graphql($query, ['number' => $number]);
+        $discussion = $json['data']['repository']['discussion'] ?? null;
+
+        if (!is_array($discussion)) {
+            throw new RuntimeException('GitHub discussion #' . $number . ' not found.');
+        }
+
+        return $discussion;
+    }
+
     /**
      * Resolve a numeric GitHub reference to its canonical issue or PR URL.
      */
@@ -122,5 +198,30 @@ final class GitHub
         }
 
         return $res;
+    }
+
+    private function graphql(string $query, array $variables): array
+    {
+        $headers = [
+            'Accept'               => 'application/vnd.github+json',
+            'Content-Type'         => 'application/json',
+            'X-GitHub-Api-Version' => '2022-11-28',
+            'User-Agent'           => 'joomla-pr-test-bot',
+        ];
+
+        if ($this->token !== '') {
+            $headers['Authorization'] = 'Bearer ' . $this->token;
+        }
+
+        $res = Http::json('POST', 'https://api.github.com/graphql', $headers, [
+            'query'     => $query,
+            'variables' => $variables,
+        ]);
+
+        if ($res['status'] >= 400 || !is_array($res['json']) || isset($res['json']['errors'])) {
+            throw new RuntimeException('GitHub Discussions API request failed.');
+        }
+
+        return $res['json'];
     }
 }

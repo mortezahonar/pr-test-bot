@@ -26,6 +26,15 @@ final class Store
         return $this->topicsDir . '/' . $pr . '.json';
     }
 
+    public function typedTopicPath(string $key): string
+    {
+        if (!preg_match('#^[a-z]+-[0-9]+$#', $key)) {
+            throw new InvalidArgumentException('Invalid topic key.');
+        }
+
+        return $this->topicsDir . '/' . $key . '.json';
+    }
+
     public function topicExists(int $pr): bool
     {
         return is_file($this->topicPath($pr));
@@ -64,6 +73,12 @@ final class Store
         }
 
         $this->writeJson($path, [(string) $pr => $topic]);
+    }
+
+    public function saveTypedTopic(string $key, array $topic): void
+    {
+        $path = $this->typedTopicPath($key);
+        $this->writeJson($path, [$key => $topic]);
     }
 
     public function updateLastCommentAt(int $pr, string $iso): void
