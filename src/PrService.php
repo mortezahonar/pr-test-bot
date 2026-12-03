@@ -62,9 +62,8 @@ final class PrService
                 (string) ($pull['created_at'] ?? '')
             )];
 
-            $trackerUrl = 'https://issues.joomla.org/tracker/joomla-cms/' . $pr;
             $title = $this->translator->translateTitle((string) $pull['title']);
-            $link = '<a href="' . $trackerUrl . '">' . $trackerUrl . '</a>';
+            $link = $this->initialLinks($pr);
             $body = $this->translator->translateBody((string) ($pull['body'] ?? ''));
 
             $actions[] = ['kind' => 'message', 'text' => Persian::rtl($title . "\n\n" . $link . "\n\n" . $body)];
@@ -100,6 +99,15 @@ final class PrService
             'last_item_at' => $newest,
             'warnings'     => $warnings,
         ];
+    }
+
+    private function initialLinks(int $pr): string
+    {
+        $trackerUrl = 'https://issues.joomla.org/tracker/joomla-cms/' . $pr;
+        $githubUrl = 'https://github.com/joomla/joomla-cms/pull/' . $pr;
+
+        return '<a href="' . $trackerUrl . '">' . $trackerUrl . '</a>' . "\n"
+            . '<a href="' . $githubUrl . '">' . $githubUrl . '</a>';
     }
 
     private function conversationItems(int $pr, ?string $after): array
