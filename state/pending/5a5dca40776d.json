@@ -1,0 +1,30 @@
+{
+    "pr": 48772,
+    "is_update": true,
+    "topic_name": "[#48772] - [6.3] استفاده از bdi به‌جای unicode ltr",
+    "thread_id": 1569,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏عضو: Krishna Gandhi\n\n<a href=\"https://github.com/krishnagandhicode\">krishnagandhicode</a>\n\n‏۱۴ آذر ۱۴۰۵ — ساعت ۱۶:۵۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/90e3692fd9db4243cbb1b00fe53e8c7de541409c\">90e3692</a> تست کردم\n‏―――――――――――――――――\n‏این دیدگاه با <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48772\">issues.joomla.org/tracker/joomla-cms/48772</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «RTC» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Krishna Gandhi\n\n<a href=\"https://github.com/krishnagandhicode\">krishnagandhicode</a>\n\n‏۱۴ آذر ۱۴۰۵ — ساعت ۱۶:۵۵"
+        },
+        {
+            "kind": "message",
+            "text": "RTC\n‏―――――――――――――――――\n‏این دیدگاه توسط <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48772\">issues.joomla.org/tracker/joomla-cms/48772</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-05T13:25:55Z",
+    "warnings": []
+}
