@@ -137,6 +137,7 @@ final class PrService
             $this->translator->translateTitle($title) . "\n\n"
             . '<a href="' . $target['url'] . '">' . $target['url'] . '</a>' . "\n\n" . $body
         )];
+        $this->collectImages($actions, (string) ($item['body'] ?? ''));
 
         $comments = $type === 'discussion'
             ? (array) (($item['comments']['nodes'] ?? []))
