@@ -64,11 +64,10 @@ final class PrService
 
             $title = $this->translator->translateTitle((string) $pull['title']);
             $link = $this->initialLinks($pr);
-            $body = $this->translator->translateBody((string) ($pull['body'] ?? ''));
-
-            $actions[] = ['kind' => 'message', 'text' => Persian::rtl($title . "\n\n" . $link . "\n\n" . $body)];
-
-            $this->collectImages($actions, (string) ($pull['body'] ?? ''));
+            $actions = array_merge($actions, $this->bodyActions(
+                (string) ($pull['body'] ?? ''),
+                $title . "\n\n" . $link . "\n\n"
+            ));
             $newest = (string) ($pull['created_at'] ?? '');
         }
 
@@ -132,12 +131,11 @@ final class PrService
             ['kind' => 'topic', 'name' => $topicName],
             ['kind' => 'message', 'text' => $this->header($author, $association, $createdAt)],
         ];
-        $body = $this->translator->translateBody((string) ($item['body'] ?? ''));
-        $actions[] = ['kind' => 'message', 'text' => Persian::rtl(
+        $actions = array_merge($actions, $this->bodyActions(
+            (string) ($item['body'] ?? ''),
             $this->translator->translateTitle($title) . "\n\n"
-            . '<a href="' . $target['url'] . '">' . $target['url'] . '</a>' . "\n\n" . $body
-        )];
-        $this->collectImages($actions, (string) ($item['body'] ?? ''));
+            . '<a href="' . $target['url'] . '">' . $target['url'] . '</a>' . "\n\n"
+        ));
 
         $comments = $type === 'discussion'
             ? (array) (($item['comments']['nodes'] ?? []))
@@ -278,11 +276,16 @@ final class PrService
             $prefix = Persian::rtl($state) . "\n\n";
         }
 
-        $segments = $this->segments($item['body']);
+        return array_merge($actions, $this->bodyActions($item['body'], $prefix));
+    }
+
+    private function bodyActions(string $body, string $prefix = ''): array
+    {
+        $actions = [];
         $buffer = $prefix;
         $lastLine = '';
 
-        foreach ($segments as $segment) {
+        foreach ($this->segments($body) as $segment) {
             if ($segment['type'] === 'text') {
                 $translated = $this->translator->translateBody($segment['html']);
 
@@ -314,18 +317,6 @@ final class PrService
         }
 
         return $actions;
-    }
-
-    private function collectImages(array &$actions, string $body): void
-    {
-        foreach ($this->segments($body) as $segment) {
-            if ($segment['type'] !== 'img') {
-                continue;
-            }
-
-            $caption = $segment['alt'] !== '' ? $this->translator->translateTitle($segment['alt']) : null;
-            $actions[] = ['kind' => 'photo', 'url' => $segment['src'], 'caption' => $caption === null ? null : Persian::rtl($caption)];
-        }
     }
 
     private function segments(string $body): array
