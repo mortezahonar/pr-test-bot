@@ -1,0 +1,18 @@
+{
+    "pr": 49021,
+    "is_update": true,
+    "topic_name": "[#49021] - [6.3] افزودن اکشن ایمیل آزمایشی برای قالب‌های ایمیل",
+    "thread_id": 2763,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۱۵ آذر ۱۴۰۵ — ساعت ۰۶:۳۹"
+        },
+        {
+            "kind": "message",
+            "text": "‏سلام <a href=\"https://github.com/brianteeman\">@brianteeman</a>، ایدهٔ خوبی است...\n\n‏من ایمیل تست را دریافت کردم اما...\n\n‏موضوع: ایمیل تست از {SITENAME}\n\n‏کاربر: J! 6.3 dev\n‏به Emmanuel.\n\n‏این یک ایمیل تست است که با استفاده از \"{METHOD}\" ارسال شده است. تنظیمات ایمیل شما درست است!\n\n‏آیا عادی است که {SITENAME} و {METHOD} با نام سایت و SMTP یا PHP Mail یا Sendmail جایگزین نشده‌اند؟\n\n‏با تشکر."
+        }
+    ],
+    "last_item_at": "2026-12-06T03:09:29Z",
+    "warnings": []
+}
