@@ -1,0 +1,18 @@
+{
+    "pr": 49025,
+    "is_update": true,
+    "topic_name": "[#49025] - [6.3] شفاف‌سازی پیام تست ایمیل",
+    "thread_id": 2863,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۱۶ آذر ۱۴۰۵ — ساعت ۰۸:۵۸"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این مورد ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/bd39174e884a70896379d6ed68c6782c3dccf794\">bd39174</a> تست کردم\n\n‏من توانستم این مورد را با موفقیت تست کنم. با تشکر <a href=\"https://github.com/brianteeman\">@brianteeman</a>.\n\n‏_تنها_ نگرانی، طول پیام به زبان انگلیسی برای زبان‌هایی است که 30%-40% طولانی‌تر هستند؛ آیا این خیلی طولانی نخواهد شد؟\n\n‏(همچنین هنگام خواندن، مشخص نیست که مشکل کجا باید برطرف شود؛ آیا نمی‌توانستیم قالب تنظیمات سراسری (Global Configuration): ایمیل تست را به <a href=\"https://www.domain.com/_j63dev/administrator/index.php?option=com_mails&amp;task=template.edit&amp;template_id=com_config.test_mail&amp;language=en-GB\">https://www.domain.com/_j63dev/administrator/index.php?option=com_mails&amp;task=template.edit&amp;template_id=com_config.test_mail&amp;language=en-GB</a> لینک دهیم (آن را قابل کلیک کنیم)؛ چیزی شبیه به این خواهد بود:\n\n‏امکان ارسال ایمیل تست با استفاده از تنظیمات ایمیل پیکربندی‌شده در [قالب تنظیمات سراسری (Global Configuration): ایمیل تست](./administrator/index.php?option=com_mails&task=template.edit&template_id=com_config.test_mail&language=en-GB \"قالب تنظیمات سراسری (Global Configuration): ایمیل تست\") وجود نداشت. تنظیمات ایمیل در تنظیمات سراسری (Global Configuration) استفاده نشدند.\n‏―――――――――――――――――\n‏این کامنت با <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">issues.joomla.org/tracker/joomla-cms/49025</a> ایجاد شد."
+        }
+    ],
+    "last_item_at": "2026-12-07T05:28:53Z",
+    "warnings": []
+}
