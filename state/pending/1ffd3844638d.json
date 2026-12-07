@@ -1,0 +1,48 @@
+{
+    "pr": 49025,
+    "is_update": true,
+    "topic_name": "[#49025] - [6.3] شفاف‌سازی پیام تست ایمیل",
+    "thread_id": 2863,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱۶ آذر ۱۴۰۵ — ساعت ۱۲:۴۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏رشته‌های زبان به‌روزرسانی شدند - کوتاه‌تر و همراه با لینک"
+        },
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۱۶ آذر ۱۴۰۵ — ساعت ۱۵:۵۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این مورد را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/c8d8854e4a5fc1b68735e696beb3d075b716d36e\">c8d8854</a> تست کردم ✅\n\n‏سلام <a href=\"https://github.com/brianteeman\">@brianteeman</a>، از به‌روزرسانی شما متشکرم، کار را بسیار آسان‌تر می‌کند :) من توانستم این مورد را با موفقیت تست کنم.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">issues.joomla.org/tracker/joomla-cms/49025</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "Morteza Honar\n\n<a href=\"https://github.com/mortezahonar\">mortezahonar</a>\n\n‏۱۷ آذر ۱۴۰۵ — ساعت ۰۰:۳۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/c8d8854e4a5fc1b68735e696beb3d075b716d36e\">c8d8854</a> تست کردم.\n\n‏با تشکر."
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/9041c734-649c-4c4e-90cb-c77a68803a9a",
+            "caption": "Screenshot_۲۰۲۶۱۲۰۸-۰۰۱۳۰۸_Chrome"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/67fdef5e-ccba-43d0-aad2-c638eba09be2",
+            "caption": "Screenshot_۲۰۲۶۱۲۰۷-۲۳۰۶۳۵_Chrome"
+        },
+        {
+            "kind": "message",
+            "text": "‏مورد خطا (محدودیت محیط تست):\n‏تلاش شد تا پیام خطا با تنظیم یک پورت نامعتبر (SMTP: 9999) تست شود. با این حال، محیط تست (Playground) به دلیل شکست در اتصال/وقفه زمانی، یک خطای عمومی HTTP 503 (خطای دریافت JSON) برمی‌گرداند.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">issues.joomla.org/tracker/joomla-cms/49025</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-07T21:01:52Z",
+    "warnings": []
+}
