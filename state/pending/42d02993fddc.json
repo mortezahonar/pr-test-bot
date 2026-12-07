@@ -1,0 +1,48 @@
+{
+    "pr": 49031,
+    "is_update": false,
+    "topic_name": "[#49031] - [6.2] فقدان تابع Calendar یا gregoriantojd",
+    "thread_id": null,
+    "actions": [
+        {
+            "kind": "topic",
+            "name": "[#49031] - [6.2] فقدان تابع Calendar یا gregoriantojd"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱۶ آذر ۱۴۰۵ — ساعت ۱۸:۴۹"
+        },
+        {
+            "kind": "message",
+            "text": "‏[6.2] نبود Calendar یا تابع gregoriantojd\n\n<a href=\"https://issues.joomla.org/tracker/joomla-cms/49031\">https://issues.joomla.org/tracker/joomla-cms/49031</a>\n<a href=\"https://github.com/joomla/joomla-cms/pull/49031\">https://github.com/joomla/joomla-cms/pull/49031</a>\n\n‏درخواست ادغام (Pull Request) شماره <a href=\"https://github.com/joomla/joomla-cms/issues/46922\">#46922</a> را حل میکند.\n\n‏―――――――――――――――――\n‏- [x] <a href=\"https://developer.joomla.org/generative-ai-policy.html\">سیاست هوش مصنوعی مولد</a> را مطالعه کردم و مشارکت من یا با کمک هوش مصنوعی ایجاد نشده است و یا با <a href=\"https://t.me/Joomla_PR_test/211\">این سیاست</a> و مجوز GNU/GPL نسخه ۲ یا بالاتر سازگار است.\n‏―――――――――――――――――\n\n‏### خلاصه تغییرات\n‏پیام خطای کاربرپسندتری هنگامی ارائه می‌دهد که تابع PHP یعنی gregoriantojd() در دسترس نباشد و تاریخ‌ها با تقویم فارسی قالب‌بندی شوند.\n\n‏هنگام استفاده از زبان فارسی (fa-IR) بدون افزونه Calendar در PHP، جوملا می‌تواند با خطای مرگبار مواجه شود:\n\n‏`Call to undefined function gregoriantojd()`\n\n‏مگر اینکه PHP را بفهمید، ممکن است فکر کنید این یک خطای جوملا است و نه خطای سرور.\n\n‏همین خطا می‌تواند در صورتی رخ دهد که تابع به‌طور صریح در پیکربندی PHP غیرفعال شده باشد.\n\n‏پیام خطای حاصل، مشکل اصلی یا نحوه‌ی حل آن را توضیح نمی‌دهد.\n\n‏### دستورالعمل تست\n‏بسته‌ی زبانی فارسی را نصب کنید و پنل ادمین جوملا را با این زبان باز کنید - نباید هیچ خطایی وجود داشته باشد.\n‏سپس یکی از موارد زیر را انجام دهید:\n1. افزونه‌ی calendar را در فایل php.ini خود غیرفعال کنید (فقط در سیستم‌عامل‌های غیر ویندوز) با کامنت کردن خط\n‏`;extension=calendar.so`\n‏یا\n2. gregoriantojd را به‌عنوان تابع غیرفعال‌شده به php.ini خود اضافه کنید (هر سیستم‌عاملی)\n‏`disable_functions = gregoriantojd`\n‏و سپس apache را ری‌استارت کنید\n‏پنل ادمین جوملا را دوباره بارگذاری کنید و روی هر صفحه‌ای خطا خواهید دید\n\n‏### نتیجه‌ی واقعی پیش از اعمال این درخواست ادغام"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/f9539d63-a7ab-41b6-acc0-56e045923e2a",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "message",
+            "text": "‏### نتیجه مورد انتظار پس از اعمال این درخواست ادغام (Pull Request)\n‏یک پیام خطای کاربردی‌تر که مترجم زبان فارسی بتواند از آن استفاده کند"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/c5b65235-371d-482f-93f9-3e1ad3595de0",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "message",
+            "text": "<b>پیوند به مستندات</b>\n\n‏لطفاً انتخاب کنید:\n\n‏- [ ] پیوند مستندات برای guide.joomla.org:\n\n‏- [x] نیازی به تغییر مستندات برای guide.joomla.org نیست\n\n‏- [ ] پیوند Pull Request برای manual.joomla.org:\n\n‏- [x] نیازی به تغییر مستندات برای manual.joomla.org نیست"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «Language Change» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «PR-6.2-dev» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        }
+    ],
+    "last_item_at": "2026-12-07T15:19:38Z",
+    "warnings": []
+}
