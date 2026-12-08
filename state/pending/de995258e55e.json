@@ -1,0 +1,18 @@
+{
+    "pr": 48772,
+    "is_update": true,
+    "topic_name": "[#48772] - [6.3] استفاده از bdi به‌جای unicode ltr",
+    "thread_id": 1569,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱۷ آذر ۱۴۰۵ — ساعت ۲۲:۳۹"
+        },
+        {
+            "kind": "message",
+            "text": "‏من از قبل یک گزارش مشکل (Issue) باز برای مدیریت قالب (Template Manager) دارم - آن مورد بعدی خواهد بود."
+        }
+    ],
+    "last_item_at": "2026-12-08T19:09:32Z",
+    "warnings": []
+}
