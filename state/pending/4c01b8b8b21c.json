@@ -1,0 +1,54 @@
+{
+    "pr": 48880,
+    "is_update": true,
+    "topic_name": "[#48880] - [6.2] از مجموعه‌های فیلتر منتشرنشده در جستجوهای com_finder استفاده نکنید",
+    "thread_id": 2015,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Martina  Scholz\n\n<a href=\"https://github.com/LadySolveig\">LadySolveig</a>\n\n‏۱ آذر ۱۴۰۵ — ساعت ۱۵:۳۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏تأیید شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏ارجاع به: Overview of open Smart Search pull requests (<a href=\"https://github.com/joomla/joomla-cms/issues/48983\">https://github.com/joomla/joomla-cms/issues/48983</a>)"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Martin Carl Kopp\n\n<a href=\"https://github.com/MacJoom\">MacJoom</a>\n\n‏۱۷ آذر ۱۴۰۵ — ساعت ۱۷:۴۸"
+        },
+        {
+            "kind": "message",
+            "text": "‏تأیید شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏ادغام شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏بسته شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Viviana Menzel\n\n<a href=\"https://github.com/drmenzelit\">drmenzelit</a>\n\n‏۱۷ آذر ۱۴۰۵ — ساعت ۱۷:۵۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏با تشکر"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «RTC» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «RTC» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> حذف شد"
+        }
+    ],
+    "last_item_at": "2026-12-08T14:23:59Z",
+    "warnings": []
+}
