@@ -1,0 +1,26 @@
+{
+    "pr": 49031,
+    "is_update": true,
+    "topic_name": "[#49031] - [6.2] فقدان تقویم (Calendar) یا تابع gregoriantojd",
+    "thread_id": 2896,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۱۸ آذر ۱۴۰۵ — ساعت ۱۷:۴۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏سلام <a href=\"https://github.com/brianteeman\">@brianteeman</a>،\n\n‏می‌بینم که ۲ نفر قبلاً آن را تست کرده‌اند، بنابراین نیازی نیست من انجام دهم :)\n\n‏تنها نگرانی من طول پیام است، به‌خصوص ترجمه به زبان‌های طولانی‌تر دیگر:\n\n‏۲ جایگزین:\n\n‏جایگزین ۱:\n‏\"تابع PHP با نام gregoriantojd() برای زبان فارسی مورد نیاز است. این تابع یا در پیکربندی PHP شما غیرفعال است، یا افزونه PHP Calendar نصب یا فعال نشده است.\" (من 'by Joomla when using' را حذف کردم زیرا در یک وب‌سایت جوملا هستیم)، همچنین تغییر 'It is either' کمی کوتاه‌تر از 'Either this function' است.\n\n‏اصلی: ۲۱۰ کاراکتر\n‏پیشنهاد ۱: ۱۷۷ کاراکتر.\n\n‏جایگزین ۲:\n‏\"زبان فارسی به تابع PHP با نام gregoriantojd() نیاز دارد. آن را فعال کنید، یا افزونه PHP Calendar را نصب یا فعال نمایید.\"\n\n‏اصلی: ۲۱۰ کاراکتر\n‏پیشنهاد ۱: ۱۰۹ کاراکتر."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱۸ آذر ۱۴۰۵ — ساعت ۱۷:۵۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏این بر عهدهٔ مترجم است و احتمالاً حتی فقط ترجمهٔ فارسی به آن نیاز دارد"
+        }
+    ],
+    "last_item_at": "2026-12-09T14:20:01Z",
+    "warnings": []
+}
