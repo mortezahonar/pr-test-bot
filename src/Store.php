@@ -81,6 +81,42 @@ final class Store
         $this->writeJson($path, [$key => $topic]);
     }
 
+    public function loadTypedTopic(string $key): ?array
+    {
+        $path = $this->typedTopicPath($key);
+
+        if (!is_file($path)) {
+            return null;
+        }
+
+        $data = $this->readJson($path);
+
+        return is_array($data) && isset($data[$key]) && is_array($data[$key])
+            ? $data[$key]
+            : null;
+    }
+
+    public function updateTypedTopic(string $key, callable $update): void
+    {
+        $topic = $this->loadTypedTopic($key);
+
+        if ($topic === null) {
+            return;
+        }
+
+        $updated = $update($topic);
+        $this->saveTypedTopic($key, is_array($updated) ? $updated : $topic);
+    }
+
+    public function updateLastItemAt(string $key, string $iso): void
+    {
+        $this->updateTypedTopic($key, static function (array $topic) use ($iso): array {
+            $topic['last_item_at'] = $iso;
+
+            return $topic;
+        });
+    }
+
     public function updateLastCommentAt(int $pr, string $iso): void
     {
         $topic = $this->loadTopic($pr);

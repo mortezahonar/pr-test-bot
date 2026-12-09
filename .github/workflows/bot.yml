@@ -3,7 +3,7 @@ name: pr-test-bot
 on:
   # Telegram -> Cloudflare Worker -> here. Each update is processed on arrival.
   repository_dispatch:
-    types: [telegram]
+    types: [telegram, github]
 
   workflow_dispatch:
     inputs:

@@ -94,7 +94,15 @@ final class PrJobExecutor
         if (empty($job['state_saved'])) {
             if (!empty($job['is_update'])) {
                 if (($job['last_item_at'] ?? null) !== null) {
-                    $this->store->updateLastCommentAt((int) $job['pr'], (string) $job['last_item_at']);
+                    if (isset($job['topic_key'])) {
+                        $this->store->updateTypedTopic((string) $job['topic_key'], static function (array $topic) use ($job): array {
+                            $topic['last_item_at'] = (string) $job['last_item_at'];
+
+                            return $topic;
+                        });
+                    } else {
+                        $this->store->updateLastCommentAt((int) $job['pr'], (string) $job['last_item_at']);
+                    }
                 }
             } else {
                 $topic = [
@@ -103,6 +111,7 @@ final class PrJobExecutor
                     'source_type'     => (string) ($job['source_type'] ?? 'pr'),
                     'source_url'      => (string) ($job['source_url'] ?? ''),
                     'last_comment_at' => (string) ($job['last_item_at'] ?? ''),
+                    'last_item_at'    => (string) ($job['last_item_at'] ?? ''),
                     'created_at'      => gmdate('Y-m-d\TH:i:s\Z'),
                 ];
 

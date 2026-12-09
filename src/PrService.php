@@ -101,7 +101,7 @@ final class PrService
     }
 
     /** @param array{type:string,number:int,url:string,key:string} $target */
-    public function planTarget(array $target): array
+    public function planTarget(array $target, bool $isUpdate = false): array
     {
         $type = $target['type'];
         $number = (int) $target['number'];
@@ -124,24 +124,50 @@ final class PrService
         }
 
         $topicName = $this->targetTopicName($type, $number, $title);
+        $topicKey = (string) $target['key'];
+        $existingTopic = $isUpdate ? $this->store->loadTypedTopic($topicKey) : null;
+
+        if ($isUpdate && $existingTopic === null) {
+            throw new RuntimeException('NO_TOPIC');
+        }
+
         $association = $type === 'discussion'
             ? (string) ($item['authorAssociation'] ?? 'NONE')
             : (string) ($item['author_association'] ?? 'NONE');
-        $actions = [
-            ['kind' => 'topic', 'name' => $topicName],
-            ['kind' => 'message', 'text' => $this->header($author, $association, $createdAt)],
-        ];
-        $actions = array_merge($actions, $this->bodyActions(
-            (string) ($item['body'] ?? ''),
-            $this->translator->translateTitle($title) . "\n\n"
-            . '<a href="' . $target['url'] . '">' . $target['url'] . '</a>' . "\n\n"
-        ));
+        $actions = [];
+
+        if (!$isUpdate) {
+            $actions = [
+                ['kind' => 'topic', 'name' => $topicName],
+                ['kind' => 'message', 'text' => $this->header($author, $association, $createdAt)],
+            ];
+            $actions = array_merge($actions, $this->bodyActions(
+                (string) ($item['body'] ?? ''),
+                $this->translator->translateTitle($title) . "\n\n"
+                . '<a href="' . $target['url'] . '">' . $target['url'] . '</a>' . "\n\n"
+            ));
+        }
 
         $comments = $type === 'discussion'
             ? (array) (($item['comments']['nodes'] ?? []))
             : $this->github->issueComments($number);
 
+        $after = (string) ($existingTopic['last_item_at'] ?? '');
+        $lastItemAt = $isUpdate ? $after : $createdAt;
+
         foreach ($comments as $comment) {
+            $commentAt = $type === 'discussion'
+                ? (string) ($comment['createdAt'] ?? '')
+                : (string) ($comment['created_at'] ?? '');
+
+            if ($isUpdate && ($after === '' || $commentAt <= $after)) {
+                continue;
+            }
+
+            if ($commentAt > $lastItemAt) {
+                $lastItemAt = $commentAt;
+            }
+
             $commentAuthor = $type === 'discussion'
                 ? (string) ($comment['author']['login'] ?? '')
                 : (string) ($comment['user']['login'] ?? '');
@@ -165,11 +191,11 @@ final class PrService
             'source_type'  => $type,
             'source_url'   => $target['url'],
             'topic_key'    => $target['key'],
-            'is_update'    => false,
+            'is_update'    => $isUpdate,
             'topic_name'   => $topicName,
-            'thread_id'    => null,
+            'thread_id'    => $isUpdate ? (int) ($existingTopic['thread_id'] ?? 0) : null,
             'actions'      => $actions,
-            'last_item_at' => $createdAt,
+            'last_item_at' => $lastItemAt,
             'warnings'     => [],
         ];
     }

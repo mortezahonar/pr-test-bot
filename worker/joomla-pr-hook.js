@@ -8,6 +8,7 @@
 
 const SECRET_HEADER = 'X-Telegram-Bot-Api-Secret-Token';
 const PENDING_PREFIX = '/pending/';
+const GITHUB_WEBHOOK_PATH = '/github-webhook';
 
 export default {
   async fetch(request, env) {
@@ -15,6 +16,10 @@ export default {
 
     if (request.method === 'GET' && url.pathname.startsWith(PENDING_PREFIX)) {
       return fetchPending(request, env, url);
+    }
+
+    if (request.method === 'POST' && url.pathname === GITHUB_WEBHOOK_PATH) {
+      return receiveGitHubWebhook(request, env);
     }
 
     if (request.method !== 'POST') {
@@ -70,4 +75,75 @@ async function fetchPending(request, env, url) {
   return new Response(stored, {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });
+}
+
+async function receiveGitHubWebhook(request, env) {
+  if (!env.GITHUB_WEBHOOK_SECRET) {
+    return new Response('not configured', { status: 503 });
+  }
+
+  const raw = await request.text();
+  const signature = request.headers.get('X-Hub-Signature-256') || '';
+  const expected = await hmacSignature(raw, env.GITHUB_WEBHOOK_SECRET);
+
+  if (!constantTimeEqual(signature, expected)) {
+    return new Response('forbidden', { status: 403 });
+  }
+
+  const event = request.headers.get('X-GitHub-Event') || '';
+  const delivery = request.headers.get('X-GitHub-Delivery') || '';
+  const key = crypto.randomUUID().replace(/-/g, '');
+
+  await env.UPDATES.put(key, JSON.stringify({
+    github_event: JSON.parse(raw),
+    event,
+    delivery,
+  }), { expirationTtl: 3600 });
+
+  const response = await dispatch(env, 'github', key);
+
+  if (!response.ok) {
+    await env.UPDATES.delete(key);
+    return new Response('dispatch failed', { status: 502 });
+  }
+
+  return new Response('ok', { status: 200 });
+}
+
+async function dispatch(env, eventType, key) {
+  return fetch(`https://api.github.com/repos/${env.REPO}/dispatches`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${env.GH_TOKEN}`,
+      'Accept': 'application/vnd.github+json',
+      'User-Agent': 'pr-bot-hook',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ event_type: eventType, client_payload: { key } }),
+  });
+}
+
+async function hmacSignature(value, secret) {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret || ''),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const digest = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(value));
+  const hex = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+
+  return `sha256=${hex}`;
+}
+
+function constantTimeEqual(left, right) {
+  if (left.length !== right.length) return false;
+
+  let result = 0;
+  for (let index = 0; index < left.length; index += 1) {
+    result |= left.charCodeAt(index) ^ right.charCodeAt(index);
+  }
+
+  return result === 0;
 }

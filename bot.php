@@ -170,7 +170,11 @@ function processUpdateFile(string $file, int $offset): void
     }
 
     try {
-        handleUpdate($update);
+        if (isset($update['github_event']) && is_array($update['github_event'])) {
+            handleGitHubEvent($update);
+        } else {
+            handleUpdate($update);
+        }
     } catch (Throwable $e) {
         $log('update error: ' . safeErrorSummary($e));
         exit(1);
@@ -246,6 +250,18 @@ function handleUpdate(array $update): void
             }
 
             runPlan((int) $m[2], $m[1] === 'upd');
+
+            return;
+        }
+
+        if (preg_match('#^ghupd:(pr|issue|discussion):(\d{1,8})$#', $data, $m) === 1) {
+            answerCallback($callbackId, 'در حال بررسی آپدیت...');
+            $segment = $m[1] === 'pr' ? 'pull' : $m[1] . 's';
+            $target = GitHub::parseTargetUrl('https://github.com/joomla/joomla-cms/' . $segment . '/' . $m[2]);
+
+            if ($target !== null) {
+                runTarget($target, true);
+            }
 
             return;
         }
@@ -448,7 +464,7 @@ function runPlan(int $pr, bool $isUpdate): void
 }
 
 /** @param array{type:string,number:int,url:string,key:string} $target */
-function runTarget(array $target): void
+function runTarget(array $target, bool $isUpdate = false): void
 {
     global $telegram, $service, $store, $chatId, $log;
 
@@ -457,7 +473,9 @@ function runTarget(array $target): void
     $status = $telegram->sendMessage($chatId, Persian::rtl('در حال آماده‌سازی ' . $label . ' #' . $number . ' ...'));
 
     try {
-        $job = $service->planTarget($target);
+        $job = $target['type'] === 'pr'
+            ? $service->plan((int) $target['number'], $isUpdate)
+            : $service->planTarget($target, $isUpdate);
     } catch (Throwable $e) {
         $log('target plan error: ' . get_class($e) . ': ' . $e->getMessage());
         $telegram->editMessageText($chatId, $status['message_id'], Persian::rtl('خطا: ' . $e->getMessage()));
@@ -511,9 +529,101 @@ function handleJobAction(string $action, string $jobId): void
     }
 
     $result = $jobExecutor->execute($jobId, $job);
+
+    if (empty($job['is_update']) && ($result['thread_id'] ?? null) !== null) {
+        $telegram->sendMessage(
+            $chatId,
+            Persian::rtl('برای دریافت تغییرات جدید از GitHub، دکمهٔ «آپدیت» را بزنید.'),
+            (int) $result['thread_id'],
+            updateKeyboard((string) ($job['source_type'] ?? 'pr'), (int) ($job['pr'] ?? 0))
+        );
+    }
+
     // Keep the completion notice in the main conversation, not in the PR topic.
     $telegram->sendMessage($chatId, Persian::rtl($result['text']), null);
     $store->deletePending($jobId);
+}
+
+function updateKeyboard(string $type, int $number): array
+{
+    return ['inline_keyboard' => [[[
+        'text' => '🔄 آپدیت',
+        'callback_data' => 'ghupd:' . $type . ':' . $number,
+    ]]]];
+}
+
+/** Process a verified GitHub webhook envelope fetched by the workflow. */
+function handleGitHubEvent(array $envelope): void
+{
+    global $store, $telegram, $chatId, $log;
+
+    $target = githubEventTarget((string) ($envelope['event'] ?? ''), $envelope['github_event']);
+
+    if ($target === null) {
+        return;
+    }
+
+    $topic = $target['type'] === 'pr'
+        ? $store->loadTopic((int) $target['number'])
+        : $store->loadTypedTopic($target['key']);
+
+    if ($topic === null || (int) ($topic['thread_id'] ?? 0) < 1) {
+        return;
+    }
+
+    $delivery = (string) ($envelope['delivery'] ?? '');
+    if ($delivery !== '' && (string) ($topic['last_github_delivery'] ?? '') === $delivery) {
+        return;
+    }
+
+    $label = $target['type'] === 'pr' ? 'PR' : ($target['type'] === 'issue' ? 'ایشو' : 'دیسکاشن');
+    $telegram->sendMessage(
+        $chatId,
+        Persian::rtl('🔔 ' . $label . ' #' . $target['number'] . " در GitHub به‌روزرسانی شد."),
+        (int) $topic['thread_id'],
+        ['inline_keyboard' => [[[
+            'text' => '🔄 آپدیت',
+            'callback_data' => 'ghupd:' . $target['type'] . ':' . $target['number'],
+        ]]]]
+    );
+
+    if ($delivery !== '') {
+        if ($target['type'] === 'pr') {
+            $topic['last_github_delivery'] = $delivery;
+            $store->saveTopic((int) $target['number'], $topic);
+        } else {
+            $store->updateTypedTopic($target['key'], static function (array $topic) use ($delivery): array {
+                $topic['last_github_delivery'] = $delivery;
+
+                return $topic;
+            });
+        }
+    }
+
+    $log('github update notified: ' . $target['type'] . '-' . $target['number']);
+}
+
+/** @return array{type:string,number:int,url:string,key:string}|null */
+function githubEventTarget(string $event, array $payload): ?array
+{
+    $item = match ($event) {
+        'pull_request', 'pull_request_review', 'pull_request_review_comment' => $payload['pull_request'] ?? null,
+        'issues', 'issue_comment' => $payload['issue'] ?? null,
+        'discussion', 'discussion_comment' => $payload['discussion'] ?? null,
+        default => null,
+    };
+
+    if (!is_array($item)) {
+        return null;
+    }
+
+    if (($event === 'issues' || $event === 'issue_comment') && isset($item['pull_request'])) {
+        $item['html_url'] = 'https://github.com/joomla/joomla-cms/pull/' . (int) ($item['number'] ?? 0);
+    }
+
+    $url = (string) ($item['html_url'] ?? '');
+
+    return $url === '' ? null : GitHub::parseTargetUrl($url);
 }
 
 function buildPreview(array $job): string
