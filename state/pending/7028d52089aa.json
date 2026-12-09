@@ -1,0 +1,18 @@
+{
+    "pr": 49031,
+    "is_update": true,
+    "topic_name": "[#49031] - [6.2] نبودِ تابع Calendar یا gregoriantojd",
+    "thread_id": 2896,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Mohsen sadjadii\n\n<a href=\"https://github.com/sadjadii-sadjadii\">sadjadii-sadjadii</a>\n\n‏۱۸ آذر ۱۴۰۵ — ساعت ۱۰:۲۸"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این مورد ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/c8c10ee5390c1fcf4c6eba3cc3213f69784f601f\">c8c10ee</a> تست کرده‌ام\n\n‏من این مورد را ✅ با موفقیت روی PR <a href=\"https://github.com/joomla/joomla-cms/pull/49031\">#49031</a> تست کرده‌ام\n\n‏تست‌شده با زبان فارسی (`fa-IR`) فعال در بخش مدیریت (Administrator) و تنظیم `disable_functions=gregoriantojd` در `php.ini` (پی‌اچ‌پی 8.3):\n\n‏- **قبل از اعمال PR:** باز کردن داشبورد (`administrator/index.php`) یا مقالات (`option=com_content&view=articles`) با خطای `0 Call to undefined function gregoriantojd()` شکست می‌خورد.\n‏- **بعد از اعمال PR:** هر دو صفحه اکنون پیام خطای واضح و مفیدی را نمایش می‌دهند:\n‏  `0 The PHP function gregoriantojd() is required by Joomla when using the Persian language. Either this function has been disabled in your PHP configuration or the PHP Calendar extension is not installed or enabled.`\n\n‏اجرای `php -l` روی `libraries/src/HTML/HTMLHelper.php` بدون هیچ خطای سینتکسی با موفقیت انجام شد.\n\n‏با تشکر <a href=\"https://github.com/brianteeman\">@brianteeman</a>\n‏―――――――――――――――――\n‏این نظر با <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49031\">issues.joomla.org/tracker/joomla-cms/49031</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-09T06:58:38Z",
+    "warnings": []
+}
