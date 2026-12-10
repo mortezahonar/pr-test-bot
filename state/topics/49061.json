@@ -8,6 +8,7 @@
         "last_item_at": "2026-12-09T22:29:18Z",
         "created_at": "2026-12-10T02:22:07Z",
         "tracker": "https://issues.joomla.org/tracker/joomla-cms/49061",
-        "github": "https://github.com/joomla/joomla-cms/pull/49061"
+        "github": "https://github.com/joomla/joomla-cms/pull/49061",
+        "last_github_delivery": "test-pr-49061-20261211"
     }
 }
