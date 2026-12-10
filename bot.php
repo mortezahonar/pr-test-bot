@@ -545,15 +545,6 @@ function handleJobAction(string $action, string $jobId): void
 
     $result = $jobExecutor->execute($jobId, $job);
 
-    if (($result['thread_id'] ?? null) !== null) {
-        $telegram->sendMessage(
-            $chatId,
-            Persian::rtl('برای دریافت تغییرات جدید از GitHub، دکمهٔ «آپدیت» را بزنید.'),
-            (int) $result['thread_id'],
-            updateKeyboard((string) ($job['source_type'] ?? 'pr'), (int) ($job['pr'] ?? 0))
-        );
-    }
-
     // Keep the completion notice in the main conversation, not in the PR topic.
     $telegram->sendMessage($chatId, Persian::rtl($result['text']), null);
     $store->deletePending($jobId);
