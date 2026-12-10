@@ -256,6 +256,12 @@ function handleUpdate(array $update): void
 
         if (preg_match('#^ghupd:(pr|issue|discussion):(\d{1,8})$#', $data, $m) === 1) {
             answerCallback($callbackId, 'در حال بررسی آپدیت...');
+            if ($messageId > 0) {
+                $notificationText = (string) ($callback['message']['text'] ?? '');
+                if ($notificationText !== '') {
+                    $telegram->editMessageText($chatId, $messageId, $notificationText, ['inline_keyboard' => []]);
+                }
+            }
             $segment = $m[1] === 'pr' ? 'pull' : $m[1] . 's';
             $target = GitHub::parseTargetUrl('https://github.com/joomla/joomla-cms/' . $segment . '/' . $m[2]);
 
@@ -424,7 +430,7 @@ function runPlan(int $pr, bool $isUpdate): void
 
     $log('run plan: update=' . ($isUpdate ? 'yes' : 'no') . ' pr=' . $pr);
 
-    $status = $telegram->sendMessage($chatId, Persian::rtl('در حال آماده‌سازی #' . $pr . ' ...'));
+    $status = $telegram->sendMessage($chatId, Persian::rtl('در حال آماده‌سازی درخواست ادغام #' . $pr . ' ...'));
 
     try {
         $job = $service->plan($pr, $isUpdate);
@@ -434,7 +440,7 @@ function runPlan(int $pr, bool $isUpdate): void
 
         if ($message === 'NO_TOPIC') {
             $telegram->editMessageText($chatId, $status['message_id'], Persian::rtl(
-                'این PR هنوز تاپیکی ندارد؛ اول تاپیکش را بساز.'
+                'این درخواست ادغام هنوز تاپیکی ندارد؛ اول تاپیکش را بساز.'
             ));
         } else {
             $telegram->editMessageText($chatId, $status['message_id'], Persian::rtl('خطا: ' . $message));
@@ -459,8 +465,17 @@ function runPlan(int $pr, bool $isUpdate): void
 
     $telegram->sendMessage($chatId, Persian::rtl(
         'تأیید می‌کنی؟' . "\n"
-        . ($job['is_update'] ? 'آپدیت PR #' . $pr : 'تاپیک PR #' . $pr)
+        . ($job['is_update'] ? 'آپدیت درخواست ادغام #' . $pr : 'تاپیک درخواست ادغام #' . $pr)
     ), null, $keyboard);
+}
+
+function targetLabel(string $type): string
+{
+    return match ($type) {
+        'pr' => 'درخواست ادغام',
+        'discussion' => 'دیسکاشن',
+        default => 'ایشو',
+    };
 }
 
 /** @param array{type:string,number:int,url:string,key:string} $target */
@@ -468,7 +483,7 @@ function runTarget(array $target, bool $isUpdate = false): void
 {
     global $telegram, $service, $store, $chatId, $log;
 
-    $label = $target['type'] === 'discussion' ? 'دیسکاشن' : 'ایشو';
+    $label = targetLabel($target['type']);
     $number = (int) $target['number'];
     $status = $telegram->sendMessage($chatId, Persian::rtl('در حال آماده‌سازی ' . $label . ' #' . $number . ' ...'));
 
@@ -530,7 +545,7 @@ function handleJobAction(string $action, string $jobId): void
 
     $result = $jobExecutor->execute($jobId, $job);
 
-    if (empty($job['is_update']) && ($result['thread_id'] ?? null) !== null) {
+    if (($result['thread_id'] ?? null) !== null) {
         $telegram->sendMessage(
             $chatId,
             Persian::rtl('برای دریافت تغییرات جدید از GitHub، دکمهٔ «آپدیت» را بزنید.'),
