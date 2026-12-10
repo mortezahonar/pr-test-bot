@@ -1,0 +1,18 @@
+{
+    "pr": 49061,
+    "is_update": true,
+    "topic_name": "[#49061] - [6.2] فیلدهای boolean و readonly نمی‌توانند اجباری باشند",
+    "thread_id": 3139,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۲۰ آذر ۱۴۰۵ — ساعت ۰۱:۵۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/0fd2e0a0b5fa3bc26bfe36d2b6d962bcc224e3d8\">0fd2e0a</a> تست کردم.\n\n‏توانستم دوباره آن را با موفقیت تست کنم - با تشکر از <a href=\"https://github.com/brianteeman\">@brianteeman</a> بابت به‌روزرسانی/تحقیق جامع.\n‏―――――――――――――――――\n‏این کامنت با <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49061\">issues.joomla.org/tracker/joomla-cms/49061</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-10T22:20:42Z",
+    "warnings": []
+}
