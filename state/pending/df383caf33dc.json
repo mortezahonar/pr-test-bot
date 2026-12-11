@@ -1,0 +1,30 @@
+{
+    "pr": 48990,
+    "is_update": true,
+    "topic_name": "[#48990] - [6.2] جستجوی هوشمند (Smart Search): رعایت زبان جستجو در پیشنهادهای \"آیا منظور شما این بود\"",
+    "thread_id": 3037,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏ادغام شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏بسته شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «RTC» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Martin Carl Kopp\n\n<a href=\"https://github.com/MacJoom\">MacJoom</a>\n\n‏۱۹ آذر ۱۴۰۵ — ساعت ۱۹:۵۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏متشکرم!"
+        }
+    ],
+    "last_item_at": "2026-12-10T16:22:32Z",
+    "warnings": []
+}
