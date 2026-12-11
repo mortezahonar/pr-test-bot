@@ -1,0 +1,62 @@
+name: pr-test-bot-github-poll
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      poll_github:
+        description: "Check registered GitHub topics for missed updates"
+        type: boolean
+        default: true
+
+concurrency:
+  group: pr-test-bot-github-poll
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
+      PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      FALLBACK_API_KEY: ${{ secrets.FALLBACK_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PR_GLOSSARY: ${{ github.workspace }}/data/joomla-translation-glossary.md
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Poll GitHub topic changes
+        run: php bot.php --poll-github
+
+      - name: Persist state
+        if: always()
+        run: |
+          git config user.name "pr-test-bot"
+          git config user.email "pr-test-bot@users.noreply.github.com"
+          git add state
+          if git diff --cached --quiet; then
+            echo "state unchanged"
+            exit 0
+          fi
+          git commit -m "state: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 2
+          done
+          echo "state push failed after retries"
+          exit 1

@@ -554,17 +554,39 @@ function handleJobAction(string $action, string $jobId): void
     $result = $jobExecutor->execute($jobId, $job);
 
     if (isset($job['notification_message_id']) && (int) $job['notification_message_id'] > 0) {
-        try {
-            $telegram->deleteMessage($chatId, (int) $job['notification_message_id']);
-        } catch (Throwable $e) {
-            global $log;
-            $log('update notification delete failed: ' . safeErrorSummary($e));
-        }
+        removeUpdateNotification((int) $job['notification_message_id']);
     }
 
     // Keep the completion notice in the main conversation, not in the PR topic.
     $telegram->sendMessage($chatId, Persian::rtl($result['text']), null);
     $store->deletePending($jobId);
+}
+
+function removeUpdateNotification(int $messageId): void
+{
+    global $telegram, $chatId, $log;
+
+    for ($attempt = 1; $attempt <= 2; $attempt++) {
+        try {
+            $telegram->deleteMessage($chatId, $messageId);
+
+            return;
+        } catch (Throwable $e) {
+            $log('update notification delete failed attempt ' . $attempt . ': ' . safeErrorSummary($e));
+
+            if ($attempt < 2) {
+                sleep(1);
+            }
+        }
+    }
+
+    // If Telegram had a transient delete failure, at least remove the button
+    // and mark the notification completed instead of leaving it actionable.
+    try {
+        $telegram->editMessageText($chatId, $messageId, Persian::rtl('✅ آپدیت با موفقیت ارسال شد.'), ['inline_keyboard' => []]);
+    } catch (Throwable $e) {
+        $log('update notification fallback failed: ' . safeErrorSummary($e));
+    }
 }
 
 function updateKeyboard(string $type, int $number): array

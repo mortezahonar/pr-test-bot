@@ -15,14 +15,6 @@ on:
         description: "Set all bot-managed forum topics to the laboratory test-tube icon"
         type: boolean
         default: false
-      poll_github:
-        description: "Check registered GitHub topics for missed updates"
-        type: boolean
-        default: false
-
-  # Safety net: makes sure the webhook is still registered.
-  schedule:
-    - cron: '*/5 * * * *'
 
 concurrency:
   group: pr-test-bot
@@ -52,6 +44,7 @@ jobs:
           ref: main
 
       - name: Fetch the pending update
+        id: pending
         if: github.event_name == 'repository_dispatch'
         env:
           HOOK_URL: ${{ secrets.PR_HOOK_URL }}
@@ -59,14 +52,22 @@ jobs:
           KEY: ${{ github.event.client_payload.key }}
         run: |
           mkdir -p /tmp/pr-bot
-          curl -sS --fail --retry 3 --retry-connrefused \
+          status=$(curl -sS --retry 3 --retry-connrefused -w '%{http_code}' \
             -H "X-Bot-Secret: $HOOK_SECRET" \
-            "$HOOK_URL/pending/$KEY" -o /tmp/pr-bot/update.json
-          test -s /tmp/pr-bot/update.json
-          echo "fetched $(wc -c < /tmp/pr-bot/update.json) bytes"
+            "$HOOK_URL/pending/$KEY" -o /tmp/pr-bot/update.json)
+          if [ "$status" = 200 ] && test -s /tmp/pr-bot/update.json; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "fetched $(wc -c < /tmp/pr-bot/update.json) bytes"
+          elif [ "$status" = 404 ]; then
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "pending key was already consumed; skipping duplicate dispatch"
+          else
+            echo "pending fetch failed with HTTP $status"
+            exit 1
+          fi
 
       - name: Process the update
-        if: github.event_name == 'repository_dispatch'
+        if: github.event_name == 'repository_dispatch' && steps.pending.outputs.found == 'true'
         run: php bot.php --update-file /tmp/pr-bot/update.json
 
       - name: Manual poll
@@ -77,12 +78,8 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.update_topic_icons
         run: php scripts/update_topic_icons.php
 
-      - name: Poll GitHub topic changes
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.poll_github)
-        run: php bot.php --poll-github
-
       - name: Webhook health check
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch'
         env:
           HOOK_URL: ${{ secrets.PR_HOOK_URL }}
           TELEGRAM_SECRET: ${{ secrets.PR_TELEGRAM_SECRET }}
