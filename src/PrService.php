@@ -379,7 +379,7 @@ final class PrService
 
         $replace = [
             '{actor}' => $actor,
-            '{label}' => (string) ($raw['label']['name'] ?? ''),
+            '{label}' => $this->labelLink((string) ($raw['label']['name'] ?? '')),
             '{old}'   => (string) ($raw['rename']['from'] ?? ''),
             '{new}'   => (string) ($raw['rename']['to'] ?? ''),
             '{title}' => (string) ($raw['source']['issue']['title'] ?? ''),
@@ -392,6 +392,21 @@ final class PrService
         }
 
         return Persian::rtl($text);
+    }
+
+    private function labelLink(string $label): string
+    {
+        $display = htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
+        if ($label === '') {
+            return $display;
+        }
+
+        $href = 'https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3A'
+            . rawurlencode($label);
+
+        return '<a href="' . htmlspecialchars($href, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">'
+            . $display . '</a>';
     }
 
     private function header(string $login, string $association, string $createdAt): string

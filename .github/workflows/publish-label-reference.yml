@@ -1,0 +1,39 @@
+name: publish-label-reference
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-label-reference
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
+      PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Publish label reference messages
+        run: php scripts/publish_label_reference.php
+
+      - name: Persist Telegram message links
+        run: |
+          git config user.name "pr-test-bot"
+          git config user.email "pr-test-bot@users.noreply.github.com"
+          git add data/label_reference.json
+          if git diff --cached --quiet; then
+            echo "label reference data unchanged"
+            exit 0
+          fi
+          git commit -m "docs: publish active GitHub label reference"
+          git push
