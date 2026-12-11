@@ -25,11 +25,10 @@ if ($token === '' || $chatId === '') {
 
 $topicId = 3101;
 $telegram = new Telegram($token, new TelegramRateLimit());
-$labels = $reference['labels'];
 $published = 0;
 $skipped = 0;
 
-foreach ($labels as $index => &$label) {
+foreach ($reference['labels'] as &$label) {
     $name = (string) ($label['name'] ?? '');
     $description = (string) ($label['description_fa'] ?? '');
     if ($name === '' || $description === '') {
