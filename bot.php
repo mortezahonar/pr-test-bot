@@ -97,6 +97,11 @@ $argv = $argv ?? [];
 $once = in_array('--once', $argv, true);
 $pollTimeout = $once ? 0 : 50;
 
+if (in_array('--poll-github', $argv, true)) {
+    pollGitHubTopics();
+    exit(0);
+}
+
 $fileIndex = array_search('--update-file', $argv, true);
 
 if ($fileIndex !== false && isset($argv[$fileIndex + 1])) {
@@ -607,6 +612,80 @@ function handleGitHubEvent(array $envelope): void
     }
 
     $log('github update notified: ' . $target['type'] . '-' . $target['number']);
+}
+
+/**
+ * Webhook-independent safety net for repositories where source webhooks cannot
+ * be installed. It only notifies already registered topics; it never creates a
+ * translation job or translates GitHub content.
+ */
+function pollGitHubTopics(): void
+{
+    global $store, $github, $telegram, $chatId, $log;
+
+    foreach ($store->allTopics() as $entry) {
+        $type = $entry['type'];
+        $number = $entry['number'];
+        $topic = $entry['topic'];
+        $after = (string) ($topic['last_github_seen_at'] ?? '');
+
+        if ($after === '') {
+            $after = (string) ($type === 'pr'
+                ? ($topic['last_comment_at'] ?? $topic['last_item_at'] ?? '')
+                : ($topic['last_item_at'] ?? ''));
+        }
+
+        try {
+            $items = match ($type) {
+                'discussion' => (array) (($github->discussion($number)['comments']['nodes'] ?? [])),
+                default => $github->issueComments($number),
+            };
+        } catch (Throwable $e) {
+            $log('github poll failed for ' . $type . '-' . $number . ': ' . safeErrorSummary($e));
+            continue;
+        }
+
+        $newest = $after;
+        $count = 0;
+
+        foreach ($items as $item) {
+            $created = (string) ($item['created_at'] ?? $item['createdAt'] ?? '');
+
+            if ($created === '' || ($after !== '' && $created <= $after)) {
+                continue;
+            }
+
+            $count++;
+            if ($created > $newest) {
+                $newest = $created;
+            }
+        }
+
+        if ($count === 0 || $newest === $after) {
+            continue;
+        }
+
+        $label = $type === 'discussion' ? 'دیسکاشن' : ($type === 'issue' ? 'ایشو' : 'PR');
+        $telegram->sendMessage(
+            $chatId,
+            Persian::rtl('🔔 ' . $label . ' #' . $number . " در GitHub به‌روزرسانی شد."),
+            (int) ($topic['thread_id'] ?? 0),
+            ['inline_keyboard' => [[[
+                'text' => '🔄 آپدیت',
+                'callback_data' => 'ghupd:' . $type . ':' . $number,
+            ]]]]
+        );
+
+        $topic['last_github_seen_at'] = $newest;
+
+        if ($type === 'pr') {
+            $store->saveTopic($number, $topic);
+        } else {
+            $store->saveTypedTopic($type . '-' . $number, $topic);
+        }
+
+        $log('github poll notified: ' . $type . '-' . $number . ' changes=' . $count);
+    }
 }
 
 /** @return array{type:string,number:int,url:string,key:string}|null */

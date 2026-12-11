@@ -18,7 +18,7 @@ on:
 
   # Safety net: makes sure the webhook is still registered.
   schedule:
-    - cron: '17 * * * *'
+    - cron: '*/5 * * * *'
 
 concurrency:
   group: pr-test-bot
@@ -72,6 +72,10 @@ jobs:
       - name: Update forum topic icons
         if: github.event_name == 'workflow_dispatch' && inputs.update_topic_icons
         run: php scripts/update_topic_icons.php
+
+      - name: Poll GitHub topic changes
+        if: github.event_name == 'schedule'
+        run: php bot.php --poll-github
 
       - name: Webhook health check
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

@@ -108,6 +108,43 @@ final class Store
         $this->saveTypedTopic($key, is_array($updated) ? $updated : $topic);
     }
 
+    /**
+     * Return registered topics without exposing or logging their contents.
+     * @return list<array{key:string,type:string,number:int,topic:array}>
+     */
+    public function allTopics(): array
+    {
+        $topics = [];
+
+        foreach (glob($this->topicsDir . '/*.json') ?: [] as $path) {
+            $base = basename($path, '.json');
+
+            if (preg_match('/^[0-9]+$/', $base) === 1) {
+                $number = (int) $base;
+                $topic = $this->loadTopic($number);
+
+                if ($topic !== null) {
+                    $topics[] = ['key' => 'pr-' . $number, 'type' => 'pr', 'number' => $number, 'topic' => $topic];
+                }
+
+                continue;
+            }
+
+            if (preg_match('/^(issue|discussion)-([0-9]+)$/', $base, $m) !== 1) {
+                continue;
+            }
+
+            $key = $m[1] . '-' . $m[2];
+            $topic = $this->loadTypedTopic($key);
+
+            if ($topic !== null) {
+                $topics[] = ['key' => $key, 'type' => $m[1], 'number' => (int) $m[2], 'topic' => $topic];
+            }
+        }
+
+        return $topics;
+    }
+
     public function updateLastItemAt(string $key, string $iso): void
     {
         $this->updateTypedTopic($key, static function (array $topic) use ($iso): array {
