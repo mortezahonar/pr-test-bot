@@ -61,6 +61,16 @@ if ((string) $config['glossary_path'] !== '' && is_file((string) $config['glossa
 }
 
 $labels = json_decode((string) file_get_contents(__DIR__ . '/data/labels.json'), true) ?: [];
+$labelReference = json_decode((string) file_get_contents(__DIR__ . '/data/label_reference.json'), true) ?: [];
+$labelLinks = [];
+foreach (($labelReference['labels'] ?? []) as $label) {
+    $name = (string) ($label['name'] ?? '');
+    $url = (string) ($label['telegram_url'] ?? '');
+    if ($name !== '' && $url !== '') {
+        $labelLinks[$name] = $url;
+    }
+}
+$labels['label_reference'] = ['links' => $labelLinks];
 
 $translator = new Translator(
     $generator,

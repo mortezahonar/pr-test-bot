@@ -43,4 +43,18 @@ if (!str_contains($special, 'Needs: review &amp; test') || !str_contains($specia
     exit(1);
 }
 
+$labels['label_reference'] = [
+    'links' => ['RTC' => 'https://t.me/Joomla_PR_test/9999'],
+];
+$property->setValue($service, $labels);
+$topicLinked = $method->invoke($service, [
+    'event' => 'labeled',
+    'login' => 'bot',
+    'raw' => ['label' => ['name' => 'RTC']],
+]);
+if (!str_contains($topicLinked, '<a href="https://t.me/Joomla_PR_test/9999">RTC</a>')) {
+    fwrite(STDERR, "FAIL: a known label must link to its Topic reference message\n");
+    exit(1);
+}
+
 fwrite(STDOUT, "OK: label links are present and safely encoded.\n");

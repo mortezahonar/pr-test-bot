@@ -402,8 +402,14 @@ final class PrService
             return $display;
         }
 
-        $href = 'https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3A'
-            . rawurlencode($label);
+        $reference = $this->labels['label_reference'] ?? [];
+        $links = is_array($reference['links'] ?? null) ? $reference['links'] : [];
+        $href = (string) ($links[$label] ?? '');
+
+        if ($href === '') {
+            $href = 'https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3A'
+                . rawurlencode($label);
+        }
 
         return '<a href="' . htmlspecialchars($href, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">'
             . $display . '</a>';
