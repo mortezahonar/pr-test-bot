@@ -435,7 +435,10 @@ function runPlan(int $pr, bool $isUpdate): void
 
     $log('run plan: update=' . ($isUpdate ? 'yes' : 'no') . ' pr=' . $pr);
 
-    $status = $telegram->sendMessage($chatId, Persian::rtl('در حال آماده‌سازی درخواست ادغام #' . $pr . ' ...'));
+    $topic = $isUpdate ? $store->loadTopic($pr) : null;
+    $threadId = $topic !== null ? (int) ($topic['thread_id'] ?? 0) : 0;
+    $processThreadId = $threadId > 0 ? $threadId : null;
+    $status = $telegram->sendMessage($chatId, Persian::rtl('در حال آماده‌سازی درخواست ادغام #' . $pr . ' ...'), $processThreadId);
 
     try {
         $job = $service->plan($pr, $isUpdate);
@@ -455,6 +458,9 @@ function runPlan(int $pr, bool $isUpdate): void
     }
 
     $jobId = bin2hex(random_bytes(6));
+    if ($isUpdate) {
+        $job['process_message_ids'] = [(int) ($status['message_id'] ?? 0)];
+    }
     $store->savePending($jobId, $job);
 
     $summary = buildPreview($job);
@@ -468,10 +474,14 @@ function runPlan(int $pr, bool $isUpdate): void
 
     $telegram->editMessageText($chatId, $status['message_id'], $summary);
 
-    $telegram->sendMessage($chatId, Persian::rtl(
+    $confirmation = $telegram->sendMessage($chatId, Persian::rtl(
         'تأیید می‌کنی؟' . "\n"
         . ($job['is_update'] ? 'آپدیت درخواست ادغام #' . $pr : 'تاپیک درخواست ادغام #' . $pr)
-    ), null, $keyboard);
+    ), $processThreadId, $keyboard);
+    if ($isUpdate) {
+        $job['process_message_ids'][] = (int) ($confirmation['message_id'] ?? 0);
+        $store->savePending($jobId, $job);
+    }
 }
 
 function targetLabel(string $type): string
@@ -490,7 +500,12 @@ function runTarget(array $target, bool $isUpdate = false, ?int $notificationMess
 
     $label = targetLabel($target['type']);
     $number = (int) $target['number'];
-    $status = $telegram->sendMessage($chatId, Persian::rtl('در حال آماده‌سازی ' . $label . ' #' . $number . ' ...'));
+    $topic = $isUpdate
+        ? ($target['type'] === 'pr' ? $store->loadTopic($number) : $store->loadTypedTopic($target['key']))
+        : null;
+    $threadId = (int) ($topic['thread_id'] ?? 0);
+    $processThreadId = $threadId > 0 ? $threadId : null;
+    $status = $telegram->sendMessage($chatId, Persian::rtl('در حال آماده‌سازی ' . $label . ' #' . $number . ' ...'), $processThreadId);
 
     try {
         $job = $target['type'] === 'pr'
@@ -507,16 +522,23 @@ function runTarget(array $target, bool $isUpdate = false, ?int $notificationMess
     if ($notificationMessageId !== null) {
         $job['notification_message_id'] = $notificationMessageId;
     }
+    if ($isUpdate) {
+        $job['process_message_ids'] = [(int) ($status['message_id'] ?? 0)];
+    }
     $store->savePending($jobId, $job);
     $telegram->editMessageText($chatId, $status['message_id'], buildPreview($job));
-    $telegram->sendMessage($chatId, Persian::rtl(
+    $confirmation = $telegram->sendMessage($chatId, Persian::rtl(
         'تأیید می‌کنی؟' . "\n" . $label . ' #' . $number
-    ), null, [
+    ), $processThreadId, [
         'inline_keyboard' => [[
             ['text' => '✅ تأیید و ارسال', 'callback_data' => 'approve:' . $jobId],
             ['text' => 'لغو', 'callback_data' => 'cancel:' . $jobId],
         ]],
     ]);
+    if ($isUpdate) {
+        $job['process_message_ids'][] = (int) ($confirmation['message_id'] ?? 0);
+        $store->savePending($jobId, $job);
+    }
 }
 
 function answerCallback(string $callbackId, string $text): void
@@ -553,12 +575,19 @@ function handleJobAction(string $action, string $jobId): void
 
     $result = $jobExecutor->execute($jobId, $job);
 
+    foreach ((array) ($job['process_message_ids'] ?? []) as $messageId) {
+        if ((int) $messageId > 0) {
+            removeUpdateNotification((int) $messageId);
+        }
+    }
+
     if (isset($job['notification_message_id']) && (int) $job['notification_message_id'] > 0) {
         removeUpdateNotification((int) $job['notification_message_id']);
     }
 
-    // Keep the completion notice in the main conversation, not in the PR topic.
-    $telegram->sendMessage($chatId, Persian::rtl($result['text']), null);
+    // Keep update completion notices in the target topic; new translations stay in the main topic.
+    $completionThreadId = !empty($job['is_update']) ? (int) ($job['thread_id'] ?? 0) : 0;
+    $telegram->sendMessage($chatId, Persian::rtl($result['text']), $completionThreadId > 0 ? $completionThreadId : null);
     $store->deletePending($jobId);
 }
 
