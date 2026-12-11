@@ -1,0 +1,43 @@
+{
+    "pr": 48580,
+    "is_update": true,
+    "topic_name": "[#48580] - [6.2] فعال‌سازی کنتراست بالا (High Contrast) یا تک‌رنگ (Monochrome) در تنظیمات دسترسی‌پذیری (Accessibility Settings)، عناصر دارای `position: fixed` را دچار اختلال می‌کند",
+    "thread_id": 646,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏برچسب «bug» توسط <a href=\"https://github.com/richard67\">richard67</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏ادغام شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏بسته شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Viviana Menzel\n\n<a href=\"https://github.com/drmenzelit\">drmenzelit</a>\n\n‏۱۳ آبان ۱۴۰۵ — ساعت ۱۱:۳۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏خواهش می‌کنم."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «RTC» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱۳ آبان ۱۴۰۵ — ساعت ۱۱:۳۸"
+        },
+        {
+            "kind": "message",
+            "text": "‏خواهش می‌کنم. در خدمت هستم."
+        }
+    ],
+    "last_item_at": "2026-11-04T08:08:32Z",
+    "warnings": [],
+    "notification_message_id": 3223
+}
