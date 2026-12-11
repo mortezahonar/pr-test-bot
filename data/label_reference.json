@@ -1,24 +1,78 @@
 {
-  "topic_url": "https://t.me/Joomla_PR_test/3101",
-  "source": "GitHub API: open pull requests in joomla/joomla-cms",
-  "labels": [
-    {"name": "PR-6.2-dev", "description_fa": "این درخواست ادغام برای شاخهٔ توسعهٔ Joomla 6.2 است."},
-    {"name": "Unit/System Tests", "description_fa": "این درخواست ادغام آزمون‌های واحد یا سیستمی را تغییر می‌دهد."},
-    {"name": "Language Change", "description_fa": "این برچسب برای تغییرات مربوط به مترجمان است."},
-    {"name": "PR-6.3-dev", "description_fa": "این درخواست ادغام برای شاخهٔ توسعهٔ Joomla 6.3 است."},
-    {"name": "NPM Resource Changed", "description_fa": "این درخواست ادغام منبع NPM را تغییر داده و با Patch Tester قابل آزمایش نیست."},
-    {"name": "RTC", "description_fa": "این درخواست ادغام آمادهٔ commit شدن است."},
-    {"name": "a11y", "description_fa": "این برچسب به دسترس‌پذیری مربوط است."},
-    {"name": "a11y-audit-backlog", "description_fa": "این مورد یکی از بهبودهای سریع پروژهٔ دسترس‌پذیری Joomla است."},
-    {"name": "Composer Dependency Changed", "description_fa": "وابستگی Composer در این درخواست ادغام تغییر کرده است."},
-    {"name": "bug", "description_fa": "این درخواست ادغام به یک اشکال مربوط است."},
-    {"name": "Code Review", "description_fa": "این درخواست ادغام برای بازبینی کد علامت‌گذاری شده است."},
-    {"name": "Conflicting Files", "description_fa": "این درخواست ادغام دارای فایل‌های متعارض است."},
-    {"name": "Feature", "description_fa": "این درخواست ادغام یک قابلیت را اضافه یا تغییر می‌دهد."},
-    {"name": "PR-5.4-dev", "description_fa": "این درخواست ادغام برای شاخهٔ توسعهٔ Joomla 5.4 است."},
-    {"name": "PR-7.0-dev", "description_fa": "این درخواست ادغام برای شاخهٔ توسعهٔ Joomla 7.0 است."},
-    {"name": "RFC", "description_fa": "این برچسب به یک درخواست نظرخواهی (Request for Comment) مربوط است."},
-    {"name": "RMDQ", "description_fa": "این برچسب به صف تصمیم‌گیری Release Manager مربوط است."},
-    {"name": "Updates Requested", "description_fa": "از نویسنده خواسته شده است این درخواست ادغام را به‌روزرسانی کند و فعلاً نباید آزمایش شود."}
-  ]
+    "topic_url": "https://t.me/Joomla_PR_test/3101",
+    "source": "GitHub API: open pull requests in joomla/joomla-cms",
+    "labels": [
+        {
+            "name": "PR-6.2-dev",
+            "description_fa": "این درخواست ادغام برای شاخهٔ توسعهٔ Joomla 6.2 است."
+        },
+        {
+            "name": "Unit/System Tests",
+            "description_fa": "این درخواست ادغام آزمون‌های واحد یا سیستمی را تغییر می‌دهد."
+        },
+        {
+            "name": "Language Change",
+            "description_fa": "این برچسب برای تغییرات مربوط به مترجمان است."
+        },
+        {
+            "name": "PR-6.3-dev",
+            "description_fa": "این درخواست ادغام برای شاخهٔ توسعهٔ Joomla 6.3 است."
+        },
+        {
+            "name": "NPM Resource Changed",
+            "description_fa": "این درخواست ادغام منبع NPM را تغییر داده و با Patch Tester قابل آزمایش نیست."
+        },
+        {
+            "name": "RTC",
+            "description_fa": "این درخواست ادغام آمادهٔ commit شدن است."
+        },
+        {
+            "name": "a11y",
+            "description_fa": "این برچسب به دسترس‌پذیری مربوط است."
+        },
+        {
+            "name": "a11y-audit-backlog",
+            "description_fa": "این مورد یکی از بهبودهای سریع پروژهٔ دسترس‌پذیری Joomla است."
+        },
+        {
+            "name": "Composer Dependency Changed",
+            "description_fa": "وابستگی Composer در این درخواست ادغام تغییر کرده است."
+        },
+        {
+            "name": "bug",
+            "description_fa": "این درخواست ادغام به یک اشکال مربوط است."
+        },
+        {
+            "name": "Code Review",
+            "description_fa": "این درخواست ادغام برای بازبینی کد علامت‌گذاری شده است."
+        },
+        {
+            "name": "Conflicting Files",
+            "description_fa": "این درخواست ادغام دارای فایل‌های متعارض است."
+        },
+        {
+            "name": "Feature",
+            "description_fa": "این درخواست ادغام یک قابلیت را اضافه یا تغییر می‌دهد."
+        },
+        {
+            "name": "PR-5.4-dev",
+            "description_fa": "این درخواست ادغام برای شاخهٔ توسعهٔ Joomla 5.4 است."
+        },
+        {
+            "name": "PR-7.0-dev",
+            "description_fa": "این درخواست ادغام برای شاخهٔ توسعهٔ Joomla 7.0 است."
+        },
+        {
+            "name": "RFC",
+            "description_fa": "این برچسب به یک درخواست نظرخواهی (Request for Comment) مربوط است."
+        },
+        {
+            "name": "RMDQ",
+            "description_fa": "این برچسب به صف تصمیم‌گیری Release Manager مربوط است."
+        },
+        {
+            "name": "Updates Requested",
+            "description_fa": "از نویسنده خواسته شده است این درخواست ادغام را به‌روزرسانی کند و فعلاً نباید آزمایش شود."
+        }
+    ]
 }
