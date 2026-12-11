@@ -79,5 +79,8 @@
     ],
     "last_item_at": "2026-12-07T14:34:47Z",
     "warnings": [],
-    "notification_message_id": 3228
+    "notification_message_id": 3228,
+    "next_action": 10,
+    "sent": 10,
+    "photos": 0
 }
