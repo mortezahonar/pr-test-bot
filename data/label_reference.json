@@ -1,78 +1,114 @@
 {
-  "topic_url": "https://t.me/Joomla_PR_test/3101",
-  "source": "GitHub API: open pull requests in joomla/joomla-cms",
-  "labels": [
-    {
-      "name": "PR-6.2-dev",
-      "description_fa": "این PR برای شاخهٔ توسعهٔ Joomla 6.2 است؛ تغییرات آن باید با همین شاخه و نسخهٔ هدف سازگار باشد."
-    },
-    {
-      "name": "Unit/System Tests",
-      "description_fa": "این PR آزمون‌های واحد یا سیستمی را اضافه یا اصلاح می‌کند؛ بررسی نتیجهٔ تست‌ها بخش مهم ارزیابی آن است."
-    },
-    {
-      "name": "Language Change",
-      "description_fa": "این PR تغییر زبانی یا ترجمه‌ای دارد و برای بررسی مترجمان علامت‌گذاری شده است."
-    },
-    {
-      "name": "PR-6.3-dev",
-      "description_fa": "این PR برای شاخهٔ توسعهٔ Joomla 6.3 است؛ مقصد تغییرات، شاخهٔ توسعهٔ 6.3 است."
-    },
-    {
-      "name": "NPM Resource Changed",
-      "description_fa": "این PR منبع یا وابستگی NPM را تغییر می‌دهد؛ طبق توضیح رسمی، با Patch Tester قابل آزمایش نیست."
-    },
-    {
-      "name": "RTC",
-      "description_fa": "مخفف Ready To Commit است؛ یعنی PR از نظر روند پروژه آمادهٔ commit شدن تشخیص داده شده است، نه اینکه لزوماً در همان لحظه merge شده باشد."
-    },
-    {
-      "name": "a11y",
-      "description_fa": "مخفف accessibility است؛ PR به دسترس‌پذیری برای کاربران، از جمله کاربران دارای محدودیت، مربوط می‌شود."
-    },
-    {
-      "name": "a11y-audit-backlog",
-      "description_fa": "این PR یکی از بهبودهای سریعِ باقی‌مانده از ممیزی پروژهٔ دسترس‌پذیری Joomla را دنبال می‌کند."
-    },
-    {
-      "name": "Composer Dependency Changed",
-      "description_fa": "این PR یک وابستگی Composer را تغییر می‌دهد؛ اثر تغییر بر نصب، سازگاری و تست‌ها باید بررسی شود."
-    },
-    {
-      "name": "bug",
-      "description_fa": "این PR برای رفع یک رفتار نادرست یا اشکال گزارش‌شده است؛ باید نتیجهٔ اصلاح و نبودِ بازگشت اشکال بررسی شود."
-    },
-    {
-      "name": "Code Review",
-      "description_fa": "این PR برای بازبینی دقیق کد علامت‌گذاری شده است؛ تمرکز بر کیفیت، منطق و پیامدهای تغییر است."
-    },
-    {
-      "name": "Conflicting Files",
-      "description_fa": "این PR با تغییرات دیگر تداخل فایل دارد و پیش از ادغام باید conflictهای آن برطرف شوند."
-    },
-    {
-      "name": "Feature",
-      "description_fa": "این PR یک قابلیت جدید اضافه می‌کند یا قابلیت موجود را گسترش می‌دهد؛ رفتار جدید باید بررسی و آزمایش شود."
-    },
-    {
-      "name": "PR-5.4-dev",
-      "description_fa": "این PR برای شاخهٔ توسعهٔ Joomla 5.4 است؛ مقصد تغییرات، شاخهٔ توسعهٔ 5.4 است."
-    },
-    {
-      "name": "PR-7.0-dev",
-      "description_fa": "این PR برای شاخهٔ توسعهٔ Joomla 7.0 است؛ مقصد تغییرات، شاخهٔ توسعهٔ 7.0 است."
-    },
-    {
-      "name": "RFC",
-      "description_fa": "مخفف Request for Comment است؛ PR برای دریافت نظر و بررسی پیشنهاد پیش از تصمیم نهایی مطرح شده است."
-    },
-    {
-      "name": "RMDQ",
-      "description_fa": "مخفف Release Manager Decision Queue است؛ موضوع برای تصمیم‌گیری مدیر انتشار در صف قرار دارد."
-    },
-    {
-      "name": "Updates Requested",
-      "description_fa": "از نویسنده خواسته شده PR را اصلاح یا به‌روزرسانی کند؛ طبق توضیح رسمی، تا انجام آن نباید تست شود."
-    }
-  ]
+    "topic_url": "https://t.me/Joomla_PR_test/3101",
+    "source": "GitHub API: open pull requests in joomla/joomla-cms",
+    "labels": [
+        {
+            "name": "PR-6.2-dev",
+            "description_fa": "این PR برای شاخهٔ توسعهٔ Joomla 6.2 است؛ تغییرات آن باید با همین شاخه و نسخهٔ هدف سازگار باشد.",
+            "telegram_message_id": 3681,
+            "telegram_url": "https://t.me/Joomla_PR_test/3681"
+        },
+        {
+            "name": "Unit/System Tests",
+            "description_fa": "این PR آزمون‌های واحد یا سیستمی را اضافه یا اصلاح می‌کند؛ بررسی نتیجهٔ تست‌ها بخش مهم ارزیابی آن است.",
+            "telegram_message_id": 3682,
+            "telegram_url": "https://t.me/Joomla_PR_test/3682"
+        },
+        {
+            "name": "Language Change",
+            "description_fa": "این PR تغییر زبانی یا ترجمه‌ای دارد و برای بررسی مترجمان علامت‌گذاری شده است.",
+            "telegram_message_id": 3683,
+            "telegram_url": "https://t.me/Joomla_PR_test/3683"
+        },
+        {
+            "name": "PR-6.3-dev",
+            "description_fa": "این PR برای شاخهٔ توسعهٔ Joomla 6.3 است؛ مقصد تغییرات، شاخهٔ توسعهٔ 6.3 است.",
+            "telegram_message_id": 3684,
+            "telegram_url": "https://t.me/Joomla_PR_test/3684"
+        },
+        {
+            "name": "NPM Resource Changed",
+            "description_fa": "این PR منبع یا وابستگی NPM را تغییر می‌دهد؛ طبق توضیح رسمی، با Patch Tester قابل آزمایش نیست.",
+            "telegram_message_id": 3685,
+            "telegram_url": "https://t.me/Joomla_PR_test/3685"
+        },
+        {
+            "name": "RTC",
+            "description_fa": "مخفف Ready To Commit است؛ یعنی PR از نظر روند پروژه آمادهٔ commit شدن تشخیص داده شده است، نه اینکه لزوماً در همان لحظه merge شده باشد.",
+            "telegram_message_id": 3686,
+            "telegram_url": "https://t.me/Joomla_PR_test/3686"
+        },
+        {
+            "name": "a11y",
+            "description_fa": "مخفف accessibility است؛ PR به دسترس‌پذیری برای کاربران، از جمله کاربران دارای محدودیت، مربوط می‌شود.",
+            "telegram_message_id": 3687,
+            "telegram_url": "https://t.me/Joomla_PR_test/3687"
+        },
+        {
+            "name": "a11y-audit-backlog",
+            "description_fa": "این PR یکی از بهبودهای سریعِ باقی‌مانده از ممیزی پروژهٔ دسترس‌پذیری Joomla را دنبال می‌کند.",
+            "telegram_message_id": 3688,
+            "telegram_url": "https://t.me/Joomla_PR_test/3688"
+        },
+        {
+            "name": "Composer Dependency Changed",
+            "description_fa": "این PR یک وابستگی Composer را تغییر می‌دهد؛ اثر تغییر بر نصب، سازگاری و تست‌ها باید بررسی شود.",
+            "telegram_message_id": 3689,
+            "telegram_url": "https://t.me/Joomla_PR_test/3689"
+        },
+        {
+            "name": "bug",
+            "description_fa": "این PR برای رفع یک رفتار نادرست یا اشکال گزارش‌شده است؛ باید نتیجهٔ اصلاح و نبودِ بازگشت اشکال بررسی شود.",
+            "telegram_message_id": 3690,
+            "telegram_url": "https://t.me/Joomla_PR_test/3690"
+        },
+        {
+            "name": "Code Review",
+            "description_fa": "این PR برای بازبینی دقیق کد علامت‌گذاری شده است؛ تمرکز بر کیفیت، منطق و پیامدهای تغییر است.",
+            "telegram_message_id": 3691,
+            "telegram_url": "https://t.me/Joomla_PR_test/3691"
+        },
+        {
+            "name": "Conflicting Files",
+            "description_fa": "این PR با تغییرات دیگر تداخل فایل دارد و پیش از ادغام باید conflictهای آن برطرف شوند.",
+            "telegram_message_id": 3692,
+            "telegram_url": "https://t.me/Joomla_PR_test/3692"
+        },
+        {
+            "name": "Feature",
+            "description_fa": "این PR یک قابلیت جدید اضافه می‌کند یا قابلیت موجود را گسترش می‌دهد؛ رفتار جدید باید بررسی و آزمایش شود.",
+            "telegram_message_id": 3693,
+            "telegram_url": "https://t.me/Joomla_PR_test/3693"
+        },
+        {
+            "name": "PR-5.4-dev",
+            "description_fa": "این PR برای شاخهٔ توسعهٔ Joomla 5.4 است؛ مقصد تغییرات، شاخهٔ توسعهٔ 5.4 است.",
+            "telegram_message_id": 3694,
+            "telegram_url": "https://t.me/Joomla_PR_test/3694"
+        },
+        {
+            "name": "PR-7.0-dev",
+            "description_fa": "این PR برای شاخهٔ توسعهٔ Joomla 7.0 است؛ مقصد تغییرات، شاخهٔ توسعهٔ 7.0 است.",
+            "telegram_message_id": 3695,
+            "telegram_url": "https://t.me/Joomla_PR_test/3695"
+        },
+        {
+            "name": "RFC",
+            "description_fa": "مخفف Request for Comment است؛ PR برای دریافت نظر و بررسی پیشنهاد پیش از تصمیم نهایی مطرح شده است.",
+            "telegram_message_id": 3696,
+            "telegram_url": "https://t.me/Joomla_PR_test/3696"
+        },
+        {
+            "name": "RMDQ",
+            "description_fa": "مخفف Release Manager Decision Queue است؛ موضوع برای تصمیم‌گیری مدیر انتشار در صف قرار دارد.",
+            "telegram_message_id": 3697,
+            "telegram_url": "https://t.me/Joomla_PR_test/3697"
+        },
+        {
+            "name": "Updates Requested",
+            "description_fa": "از نویسنده خواسته شده PR را اصلاح یا به‌روزرسانی کند؛ طبق توضیح رسمی، تا انجام آن نباید تست شود.",
+            "telegram_message_id": 3698,
+            "telegram_url": "https://t.me/Joomla_PR_test/3698"
+        }
+    ]
 }
