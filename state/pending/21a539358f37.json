@@ -1,0 +1,47 @@
+{
+    "pr": 48282,
+    "is_update": true,
+    "topic_name": "[#48282] - [6.2] اصلاح جهش شیء (object mutation) در ContentHistory::getSha1 و تخت‌سازی ویژگی‌های تو در تو (nested property flattening)",
+    "thread_id": 1092,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏عنوان از «[5.4] Fix ContentHistory::getSha1 object mutation and nested property flattening» به «[6.2] Fix ContentHistory::getSha1 object mutation and nested property flattening» تغییر کرد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «PR-6.2-dev» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «PR-5.4-dev» توسط <a href=\"https://github.com/richard67\">richard67</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Richard Fath\n\n<a href=\"https://github.com/richard67\">richard67</a>\n\n‏۸ آبان ۱۴۰۵ — ساعت ۱۵:۳۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏از آنجایی که نسخه 5.4 به پایان پشتیبانی رفع باگ رسیده و اکنون در حالت پشتیبانی فقط امنیتی قرار دارد، به خودم اجازه دادم که این PR را به 6.2-dev ری‌بیس (rebase) کنم، جایی که اکنون باید رفع باگ‌ها انجام شود. این کار به‌خوبی انجام شد، بنابراین PR تا اینجا همچنان مشکلی ندارد و فقط به ۲ تست موفق انسانی نیاز دارد."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Bhuvan Somisetty\n\n<a href=\"https://github.com/bhuvan-somisetty\">bhuvan-somisetty</a>\n\n‏۸ آبان ۱۴۰۵ — ساعت ۱۸:۰۹"
+        },
+        {
+            "kind": "message",
+            "text": "‏ممنون <a href=\"https://github.com/richard67\">@richard67</a> بابت ری‌بیس (rebase) کردن آن روی 6.2-dev! از کمک شما سپاسگزارم."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۳ آبان ۱۴۰۵ — ساعت ۰۲:۴۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏چرا ما از `json_encode()` و به دنبال آن `json_decode()` برای کپی کردن آبجکت استفاده می‌کنیم؟ آیا کلون کردن آبجکت و آبجکت‌های تودرتوی آن، بدون سربارِ سریال‌سازیِ همه‌چیز به JSON، نتیجه مشابهی نخواهد داشت؟"
+        }
+    ],
+    "last_item_at": "2026-11-13T23:14:52Z",
+    "warnings": [],
+    "notification_message_id": 3217
+}
