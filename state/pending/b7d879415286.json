@@ -1,0 +1,67 @@
+{
+    "pr": 48565,
+    "is_update": true,
+    "topic_name": "[#48565] - [6.2] جداکننده منوی ادمین (Admin Menu Separator) در موقعیت اول نمایش داده نمی‌شود",
+    "thread_id": 327,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏عضو: Richard Fath\n\n<a href=\"https://github.com/richard67\">richard67</a>\n\n‏۲۸ مهر ۱۴۰۵ — ساعت ۱۶:۴۲"
+        },
+        {
+            "kind": "message",
+            "text": "RTC\n‏―――――――――――――――――\n‏این دیدگاه توسط <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48565\">issues.joomla.org/tracker/joomla-cms/48565</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «RTC» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «bug» توسط <a href=\"https://github.com/richard67\">richard67</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏ادغام شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏بسته شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Martin Carl Kopp\n\n<a href=\"https://github.com/MacJoom\">MacJoom</a>\n\n‏۱۴ آبان ۱۴۰۵ — ساعت ۱۷:۵۸"
+        },
+        {
+            "kind": "message",
+            "text": "‏خواهش می‌کنم."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱۴ آبان ۱۴۰۵ — ساعت ۱۸:۰۵"
+        },
+        {
+            "kind": "message",
+            "text": "‏خواهش می‌کنم."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «RTC» توسط <a href=\"https://github.com/QuyTon\">QuyTon</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏ارجاع به: Revert menu separator (<a href=\"https://github.com/joomla/joomla-cms/pull/48902\">https://github.com/joomla/joomla-cms/pull/48902</a>)"
+        },
+        {
+            "kind": "message",
+            "text": "‏ارجاع به: [6.2] Admin menu shows empty \"Menus\" and \"Users\" groups to users without access (regression from #48565) (<a href=\"https://github.com/joomla/joomla-cms/issues/48903\">https://github.com/joomla/joomla-cms/issues/48903</a>)"
+        },
+        {
+            "kind": "message",
+            "text": "‏ارجاع به: [6.2] [AI] Admin menu: hide groups that only contain separators (<a href=\"https://github.com/joomla/joomla-cms/pull/48904\">https://github.com/joomla/joomla-cms/pull/48904</a>)"
+        }
+    ],
+    "last_item_at": "2026-11-23T17:35:19Z",
+    "warnings": [],
+    "notification_message_id": 3220
+}
