@@ -1,0 +1,27 @@
+{
+    "pr": 48824,
+    "is_update": true,
+    "topic_name": "[#48824] - [6.2] حفظ لایه (Layout) ویرایشگر قالب به‌صورت LTR هنگامی که ادمین در حالت RTL است",
+    "thread_id": 1508,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏ارجاع به: Template Manager RTL (<a href=\"https://github.com/joomla/joomla-cms/issues/48780\">https://github.com/joomla/joomla-cms/issues/48780</a>)"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱۹ آبان ۱۴۰۵ — ساعت ۱۲:۰۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏فعلاً آن را می‌بندم."
+        },
+        {
+            "kind": "message",
+            "text": "‏بسته شد"
+        }
+    ],
+    "last_item_at": "2026-11-10T17:30:35Z",
+    "warnings": [],
+    "notification_message_id": 3234
+}
