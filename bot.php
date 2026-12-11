@@ -271,7 +271,7 @@ function handleUpdate(array $update): void
             $target = GitHub::parseTargetUrl('https://github.com/joomla/joomla-cms/' . $segment . '/' . $m[2]);
 
             if ($target !== null) {
-                runTarget($target, true);
+                runTarget($target, true, $messageId > 0 ? $messageId : null);
             }
 
             return;
@@ -484,7 +484,7 @@ function targetLabel(string $type): string
 }
 
 /** @param array{type:string,number:int,url:string,key:string} $target */
-function runTarget(array $target, bool $isUpdate = false): void
+function runTarget(array $target, bool $isUpdate = false, ?int $notificationMessageId = null): void
 {
     global $telegram, $service, $store, $chatId, $log;
 
@@ -504,6 +504,9 @@ function runTarget(array $target, bool $isUpdate = false): void
     }
 
     $jobId = bin2hex(random_bytes(6));
+    if ($notificationMessageId !== null) {
+        $job['notification_message_id'] = $notificationMessageId;
+    }
     $store->savePending($jobId, $job);
     $telegram->editMessageText($chatId, $status['message_id'], buildPreview($job));
     $telegram->sendMessage($chatId, Persian::rtl(
@@ -549,6 +552,15 @@ function handleJobAction(string $action, string $jobId): void
     }
 
     $result = $jobExecutor->execute($jobId, $job);
+
+    if (isset($job['notification_message_id']) && (int) $job['notification_message_id'] > 0) {
+        try {
+            $telegram->deleteMessage($chatId, (int) $job['notification_message_id']);
+        } catch (Throwable $e) {
+            global $log;
+            $log('update notification delete failed: ' . safeErrorSummary($e));
+        }
+    }
 
     // Keep the completion notice in the main conversation, not in the PR topic.
     $telegram->sendMessage($chatId, Persian::rtl($result['text']), null);
