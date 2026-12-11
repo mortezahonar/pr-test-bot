@@ -15,6 +15,10 @@ on:
         description: "Set all bot-managed forum topics to the laboratory test-tube icon"
         type: boolean
         default: false
+      poll_github:
+        description: "Check registered GitHub topics for missed updates"
+        type: boolean
+        default: false
 
   # Safety net: makes sure the webhook is still registered.
   schedule:
@@ -74,7 +78,7 @@ jobs:
         run: php scripts/update_topic_icons.php
 
       - name: Poll GitHub topic changes
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.poll_github)
         run: php bot.php --poll-github
 
       - name: Webhook health check
