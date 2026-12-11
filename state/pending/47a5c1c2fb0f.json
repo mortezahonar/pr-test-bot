@@ -1,0 +1,83 @@
+{
+    "pr": 48644,
+    "is_update": true,
+    "topic_name": "[#48644] - [6.2] بهبود تست‌های API مقاله برای مدیریت خطا، صفحه‌بندی و رابطه دسته",
+    "thread_id": 835,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۸ آبان ۱۴۰۵ — ساعت ۱۷:۱۵"
+        },
+        {
+            "kind": "message",
+            "text": "‏از اینکه این تست‌ها را اضافه کردید، ممنونم. پوشش صفحه‌بندی خوب به نظر می‌رسد و همیشه دیدن چند تست API بیشتر، بهتر از این است که فقط فرض کنیم چون کسی شکایتی نداشته، همه‌چیز درست کار می‌کند.\n\n‏یک چیز هست که می‌خواهم در تست رابطه دسته‌بندی (Category) تغییر کند. شما فرض کرده‌اید که مقاله‌ای که تازه ساخته‌اید، به‌صورت جادویی به‌عنوان اولین آیتم برگشت‌داده‌شده توسط API ظاهر شود. این فرضی خوش‌بینانه است و تضمینی وجود ندارد که همیشه برقرار باشد.\n\n‏پیشنهاد می‌کنم هنگام ایجاد مقاله، شناسه (ID) آن را ذخیره کنید و سپس همان مقالهٔ مشخص را هنگام بررسی رابطهٔ دسته‌بندی درخواست کنید. به این ترتیب، واقعاً رابطهٔ مقاله‌ای را که خودمان ساخته‌ایم تست می‌کنیم، به‌جای اینکه به ترتیبِ برگشت‌داده‌شدن توسط API امید داشته باشیم که دقیقاً همانی باشد که انتظارش را داریم.\n\n‏همچنین نام تست payload خراب (Malformed Payload) را تغییر دهم. ما در اینجا واقعاً یک payload خراب تست نمی‌کنیم، بلکه فقط یک درخواست کاملاً معتبر دیگر را تست می‌کنیم که یک فیلد لازم را کم دارد. این دو با هم فرق دارند.\n\n‏به‌غیر از این موارد، افزوده‌های مفیدی بودند. فقط کمی بیشتر به جزئیات توجه نیاز است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Nicola Galgano\n\n<a href=\"https://github.com/alikon\">alikon</a>\n\n‏۱۸ آبان ۱۴۰۵ — ساعت ۱۷:۱۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏انجام شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Heiko Lübbe\n\n<a href=\"https://github.com/muhme\">muhme</a>\n\n‏۲۰ آبان ۱۴۰۵ — ساعت ۲۰:۴۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/753dcc65ea5a019dbc5aef09d1adde03e6e1ab5b\">753dcc6</a> تست کردم.\n\n‏تست‌شده با JBT (2.8.10 با گزینهٔ `count`) روی 6.2-dev با یک نصب تازهٔ جوملا\n‏* پیش از درخواست ادغام (Pull Request)، `api/com_content/Articles.cy.js` تعداد 10 تست را پاس می‌کند\n‏  * ⚠️ پس از تست، 4 شیء بیشتر در _assets شمارش می‌شوند، همان‌طور که پیش‌تر با <a href=\"https://github.com/joomla/joomla-cms/issues/48735\">#48735</a> دیده شد (و 3 شیء در _workflow_associations)\n‏* درخواست ادغام (Pull Request) با `gh pr checkout 48644` اعمال شد\n‏  * ✅ تست سیستم با 13 تست پاس شد\n‏  * ✅ تست سیستم برای بار دوم پاس شد\n‏  * ⚠️ پس از هر بار اجرای تست، 6 شیء بیشتر در _assets و 4 شیء در _workflow_associations شمارش می‌شوند -> غیرمرتبط با این درخواست ادغام (Pull Request)، بالا را ببینید\n\n‏―――――――――――――――――\n‏این کامنت با <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48644\">issues.joomla.org/tracker/joomla-cms/48644</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۰ آبان ۱۴۰۵ — ساعت ۲۱:۲۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏از نظر من این یک تست ناموفق است، زیرا اگر حذف دارایی‌ها یا پیوندها را تست نکند، همه‌چیز را تست نمی‌کند."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Nicola Galgano\n\n<a href=\"https://github.com/alikon\">alikon</a>\n\n‏۲۲ آبان ۱۴۰۵ — ساعت ۱۴:۰۵"
+        },
+        {
+            "kind": "message",
+            "text": "‏هیچ مورد اضافی دیگری از دارایی‌ها (#__assets) از این تست باقی نمانده است"
+        },
+        {
+            "kind": "message",
+            "text": "‏ارجاع به: API Category update/delete is not cleaning the assets table (<a href=\"https://github.com/joomla/joomla-cms/issues/48735\">https://github.com/joomla/joomla-cms/issues/48735</a>)"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Heiko Lübbe\n\n<a href=\"https://github.com/muhme\">muhme</a>\n\n‏۱۶ آذر ۱۴۰۵ — ساعت ۱۷:۲۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/966fd6cc2b7a5e6c91bea9442eb1c17bf72d6ccb\">966fd6c</a> تست کردم\n\n‏تست‌شده با JBT روی شاخه 6.2-dev به همراه PHP 8.5\n‏* با استفاده از `scripts/test 62 system count api/com_content/Articles.cy.js`\n‏* پیش از درخواست ادغام (Pull Request)\n‏  * ۱۰ تست با موفقیت انجام شد، در هر اجرا ۴ آبجکت بیشتر در جدول `ajbt62_assets` و ۳ آبجکت بیشتر در جدول `ajbt62_workflow_associations` باقی می‌ماند\n‏* اعمال درخواست ادغام (Pull Request) با Patch Tester\n‏  * ✅ ۱۳ تست (۱۰ تست موجود و ۳ تست جدید) چندین بار با موفقیت اجرا شدند\n‏  * ✅ پس از هر اجرا، تعداد آبجکت‌های دیتابیس بدون تغییر است و هیچ ورودی دیگری از `_assets` یا `_workflow_associations` باقی نمی‌ماند\n‏  * ✅ هیچ ورودی غیرعادی در لاگ‌های PHP یا جوملا وجود ندارد، به‌جز:\n‏    * ⚠️ هر اجرا یک ورودی CRITICAL در `administrator/logs/everything.php` ایجاد می‌کند: `Uncaught Throwable of type Tobscure\\JsonApi\\Exception\\InvalidParameterException thrown with message \"Field required: Category\"`\n‏      * ℹ️ این امر ناشی از تست جدید با فیلدهای الزامی مفقود و پاسخ مورد انتظار 400 است. متد `ExceptionHandler::logException()` در هسته جوملا این خطای کلاینت را به همراه stack trace به‌عنوان CRITICAL لاگ می‌کند، در حالی که 404 و 406 به‌عنوان NOTICE در دسته‌بندی `client-error` لاگ می‌شوند. نامربوط به این درخواست ادغام (Pull Request).\n\n‏―――――――――――――――――\n‏این نظر با <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48644\">issues.joomla.org/tracker/joomla-cms/48644</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Allon Moritz\n\n<a href=\"https://github.com/laoneo\">laoneo</a>\n\n‏۱۶ آذر ۱۴۰۵ — ساعت ۱۷:۳۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏تأیید شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «bug» توسط <a href=\"https://github.com/muhme\">muhme</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Heiko Lübbe\n\n<a href=\"https://github.com/muhme\">muhme</a>\n\n‏۱۶ آذر ۱۴۰۵ — ساعت ۱۸:۰۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب `bug` را تنظیم کنید، زیرا با هر بار اجرا، پیش از این درخواست ادغام (Pull Request)، ۴ شیء در `_assets table` و ۳ شیء دیگر در جدول `_workflow_associations` باقی می‌مانند. این درخواست ادغام (Pull Request) تست‌های سیستم را بهبود می‌بخشد و این مشکل را برطرف می‌کند."
+        }
+    ],
+    "last_item_at": "2026-12-07T14:34:47Z",
+    "warnings": [],
+    "notification_message_id": 3228
+}
