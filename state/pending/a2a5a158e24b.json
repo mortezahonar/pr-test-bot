@@ -1,0 +1,43 @@
+{
+    "pr": 48586,
+    "is_update": true,
+    "topic_name": "[#48586] - [6.2] نشانه‌های HTML (Entities) در عنوان صفحه",
+    "thread_id": 331,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏برچسب «bug» توسط <a href=\"https://github.com/richard67\">richard67</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏ادغام شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏بسته شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «RTC» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Viviana Menzel\n\n<a href=\"https://github.com/drmenzelit\">drmenzelit</a>\n\n‏۲۰ آبان ۱۴۰۵ — ساعت ۱۸:۳۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏خواهش می‌کنم. اگر متنی برای ترجمه داشتید، بفرستید."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۰ آبان ۱۴۰۵ — ساعت ۱۸:۴۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏خواهش می‌کنم."
+        }
+    ],
+    "last_item_at": "2026-11-11T15:17:41Z",
+    "warnings": [],
+    "notification_message_id": 3225
+}
