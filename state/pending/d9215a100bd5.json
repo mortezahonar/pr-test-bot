@@ -1,0 +1,131 @@
+{
+    "pr": 48643,
+    "is_update": true,
+    "topic_name": "[#48643] - [6.2] افزودن تست حذف دسته در سرویس‌های وب",
+    "thread_id": 818,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏ارجاع به: API Category update/delete is not cleaning the assets table (<a href=\"https://github.com/joomla/joomla-cms/issues/48735\">https://github.com/joomla/joomla-cms/issues/48735</a>)"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: ThomasFinnern\n\n<a href=\"https://github.com/ThomasFinnern\">ThomasFinnern</a>\n\n‏۸ آبان ۱۴۰۵ — ساعت ۱۹:۰۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/77700e85456e75f0e0b0a997fa762db64f286479\">77700e8</a> تست کرده‌ام\n\n‏دستور تا انتها اجرا می‌شود\n‏نتیجه:\n‏  (اجرا به پایان رسید)\n\n       Spec                                              Tests  Passing  Failing  Pending  Skipped\n‏  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐\n‏  │ √  Categories.cy.js                         00:33        7        7        -        -        - │\n‏  └────────────────────────────────────────────────────────────────────────────────────────────────┘\n‏    √  All specs passed!                        00:33        7        7        -        -        -\n\t\n‏پیش از اعمال درخواست ادغام (PR)، تعداد ۶ تست بود\n‏هیچ دسته‌بندی جدید یا دسته‌بندی زباله‌دانی‌شده‌ای در ویوی بک‌اند وجود ندارد\n\n‏**جدول asset**\n‏این تست باید آیتم‌های باقی‌مانده در جدول asset را نیز بررسی کند\n‏پس از هر تست، یک آیتم باقی‌مانده‌ی دیگر در آنجا وجود دارد.\n‏ما در \"Happy Testing Friday\" بحث کردیم که جدول asset\n‏در واقع هرگز با تست cypress آزمایش نمی‌شود\n\nHeiko یک گزارش مشکل (Issue) در این باره خواهد نوشت.\n\n‏―――――――――――――――――\n‏این نظر با <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48643\">issues.joomla.org/tracker/joomla-cms/48643</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Heiko Lübbe\n\n<a href=\"https://github.com/muhme\">muhme</a>\n\n‏۸ آبان ۱۴۰۵ — ساعت ۱۹:۱۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم 🔴 را به‌صورت ناموفق روی <a href=\"https://github.com/joomla/joomla-cms/commit/77700e85456e75f0e0b0a997fa762db64f286479\">77700e8</a> تست کردم\n\n‏تست در حال اجرا است و دستهٔ حذف‌شده دیگر در بک‌اند قابل مشاهده نیست، اما هنوز ورودی‌هایی در جدول _assets باقی مانده است، <a href=\"https://github.com/joomla/joomla-cms/issues/48735\">#48735</a> را ببینید\n‏―――――――――――――――――\n‏این نظر با <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48643\">issues.joomla.org/tracker/joomla-cms/48643</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Nicola Galgano\n\n<a href=\"https://github.com/alikon\">alikon</a>\n\n‏۱۲ آبان ۱۴۰۵ — ساعت ۱۹:۳۸"
+        },
+        {
+            "kind": "message",
+            "text": "‏من نمی‌توانم یافته‌های شما را بازتولید کنم، <a href=\"https://github.com/joomla/joomla-cms/issues/48735#issuecomment-6608982827\">https://github.com/joomla/joomla-cms/issues/48735#issuecomment-6608982827</a> را ببینید."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Nicola Galgano\n\n<a href=\"https://github.com/alikon\">alikon</a>\n\n‏۱۴ آبان ۱۴۰۵ — ساعت ۱۳:۰۳"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/muhme\">@muhme</a> تست را به‌گونه‌ای بهبود داده‌ام که سناریوی PATCH و DELETE را روی جدول‌های `#__assets` و `#__categories` پوشش دهد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «Conflicting Files» توسط <a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: github-actions[bot]\n\n<a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a>\n\n‏۱۶ آبان ۱۴۰۵ — ساعت ۲۰:۰۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏این درخواست ادغام دارای تعارض است، لطفاً پیش از ارزیابی آن، این تعارض‌ها را برطرف کنید."
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Richard Fath\n\n<a href=\"https://github.com/richard67\">richard67</a>\n\n‏۱۶ آبان ۱۴۰۵ — ساعت ۲۰:۲۰"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/alikon\">@alikon</a> از آنجا که PR <a href=\"https://github.com/joomla/joomla-cms/pull/48648\">#48648</a> ادغام شده است، احتمالاً باید تست جدید خود را در اینجا تنظیم کنید. در توضیحات آن PR ببینید:\n‏> توجه: تستی که در <a href=\"https://github.com/joomla/joomla-cms/pull/48643\">#48643</a> پیشنهاد شده، دسته را با `db_createCategory` ایجاد می‌کند (بدون ردیف asset). با این اصلاح، حذفِ آن به‌جای یک 204 کاذب، 409 برمی‌گرداند؛ بنابراین آن تست باید دسته را از طریق API ایجاد کند.\n\n<a href=\"https://github.com/tecpromotion\">@tecpromotion</a> می‌توانید این را تأیید کنید؟ یا چیزی را اشتباه فهمیده‌ام؟\n\n‏و باید یک تعارض ادغام در اینجا در فایل `tests/System/integration/api/com_content/Categories.cy.js` برطرف شود."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «Conflicting Files» توسط <a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Nicola Galgano\n\n<a href=\"https://github.com/alikon\">alikon</a>\n\n‏۱۸ آبان ۱۴۰۵ — ساعت ۱۳:۰۴"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/richard67\">@richard67</a> \n‏این درخواست ادغام (Pull Request) از قبل از سرویس‌های وب برای دسته‌ها استفاده می‌کند\n‏تداخل برطرف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Heiko Lübbe\n\n<a href=\"https://github.com/muhme\">muhme</a>\n\n‏۲۰ آبان ۱۴۰۵ — ساعت ۲۱:۰۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏این مورد ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/53523a7ce3b09a2b057b1b80176376c9df1f04d4\">53523a7</a> آزمایش کرده‌ام\n\n‏بازآزمایی با JBT (نسخه ۲.۸.۱۰ با گزینه `count`) روی 6.2-dev با نصب تمیز جوملا\n‏* قبل از PR، فایل `api/com_content/Categories.cy.js` شش تست را با موفقیت پاس می‌کند\n‏  * ⚠️ پس از تست، ۲ شیء بیشتر در جدول `_assets` شمرده می‌شود که قبلاً هم با <a href=\"https://github.com/joomla/joomla-cms/issues/48735\">#48735</a> دیده شده بود\n‏* PR با دستور `gh pr checkout 48643` اعمال شد\n‏  * ✅ System Test با ۸ تست پاس شد\n‏  * ✅ System Test بار دوم پاس شد\n‏  * ⚠️ پس از هر بار اجرای تست، ۳ شیء بیشتر در جدول `_assets` شمرده می‌شود -> بی‌ارتباط با این PR، به بالا مراجعه شود\n\n‏―――――――――――――――――\n‏این کامنت با استفاده از برنامه <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48643\">issues.joomla.org/tracker/joomla-cms/48643</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۰ آبان ۱۴۰۵ — ساعت ۲۱:۲۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏از نظر من این یک تست ناموفق است، زیرا اگر جدول دارایی‌ها (assets table) را بررسی نکند، حذف دسته (category deletion) را تست نمی‌کند."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Nicola Galgano\n\n<a href=\"https://github.com/alikon\">alikon</a>\n\n‏۲۲ آبان ۱۴۰۵ — ساعت ۱۲:۴۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏اکنون هیچ آیتم `#__assets` دیگری از این تست باقی نمانده است"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۲ آبان ۱۴۰۵ — ساعت ۱۳:۱۵"
+        },
+        {
+            "kind": "message",
+            "text": "‏سپاسگزارم <a href=\"https://github.com/alikon\">@alikon</a>"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Heiko Lübbe\n\n<a href=\"https://github.com/muhme\">muhme</a>\n\n‏۱۶ آذر ۱۴۰۵ — ساعت ۱۸:۲۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏این مورد را با موفقیت روی ✅ تست کردم <a href=\"https://github.com/joomla/joomla-cms/commit/d0fd727e8c01244dfc75b8077f757fb5316b751a\">d0fd727</a>\n\n‏بار دیگر با JBT روی شاخه تازهٔ 6.2-dev با PHP 8.5 بازتست شد\n‏* با استفاده از `scripts/test 62 system api/com_content/Categories.cy.js count`\n‏* قبل از درخواست ادغام (Pull Request)\n‏  * ۷ تست موفق بود؛ در هر بار اجرا ۳ شیء دیگر در جدول `ajbt62_assets` باقی می‌ماند\n‏* درخواست ادغام (Pull Request) با Patch Tester اعمال شد\n‏  * ✅ ۸ تست (۷ تست موجود و تست جدید `can delete a category`) دو بار پشت سر هم با موفقیت اجرا شدند\n‏  * ✅ پس از هر بار اجرا، تعداد شیءهای پایگاه داده بدون تغییر می‌ماند و دیگر هیچ مدخلی در `_assets` باقی نمی‌ماند\n‏  * ✅ هیچ‌گونه ورودی غیرمعمولی در لاگ PHP یا جوملا ثبت نشد\n\n‏―――――――――――――――――\n‏این کامنت با <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48643\">issues.joomla.org/tracker/joomla-cms/48643</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «bug» توسط <a href=\"https://github.com/muhme\">muhme</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Heiko Lübbe\n\n<a href=\"https://github.com/muhme\">muhme</a>\n\n‏۱۶ آذر ۱۴۰۵ — ساعت ۱۸:۲۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب `bug` را تنظیم کنید، زیرا این درخواست ادغام (Pull Request) نه‌تنها یک تست دیگر اضافه می‌کند، بلکه مشکل باقی ماندن آبجکت‌های دیتابیس پس از تست‌های سیستم را نیز برطرف می‌کند."
+        }
+    ],
+    "last_item_at": "2026-12-07T14:52:20Z",
+    "warnings": [],
+    "notification_message_id": 3227
+}
