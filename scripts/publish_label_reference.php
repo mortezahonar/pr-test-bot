@@ -41,8 +41,14 @@ if (in_array('--update', $argv ?? [], true)) {
             . "\n\n" . htmlspecialchars($description, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
             . "\n\n<a href=\"" . htmlspecialchars($githubUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
             . "\">PRهای باز با این لیبل</a>";
-        $telegram->editMessageText($chatId, (int) $match[1], $text);
-        $updated++;
+        try {
+            $telegram->editMessageText($chatId, (int) $match[1], $text);
+            $updated++;
+        } catch (TelegramApiException $exception) {
+            if ($exception->reason !== 'topic_not_modified') {
+                throw $exception;
+            }
+        }
     }
 
     fwrite(STDOUT, "label reference updated={$updated}\n");
