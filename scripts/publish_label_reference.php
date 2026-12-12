@@ -109,7 +109,7 @@ foreach ($reference['labels'] as &$label) {
     }
 
     $label['telegram_message_id'] = $messageId;
-    $label['telegram_url'] = 'https://t.me/Joomla_PR_test/' . $messageId;
+    $label['telegram_url'] = 'https://t.me/Joomla_PR_test/' . $topicId . '/' . $messageId;
     $published++;
 }
 unset($label);
