@@ -1,0 +1,16 @@
+{
+    "pr": 48772,
+    "is_update": true,
+    "topic_name": "[#48772] - [6.3] استفاده از bdi به‌جای unicode ltr",
+    "thread_id": 1569,
+    "actions": [],
+    "last_item_at": null,
+    "warnings": [
+        "No new items."
+    ],
+    "notification_message_id": 3836,
+    "process_message_ids": [
+        3845,
+        3846
+    ]
+}
