@@ -9,6 +9,8 @@ on:
         description: "Check registered GitHub topics for missed updates"
         type: boolean
         default: true
+  repository_dispatch:
+    types: [poll_github]
 
 concurrency:
   group: pr-test-bot-github-poll

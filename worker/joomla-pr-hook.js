@@ -115,7 +115,7 @@ async function receiveGitHubWebhook(request, env) {
 }
 
 async function triggerGitHubPoll(env) {
-  return fetch('https://api.github.com/repos/' + env.REPO + '/actions/workflows/github-poll.yml/dispatches', {
+  return fetch(`https://api.github.com/repos/${env.REPO}/dispatches`, {
     method: 'POST',
     headers: {
       'Authorization': 'Bearer ' + env.GH_TOKEN,
@@ -123,7 +123,7 @@ async function triggerGitHubPoll(env) {
       'User-Agent': 'pr-bot-hook',
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ ref: 'main', inputs: { poll_github: 'true' } }),
+    body: JSON.stringify({ event_type: 'poll_github' }),
   });
 }
 
