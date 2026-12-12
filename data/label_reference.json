@@ -121,6 +121,14 @@
       "description_fa": "نام این لیبل به «تولیدشده با هوش مصنوعی» اشاره می‌کند. GitHub برای این لیبل توضیح رسمی بیشتری ثبت نکرده است.",
       "telegram_message_id": 3718,
       "telegram_url": "https://t.me/Joomla_PR_test/3101/3718"
+    },
+    {
+      "name": "Webservices",
+      "description_fa": "این لیبل به تغییرات مربوط به Web Services جوملا مربوط است. GitHub برای این لیبل توضیح رسمی بیشتری ثبت نکرده است."
+    },
+    {
+      "name": "b/c break",
+      "description_fa": "طبق توضیح رسمی GitHub، این مورد رفتار را به شکلی ناسازگار تغییر می‌دهد و نیازمند توجه ویژه است."
     }
   ]
 }
