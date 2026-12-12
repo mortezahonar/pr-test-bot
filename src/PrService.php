@@ -407,12 +407,19 @@ final class PrService
         $href = (string) ($links[$label] ?? '');
 
         if ($href === '') {
-            $href = 'https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3A'
-                . rawurlencode($label);
+            $href = $this->labelSearchUrl($label);
         }
 
         return '<a href="' . htmlspecialchars($href, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">'
             . $display . '</a>';
+    }
+
+    private function labelSearchUrl(string $label): string
+    {
+        $simple = preg_match('/^[A-Za-z0-9][A-Za-z0-9._-]*$/', $label) === 1;
+        $encoded = $simple ? rawurlencode($label) : '%22' . urlencode($label) . '%22';
+
+        return 'https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3A' . $encoded;
     }
 
     private function header(string $login, string $association, string $createdAt): string

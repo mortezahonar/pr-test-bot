@@ -1,0 +1,27 @@
+name: update-label-reference
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-label-reference
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
+      PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Update existing label messages
+        run: php scripts/publish_label_reference.php --update

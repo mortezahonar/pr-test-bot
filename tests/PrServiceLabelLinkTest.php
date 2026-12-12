@@ -37,7 +37,7 @@ $special = $method->invoke($service, [
     'login' => 'bot',
     'raw' => ['label' => ['name' => 'Needs: review & test']],
 ]);
-$expectedUrl = 'https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3ANeeds%3A%20review%20%26%20test';
+$expectedUrl = 'https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3A%22Needs%3A+review+%26+test%22';
 if (!str_contains($special, 'Needs: review &amp; test') || !str_contains($special, $expectedUrl)) {
     fwrite(STDERR, "FAIL: special label characters must be escaped and URL-encoded\n");
     exit(1);
