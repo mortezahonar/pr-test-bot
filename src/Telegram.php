@@ -196,7 +196,7 @@ final class Telegram implements TelegramSender
             $params['reply_markup'] = json_encode($keyboard);
         }
 
-        return $this->callText('editMessageText', $params);
+        return $this->rateLimit->call(fn () => $this->callText('editMessageText', $params));
     }
 
     public function editMessageCaption(string $chatId, int $messageId, string $caption): array|bool
