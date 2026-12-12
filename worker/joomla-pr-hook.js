@@ -56,6 +56,10 @@ export default {
 
     return new Response('ok', { status: 200 });
   },
+
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(triggerGitHubPoll(env));
+  },
 };
 
 async function fetchPending(request, env, url) {
@@ -108,6 +112,19 @@ async function receiveGitHubWebhook(request, env) {
   }
 
   return new Response('ok', { status: 200 });
+}
+
+async function triggerGitHubPoll(env) {
+  return fetch('https://api.github.com/repos/' + env.REPO + '/actions/workflows/github-poll.yml/dispatches', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer ' + env.GH_TOKEN,
+      'Accept': 'application/vnd.github+json',
+      'User-Agent': 'pr-bot-hook',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ ref: 'main', inputs: { poll_github: 'true' } }),
+  });
 }
 
 async function dispatch(env, eventType, key) {
