@@ -28,13 +28,16 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       FALLBACK_API_KEY: ${{ secrets.FALLBACK_API_KEY }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      PR_GLOSSARY: ${{ github.workspace }}/data/joomla-translation-glossary.md
+      PR_GLOSSARY: /tmp/pr-bot/joomla-translation-glossary.md
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           ref: main
+
+      - name: Fetch shared Joomla glossary
+        run: bash scripts/fetch_shared_glossary.sh "$PR_GLOSSARY"
 
       - name: Poll GitHub topic changes
         run: php bot.php --poll-github

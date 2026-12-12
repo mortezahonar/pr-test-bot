@@ -23,7 +23,8 @@ $config = [
     'fallback_model'     => (string) (getenv('FALLBACK_MODEL') ?: 'mimo-v2.6-flash:free'),
     'proxy'              => (string) (getenv('PR_BOT_PROXY') ?: ''),
     'state_dir'          => __DIR__ . '/state',
-    'glossary_path'      => (string) (getenv('PR_GLOSSARY') ?: (getenv('HOME') . '/.config/opencode/references/joomla-translation-glossary.md')),
+    'glossary_path'      => (string) (getenv('PR_GLOSSARY') ?: ''),
+    'glossary_url'       => 'https://raw.githubusercontent.com/mortezahonar/jcm-bot/master/data/joomla-translation-glossary.md',
     'link_commit_hashes' => true,
     'allowed_user_ids'   => [],
 ];

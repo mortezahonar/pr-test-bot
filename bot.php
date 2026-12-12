@@ -58,6 +58,14 @@ $glossary = '';
 if ((string) $config['glossary_path'] !== '' && is_file((string) $config['glossary_path'])) {
     $glossary = "دایره‌المعارف ترجمه جوملا (ترجمه‌های استاندارد — این‌ها را عیناً استفاده کن):\n\n"
         . (string) file_get_contents((string) $config['glossary_path']);
+} elseif ((string) ($config['glossary_url'] ?? '') !== '') {
+    $response = Http::json('GET', (string) $config['glossary_url'], [], null, 30);
+    if ($response['status'] !== 200 || !is_string($response['raw']) || trim($response['raw']) === '') {
+        throw new RuntimeException('Shared Joomla glossary could not be fetched.');
+    }
+
+    $glossary = "دایره‌المعارف ترجمه جوملا (ترجمه‌های استاندارد — این‌ها را عیناً استفاده کن):\n\n"
+        . $response['raw'];
 }
 
 $labels = json_decode((string) file_get_contents(__DIR__ . '/data/labels.json'), true) ?: [];
