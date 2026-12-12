@@ -1,0 +1,34 @@
+{
+    "pr": 49075,
+    "is_update": false,
+    "topic_name": "[#49075] - [6.2] [AI] حفظ نام‌های ترجمه‌شده لایه (Layout) قالب‌های والد (Parent Templates) در فرم ماژول",
+    "thread_id": null,
+    "actions": [
+        {
+            "kind": "topic",
+            "name": "[#49075] - [6.2] [AI] حفظ نام‌های ترجمه‌شده لایه (Layout) قالب‌های والد (Parent Templates) در فرم ماژول"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Carsten Volkwein\n\n<a href=\"https://github.com/smarta-lab\">smarta-lab</a>\n\n‏۲۱ آذر ۱۴۰۵ — ساعت ۱۳:۵۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏[6.2] [AI] حفظ نام‌های ترجمه‌شده لایه (Layout) قالب‌های والد در فرم ماژول\n\n<a href=\"https://issues.joomla.org/tracker/joomla-cms/49075\">https://issues.joomla.org/tracker/joomla-cms/49075</a>\n<a href=\"https://github.com/joomla/joomla-cms/pull/49075\">https://github.com/joomla/joomla-cms/pull/49075</a>\n\n‏- [x] <a href=\"https://developer.joomla.org/generative-ai-policy.html\">سیاست هوش مصنوعی مولد</a> را مطالعه کردم و مشارکت من یا با کمک هوش مصنوعی ایجاد نشده است و یا با <a href=\"https://t.me/Joomla_PR_test/211\">این سیاست</a> و مجوز GNU/GPL نسخه ۲ یا بالاتر سازگار است.\n\n‏### خلاصه تغییرات (Summary of Changes)\n\n<a href=\"https://github.com/joomla/joomla-cms/pull/48805\">#48805</a> فایل زبان یک قالب والد را در `ModulesHelper::getTranslatedModulePosition()` بدون زبان پیش‌فرض بارگذاری می‌کند. `ModulelayoutField` بعداً در همان درخواست (Request)، همان فایل را ابتدا با زبان پیش‌فرض بارگذاری می‌کند و سپس `Language::load()` نام‌های لایه (Layout) ترجمه‌شده‌ی والد را با en-GB جایگزین می‌سازد. این باگ مربوط به <a href=\"https://github.com/joomla/joomla-cms/issues/48746\">#48746</a> است که <a href=\"https://github.com/joomla/joomla-cms/pull/47666\">#47666</a> آن را برای خودِ قالب برطرف کرد اما برای والد آن برطرف نساخت.\n\n‏در فرم ماژول، این اتفاق تنها زمانی می‌افتد که قالب فرزند قبل از والد خود در فیلد موقعیت (Position) پردازش شود. در غیر این صورت، والد قبلاً فایل خود را به روش درست بارگذاری کرده است. این حالت زمانی رخ می‌دهد که والد هیچ موقعیتی در `templateDetails.xml` خود نداشته باشد، یا زمانی که فرزند ابتدا در دیتابیس بیاید (برای مثال، پس از نصب مجدد والد).\n\n‏اکنون `ModulesHelper` فایل والد را مانند فایل قالب بارگذاری می‌کند.\n\n‏یک کامیت دوم، همان زنجیره بارگذاری باقی‌مانده از <a href=\"https://github.com/joomla/joomla-cms/pull/32496\">#32496</a> را در `DebugHelper::getDebugActions()` (در com_users) و در مسیر قدیمی `onPrepareForm` مربوط به `CategoryModel::preprocessForm()` تبدیل می‌کند. باگ مشهودی در آنجا شناخته نشده است؛ این کار برای یکپارچگی انجام شده است. این بخشی از <a href=\"https://github.com/joomla/joomla-cms/pull/48811\">#48811</a> بود که به نفع این درخواست ادغام (Pull Request) بسته شد.\n\n‏### دستورالعمل‌های تست\n\n1. بسته زبانی آلمانی را نصب کرده و زبان بخش مدیریت (Administrator) را روی آلمانی تنظیم کنید.\n2. در سیستم > قالب‌های سایت، \"جزئیات و فایل‌های Cassiopeia\" را باز کرده و یک قالب فرزند ایجاد کنید.\n3. برای اینکه فیلد موقعیت (Position) از والد بگذرد، بلاک `` را از `templates/cassiopeia/templateDetails.xml` حذف کنید (پس از تست آن را بازگردانید). فرزند موقعیت‌های خود را نگه می‌دارد.\n4. یک ماژول سایت از نوع منو (Menu) را ویرایش کنید.\n5. تب پیشرفته (Advanced) را باز کرده و به فیلد لایه (Layout) نگاه کنید.\n6. زبان مدیریت را به انگلیسی تغییر داده و بررسی را تکرار کنید.\n\n‏### نتیجه واقعی قبل از اعمال این درخواست ادغام (Pull Request)\n\n‏لایه (Layout) مربوط به Cassiopeia به نام `collapse-metismenu` در بک‌اند آلمانی به‌صورت \"Collapsible Dropdown\" نشان داده می‌شود.\n\n‏### نتیجه مورد انتظار بعد از اعمال این درخواست ادغام (Pull Request)\n\n‏لایه (Layout) در بک‌اند آلمانی به‌صورت \"Dropdown einklappbar\" و در بک‌اند انگلیسی به‌صورت \"Collapsible Dropdown\" نشان داده می‌شود.\n\n‏### لینک به مستندات\n\n‏- [ ] لینک مستندات برای guide.joomla.org: &lt;link&gt;\n‏- [x] هیچ تغییری در مستندات برای راهنمای جوملا (guide.joomla.org) نیاز نیست\n\n‏- [ ] لینک درخواست ادغام (Pull Request) برای manual.joomla.org: &lt;link&gt;\n‏- [x] هیچ تغییری در مستندات برای مستندات جوملا (manual.joomla.org) نیاز نیست"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3699\">PR-6.2-dev</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏ارجاع به: [6.2] [AI] Keep translated template layout names in the module form (<a href=\"https://github.com/joomla/joomla-cms/pull/48811\">https://github.com/joomla/joomla-cms/pull/48811</a>)"
+        },
+        {
+            "kind": "message",
+            "text": "‏ارجاع به: Module layout names from template language files shown in English in non-English backends (<a href=\"https://github.com/joomla/joomla-cms/issues/48746\">https://github.com/joomla/joomla-cms/issues/48746</a>)"
+        }
+    ],
+    "last_item_at": "2026-12-12T10:22:46Z",
+    "warnings": []
+}
