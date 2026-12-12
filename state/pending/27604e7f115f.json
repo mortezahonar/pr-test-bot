@@ -1,0 +1,16 @@
+{
+    "pr": 48580,
+    "is_update": true,
+    "topic_name": "[#48580] - [6.2] فعال‌سازی کنتراست بالا یا تک‌رنگ در تنظیمات دسترسی‌پذیری، عناصر position: fixed را خراب می‌کند",
+    "thread_id": 646,
+    "actions": [],
+    "last_item_at": null,
+    "warnings": [
+        "No new items."
+    ],
+    "notification_message_id": 3827,
+    "process_message_ids": [
+        3875,
+        3876
+    ]
+}
