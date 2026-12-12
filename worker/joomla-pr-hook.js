@@ -126,7 +126,9 @@ async function dispatch(env, eventType, key) {
 async function hmacSignature(value, secret) {
   const key = await crypto.subtle.importKey(
     'raw',
-    new TextEncoder().encode(secret || ''),
+    // Tolerate an accidental leading/trailing newline when the secret is copied
+    // between GitHub and the Worker; GitHub signs the trimmed intended value.
+    new TextEncoder().encode((secret || '').trim()),
     { name: 'HMAC', hash: 'SHA-256' },
     false,
     ['sign']
