@@ -1,0 +1,69 @@
+name: manage-label-reference
+
+on:
+  workflow_dispatch:
+    inputs:
+      label_name:
+        description: "Optional label name to add or edit"
+        required: false
+        type: string
+      description_fa:
+        description: "Persian description; required when label_name is provided"
+        required: false
+        type: string
+      update_existing:
+        description: "Edit all existing label messages from the repository data"
+        required: false
+        type: boolean
+        default: true
+      publish_missing:
+        description: "Publish only labels that do not have a stored Telegram message"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manage-label-reference
+  cancel-in-progress: false
+
+jobs:
+  manage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
+      PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
+      LABEL_NAME: ${{ inputs.label_name }}
+      LABEL_DESCRIPTION: ${{ inputs.description_fa }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Add or edit requested label
+        if: inputs.label_name != '' && inputs.description_fa != ''
+        run: php scripts/edit_label_reference.php --name "$LABEL_NAME" --description "$LABEL_DESCRIPTION"
+
+      - name: Publish missing label messages
+        if: inputs.publish_missing
+        run: php scripts/publish_label_reference.php
+
+      - name: Update existing label messages
+        if: inputs.update_existing
+        run: php scripts/publish_label_reference.php --update
+
+      - name: Persist label reference
+        run: |
+          git config user.name "pr-test-bot"
+          git config user.email "pr-test-bot@users.noreply.github.com"
+          git add data/label_reference.json
+          if git diff --cached --quiet; then
+            echo "label reference unchanged"
+            exit 0
+          fi
+          git commit -m "docs: maintain Telegram label reference"
+          git push
