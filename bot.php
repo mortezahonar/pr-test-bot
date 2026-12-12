@@ -718,10 +718,6 @@ function pollGitHubTopics(): void
 
         try {
             $items = match ($type) {
-                'pr' => array_merge(
-                    $github->issueComments($number),
-                    [['updated_at' => (string) ($github->pull($number)['updated_at'] ?? '')]]
-                ),
                 'discussion' => (array) (($github->discussion($number)['comments']['nodes'] ?? [])),
                 default => $github->issueComments($number),
             };
@@ -734,9 +730,7 @@ function pollGitHubTopics(): void
         $count = 0;
 
         foreach ($items as $item) {
-            // updated_at also catches an edited GitHub comment; PR metadata
-            // above catches title/body/commit/label changes even without a new
-            // issue comment.
+            // updated_at also catches an edited GitHub comment.
             $created = (string) ($item['updated_at'] ?? $item['updatedAt'] ?? $item['created_at'] ?? $item['createdAt'] ?? '');
 
             if ($created === '' || ($after !== '' && $created <= $after)) {
