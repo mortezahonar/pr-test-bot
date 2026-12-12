@@ -1,0 +1,16 @@
+{
+    "pr": 48955,
+    "is_update": true,
+    "topic_name": "[#48955] - [6.2] [AI] استفاده از URL صفحه جاری برای WebPage و BreadcrumbList در Schema.org <a href=\"https://github.com/id\">@id</a>",
+    "thread_id": 2486,
+    "actions": [],
+    "last_item_at": null,
+    "warnings": [
+        "No new items."
+    ],
+    "notification_message_id": 3911,
+    "process_message_ids": [
+        3913,
+        3914
+    ]
+}
