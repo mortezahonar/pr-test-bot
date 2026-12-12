@@ -1,0 +1,16 @@
+{
+    "pr": 48338,
+    "is_update": true,
+    "topic_name": "[#48338] - [6.3] [joomla/database] استفاده از createQuery",
+    "thread_id": 1923,
+    "actions": [],
+    "last_item_at": null,
+    "warnings": [
+        "No new items."
+    ],
+    "notification_message_id": 3824,
+    "process_message_ids": [
+        3884,
+        3885
+    ]
+}
