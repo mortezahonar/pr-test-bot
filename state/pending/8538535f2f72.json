@@ -1,0 +1,22 @@
+{
+    "pr": 48957,
+    "is_update": true,
+    "topic_name": "[#48957] - [6.3] مدیر رسانه (Media Manager): سالم‌سازی نام فایل‌ها هنگام بارگذاری (آپلود)",
+    "thread_id": 2588,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Mohsen sadjadii\n\n<a href=\"https://github.com/sadjadii-sadjadii\">sadjadii-sadjadii</a>\n\n‏۲۱ آذر ۱۴۰۵ — ساعت ۱۴:۳۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این مورد ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/8dc9a45d4c03e4e1d2c05a74db906901fe416219\">8dc9a45</a> تست کردم\n\n<a href=\"https://github.com/hans2103\">@hans2103</a> \n\n‏من این مورد ✅ را با موفقیت روی PR <a href=\"https://github.com/joomla/joomla-cms/pull/48957\">#48957</a> تست کردم (مجدداً با کامیت‌های `aadadc2` و `78b889c` تست شد)\n\n‏تست‌شده روی `6.3-dev` (PHP 8.3 با `intl` فعال):\n\n1. **`Unicode File Names = Yes` و `File Name Format = URL-Friendly`:**\n‏   - فایل‌های `café-crème.jpg` و `запрос-фото.png` در مدیر رسانه (Media Manager) بارگذاری شدند.\n‏   - نام `café-crème.jpg` از طریق مدیر رسانه (Media Manager) به `café-crème-2.jpg` تغییر یافت (`PUT 200`، `Item renamed.`): کاراکترهای یونیکد حفظ شدند.\n‏   - نام `my-holiday-photo-2025.jpg` از طریق مدیر رسانه (Media Manager) به `plain-ascii-test.jpg` تغییر یافت (`PUT 200`): تغییر نام کاراکترهای ساده ASCII مثل قبل کار می‌کند.\n‏   - متدهای `LocalAdapter::move()` (`/запрос-фото.png` → `/retest-folder/запрос-фото.png`) و `LocalAdapter::copy()` (`/café-crème-2.jpg` → `/retest-folder/café-crème-2.jpg`) تست شدند: هر دو موفقیت‌آمیز بودند و نام‌های یونیکد خود را حفظ کردند. *(نکته: رابط کاربری مدیر رسانه (Media Manager) جوملا اقدامات انتقال/کپی (Move/Copy) را نشان نمی‌دهد، بنابراین `move()` و `copy()` مستقیماً روی `LocalAdapter` بررسی شدند.)*\n\n2. **`Unicode File Names = No` و `File Name Format = As Uploaded`:**\n‏   - فایل `Ångström Straße.jpg` از طریق مدیر رسانه (Media Manager) بارگذاری شد: همان‌طور که انتظار می‌رفت به‌صورت `Angstrom Strasse.jpg` ذخیره شد.\n\n‏دستور `php -l` روی تمام فایل‌های PHP تغییریافته بدون هیچ خطای سینتکسی انجام شد.\n\n‏همچنین تمام ۱۸ نام فایل موجود در جدول PR در هر ۴ حالت تنظیمات (از جمله `18 Ångström Straße.jpg` → `18 Angstrom Strasse.jpg`) بررسی شدند، به‌علاوه `LocalAdapter::copy()` و `LocalAdapter::move()` روی تمام ۱۸ فایل به درون یک پوشه جدید تحت حالت `URL-Friendly` + `Unicode File Names = Yes`: ۱۸/۱۸ با جدول مطابقت داشتند و ۱۸/۱۸ نام‌های دقیق یونیکد خود را هنگام کپی و انتقال حفظ کردند.\n‏―――――――――――――――――\n‏این کامنت با <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48957\">issues.joomla.org/tracker/joomla-cms/48957</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-12T11:06:28Z",
+    "warnings": [],
+    "process_message_ids": [
+        3808,
+        3809
+    ]
+}
