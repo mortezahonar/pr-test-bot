@@ -603,6 +603,8 @@ function handleJobAction(string $action, string $jobId): void
         removeUpdateNotification((int) $job['notification_message_id']);
     }
 
+    clearGitHubNotification($job);
+
     // Keep update completion notices in the target topic; new translations stay in the main topic.
     $completionThreadId = !empty($job['is_update']) ? (int) ($job['thread_id'] ?? 0) : 0;
     $telegram->sendMessage($chatId, Persian::rtl($result['text']), $completionThreadId > 0 ? $completionThreadId : null);
@@ -634,6 +636,72 @@ function removeUpdateNotification(int $messageId): void
     } catch (Throwable $e) {
         $log('update notification fallback failed: ' . safeErrorSummary($e));
     }
+}
+
+function clearGitHubNotification(array $job): void
+{
+    global $store;
+
+    $number = (int) ($job['pr'] ?? 0);
+    if ($number < 1) {
+        return;
+    }
+
+    $type = (string) ($job['source_type'] ?? 'pr');
+    if ($type === 'pr') {
+        $topic = $store->loadTopic($number);
+        if ($topic === null) {
+            return;
+        }
+
+        unset($topic['notification_message_id']);
+        $store->saveTopic($number, $topic);
+
+        return;
+    }
+
+    $key = $type . '-' . $number;
+    $topic = $store->loadTypedTopic($key);
+    if ($topic === null) {
+        return;
+    }
+
+    unset($topic['notification_message_id']);
+    $store->saveTypedTopic($key, $topic);
+}
+
+/** Send one reusable notification per registered GitHub topic. */
+function notifyGitHubUpdate(array $target, array &$topic): void
+{
+    global $telegram, $chatId;
+
+    $label = $target['type'] === 'pr' ? 'PR' : ($target['type'] === 'issue' ? 'ایشو' : 'دیسکاشن');
+    $text = Persian::rtl('🔔 ' . $label . ' #' . $target['number'] . " در GitHub به‌روزرسانی شد.");
+    $keyboard = ['inline_keyboard' => [[[
+        'text' => '🔄 آپدیت',
+        'callback_data' => 'ghupd:' . $target['type'] . ':' . $target['number'],
+    ]]]];
+    $messageId = (int) ($topic['notification_message_id'] ?? 0);
+
+    if ($messageId > 0) {
+        try {
+            $telegram->editMessageText((string) $chatId, $messageId, $text, $keyboard);
+
+            return;
+        } catch (TelegramApiException $e) {
+            if ($e->reason !== 'message_not_found') {
+                throw $e;
+            }
+        }
+    }
+
+    $sent = $telegram->sendMessage((string) $chatId, $text, (int) $topic['thread_id'], $keyboard);
+    $newMessageId = (int) ($sent['message_id'] ?? 0);
+    if ($newMessageId < 1) {
+        throw new RuntimeException('GitHub update notification did not return a message id.');
+    }
+
+    $topic['notification_message_id'] = $newMessageId;
 }
 
 function updateKeyboard(string $type, int $number): array
@@ -668,16 +736,12 @@ function handleGitHubEvent(array $envelope): void
         return;
     }
 
-    $label = $target['type'] === 'pr' ? 'PR' : ($target['type'] === 'issue' ? 'ایشو' : 'دیسکاشن');
-    $telegram->sendMessage(
-        $chatId,
-        Persian::rtl('🔔 ' . $label . ' #' . $target['number'] . " در GitHub به‌روزرسانی شد."),
-        (int) $topic['thread_id'],
-        ['inline_keyboard' => [[[
-            'text' => '🔄 آپدیت',
-            'callback_data' => 'ghupd:' . $target['type'] . ':' . $target['number'],
-        ]]]]
-    );
+    $eventAt = githubEventTimestamp((string) ($envelope['event'] ?? ''), $envelope['github_event']);
+    if ($eventAt !== '' && $eventAt > (string) ($topic['last_github_seen_at'] ?? '')) {
+        $topic['last_github_seen_at'] = $eventAt;
+    }
+
+    notifyGitHubUpdate($target, $topic);
 
     if ($delivery !== '') {
         if ($target['type'] === 'pr') {
@@ -693,6 +757,23 @@ function handleGitHubEvent(array $envelope): void
     }
 
     $log('github update notified: ' . $target['type'] . '-' . $target['number']);
+}
+
+function githubEventTimestamp(string $event, array $payload): string
+{
+    $item = match ($event) {
+        'issue_comment', 'discussion_comment', 'pull_request_review_comment' => $payload['comment'] ?? null,
+        'pull_request' => $payload['pull_request'] ?? null,
+        'issues' => $payload['issue'] ?? null,
+        'discussion' => $payload['discussion'] ?? null,
+        default => null,
+    };
+
+    if (!is_array($item)) {
+        return '';
+    }
+
+    return (string) ($item['updated_at'] ?? $item['updatedAt'] ?? $item['created_at'] ?? $item['createdAt'] ?? '');
 }
 
 /**
@@ -747,16 +828,10 @@ function pollGitHubTopics(): void
             continue;
         }
 
-        $label = $type === 'discussion' ? 'دیسکاشن' : ($type === 'issue' ? 'ایشو' : 'PR');
-        $telegram->sendMessage(
-            $chatId,
-            Persian::rtl('🔔 ' . $label . ' #' . $number . " در GitHub به‌روزرسانی شد."),
-            (int) ($topic['thread_id'] ?? 0),
-            ['inline_keyboard' => [[[
-                'text' => '🔄 آپدیت',
-                'callback_data' => 'ghupd:' . $type . ':' . $number,
-            ]]]]
-        );
+        notifyGitHubUpdate([
+            'type' => $type,
+            'number' => $number,
+        ], $topic);
 
         $topic['last_github_seen_at'] = $newest;
 

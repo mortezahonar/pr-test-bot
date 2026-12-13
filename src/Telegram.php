@@ -63,6 +63,8 @@ final class Telegram implements TelegramSender
             str_contains($description, 'topic_closed') => 'topic_closed',
             str_contains($description, 'not enough rights'),
             str_contains($description, 'administrator rights') => 'not_enough_rights',
+            str_contains($description, 'message to edit not found'),
+            str_contains($description, 'message not found') => 'message_not_found',
             str_contains($description, 'custom emoji'),
             str_contains($description, 'icon_custom_emoji_id') => 'invalid_topic_icon',
             str_contains($description, 'bad request') => 'bad_request',
