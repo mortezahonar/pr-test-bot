@@ -1,0 +1,54 @@
+{
+    "pr": 49078,
+    "is_update": true,
+    "topic_name": "[#49078] - [6.3] فعال‌سازی ویرایش Schema.org در فرم‌های مطلب فرانت‌اند",
+    "thread_id": 3966,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Sergio leal priere\n\n<a href=\"https://github.com/Sergiito13\">Sergiito13</a>\n\n‏۲۲ آذر ۱۴۰۵ — ساعت ۱۴:۴۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏ممنون، <a href=\"https://github.com/brianteeman\">@brianteeman</a>. این تب **Schema** در ویرایشگر مطلب فرانت‌اند است. درخواست ادغام (PR) آن را برای کاربرانی که از قبل دسترسی ویرایش مطلب را دارند اضافه می‌کند، تا همان‌طور که در <a href=\"https://github.com/joomla/joomla-cms/issues/48779\">#48779</a> درخواست شده بود، بتوانند داده‌های ساختاریافته‌ی آن را بدون رفتن به پنل مدیریت به‌روزرسانی کنند. این کار نحوه کارکرد Schema.org را برای مخاطبین تغییر نمی‌دهد.\n\n<a href=\"https://github.com/user-attachments/assets/476dd85d-670f-405a-a797-7abb57998313\">تب Schema در ویرایشگر مطلب فرانت‌اند</a>"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۲ آذر ۱۴۰۵ — ساعت ۱۴:۵۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏بله، این را می‌دانم - حرف من این است که اگر ویرایش اسکیمای فرانت‌اند (Front-end Schema Editing) را برای مقالات (Articles) پیاده‌سازی می‌کنیم، باید برای تمام کامپوننت‌هایی (Components) که از اسکیما (Schema) پشتیبانی می‌کنند نیز فعال شود - فقط به این دلیل که گزارش اولیه محدودهٔ محدودی داشت، به این معنی نیست که این موضوع هم باید محدود باشد."
+        },
+        {
+            "kind": "message",
+            "text": "Morteza Honar\n\n<a href=\"https://github.com/mortezahonar\">mortezahonar</a>\n\n‏۲۲ آذر ۱۴۰۵ — ساعت ۱۵:۵۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏برای مقالات (`com_content`) با موفقیت تست شد. اسکیماهای `Person` و `Organization` طبق انتظار کار می‌کنند.\n\n‏با این حال، همان‌طور که <a href=\"https://github.com/brianteeman\">@brianteeman</a> اشاره کرد، برای مخاطبان (`com_contact`) کار نمی‌کند."
+        },
+        {
+            "kind": "message",
+            "text": "Sergio leal priere\n\n<a href=\"https://github.com/Sergiito13\">Sergiito13</a>\n\n‏۲۲ آذر ۱۴۰۵ — ساعت ۱۸:۳۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏ممنون بابت بازخورد، <a href=\"https://github.com/brianteeman\">@brianteeman</a> و <a href=\"https://github.com/mortezahonar\">@mortezahonar</a>. درخواست ادغام (PR) را به‌روزرسانی کردم تا تب اسکیما (Schema) به ویرایشگر مخاطب در فرانت‌اند برای کاربرانی که از قبل دسترسی ویرایش مخاطب را دارند اضافه شود. یک اسکیما Person را از فرانت‌اند ذخیره کردم و تأیید کردم که همان مقادیر در ویرایشگر بخش ادمین نیز ظاهر می‌شوند. همچنین بررسی کردم که تب اسکیما (Schema) همچنان در ویرایشگر مقاله در فرانت‌اند نمایش داده می‌شود.\n\n‏تمام ۵۳ کار در مجموعه CI جوملا با موفقیت سپری شدند و Drone نیز پاس شد. گردش کار مجزای \"Detect merge conflicts\" شروع نشد؛ GitHub همچنان درخواست ادغام (PR) را به‌صورت قابل ادغام گزارش می‌کند.\n\n‏آیا می‌توانید در صورت امکان، ویرایش مخاطب در فرانت‌اند را مجدداً تست کنید؟"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۲ آذر ۱۴۰۵ — ساعت ۱۸:۴۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏جهت اطلاع، اکشنِ «تشخیص تداخل‌های ادغام» (detect merge conflicts) نیاز به به‌روزرسانی دارد - این موضوع ارتباطی به این PR ندارد."
+        }
+    ],
+    "last_item_at": "2026-12-13T15:10:34Z",
+    "warnings": [],
+    "notification_message_id": 4031,
+    "process_message_ids": [
+        4042
+    ]
+}
