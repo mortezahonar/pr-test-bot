@@ -1,0 +1,23 @@
+{
+    "pr": 49077,
+    "is_update": true,
+    "topic_name": "[#49077] - [6.3] [AI] اصلاح و گسترش داده‌های نمونه آزمایشی",
+    "thread_id": 3944,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Morteza Honar\n\n<a href=\"https://github.com/mortezahonar\">mortezahonar</a>\n\n‏۲۲ آذر ۱۴۰۵ — ساعت ۰۳:۵۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏من نتوانستم این مورد را با استفاده از Joomla Playground تست کنم. یک پیام خطای قرمز نمایش می‌دهد:\n‏`The file marked for modification does not exist: phpstan-baseline.neon`\n\n‏این موضوع خارج از بحث است، اما عالی می‌شد اگر محیط Playground شامل این فایل می‌بود.\n<a href=\"https://github.com/HermanPeeren\">@HermanPeeren</a> \n\n‏یا اینکه مفید بود اگر یک برچسب (label) نشان می‌داد که آیا یک PR از طریق Playground قابل تست است یا خیر.\n\n‏فقط یک پیشنهاد بود."
+        }
+    ],
+    "last_item_at": "2026-12-13T00:24:41Z",
+    "warnings": [],
+    "notification_message_id": 3949,
+    "process_message_ids": [
+        3950,
+        3951
+    ]
+}
