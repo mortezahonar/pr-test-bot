@@ -51,5 +51,8 @@
     "process_message_ids": [
         4032,
         4033
-    ]
+    ],
+    "next_action": 8,
+    "sent": 8,
+    "photos": 0
 }
