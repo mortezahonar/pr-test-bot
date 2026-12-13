@@ -1,0 +1,23 @@
+{
+    "pr": 49075,
+    "is_update": true,
+    "topic_name": "[#49075] - [6.2] [AI] نام‌های ترجمه‌شدهٔ لایه‌های (Layout) قالب‌های والد را در فرم ماژول حفظ کن",
+    "thread_id": 3924,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۲۲ آذر ۱۴۰۵ — ساعت ۰۶:۲۸"
+        },
+        {
+            "kind": "message",
+            "text": "‏> ممنون از تست شما، <a href=\"https://github.com/mortezahonar\">@mortezahonar</a>. شما هیچ‌کدام از مراحل را از قلم نینداختید. مشکل از دستورالعمل‌های من است: باگ از <a href=\"https://github.com/joomla/joomla-cms/pull/48805\">#48805</a> ناشی می‌شود که پس از نسخه 6.2.2 ادغام شده و تا این لحظه فقط در 6.2-dev وجود دارد. در نسخه 6.2.2، فایل زبان والد در این مرحله اصلاً بارگذاری نمی‌شود، بنابراین چیزی برای بازنویسی (overwrite) وجود ندارد.\n‏> \n‏> آیا می‌توانید دوباره با یک <a href=\"https://developer.joomla.org/nightly-builds.html\">بیلد شبانه (nightly build) 6.2</a> فعلی تست کنید؟ من این مورد را به دستورالعمل‌های تست اضافه کرده‌ام.\n\n‏سلام <a href=\"https://github.com/smarta-lab\">@smarta-lab</a>، من با جوملا 6.2.3-dev مورخ ۷ دسامبر همان نتیجه‌ای را می‌گیرم که <a href=\"https://github.com/mortezahonar\">@mortezahonar</a> داشت، بنابراین من هم نمی‌توانم مرحله BEFORE را رد کنم... و همین الان بیلد شبانه (Nightly Build) مورخ ۱۳ دسامبر ۲۰۲۶ را دانلود کردم و همچنان نمی‌توانم با وضعیت BEFORE مطابقت پیدا کنم، من این را دریافت می‌کنم:\n\n‏\"Dropdown einklappbar\" در بخش ادمین (backend) آلمانی... \n\n‏مورد بالا در یک محیط میزبانی (hosting environment) است... و برای اینکه مطمئن شوم دقیق عمل کرده‌ام، یک جوملا 6.2.2 را به‌صورت محلی از طریق DDev/Orbstack/DDrovr بالا آوردم و به همان نتایج رسیدم؛( فرض می‌کنم شما خودتان این را تست کرده‌اید، بنابراین مطمئن نیستم چه کاری را اشتباه انجام می‌دهم؛("
+        }
+    ],
+    "last_item_at": "2026-12-13T02:58:15Z",
+    "warnings": [],
+    "notification_message_id": 3972,
+    "process_message_ids": [
+        3973,
+        3974
+    ]
+}
