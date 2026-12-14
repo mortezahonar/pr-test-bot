@@ -1,0 +1,39 @@
+{
+    "pr": 49078,
+    "is_update": true,
+    "topic_name": "[#49078] - [6.3] فعال‌سازی ویرایش Schema.org در فرم‌های مقالات فرانت‌اند",
+    "thread_id": 3966,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۳ آذر ۱۴۰۵ — ساعت ۱۳:۲۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏به نظر من باید از هاردکد کردن کامپوننت‌های پشتیبانی‌شده در اینجا خودداری کنیم.\n\n‏متد موجود `isSupported()` در حال حاضر تعیین می‌کند که آیا یک کامپوننت از Schema.org پشتیبانی می‌کند یا خیر؛ این کار را با بررسی اینکه آیا رابط `SchemaorgServiceInterface` را پیاده‌سازی می‌کند و آیا کانتکست در `getSchemaorgContexts()` ثبت شده است یا نه، انجام می‌دهد.\n\n‏آیا منطقی‌تر نیست که به‌جای معرفی لیست دوم کامپوننت‌های پشتیبانی‌شده در `isSiteEditForm()`، از همان مکانیزم برای ویرایش فرانت‌اند (Frontend Editing) استفاده کنیم؟\n\n‏در غیر این صورت، هر زمان که کامپوننت دیگری پشتیبانی از Schema.org را اضافه کند، ما احتمالاً باید به‌خاطر داشته باشیم که این متد را نیز به‌روزرسانی کنیم و یک کامپوننت غیرهسته‌ای (non-core) هرگز قادر نخواهد بود از schema.org در فرانت‌اند استفاده کند.\n\n‏هدف باید این باشد که ویرایش Schema.org در فرانت‌اند برای هر کامپوننتی که از Schema.org پشتیبانی می‌کند در دسترس باشد، البته مشروط به اینکه کاربر دسترسی‌های ویرایشی مناسب را داشته باشد، نه اینکه آن را به یک لیست هاردکد شده از کامپوننت‌ها محدود کنیم.\n\n‏همچنین مشکلی در بررسی `&& !$app->getIdentity()->guest` شما وجود دارد.\n‏این یک بررسی مجوز (authorisation check) نیست. دسترسی‌های ویرایشی کامپوننت زیرین باید مرجع اصلی برای تعیین این باشد که آیا کاربر واقعاً می‌تواند آن آیتم را ویرایش کند یا خیر."
+        },
+        {
+            "kind": "message",
+            "text": "Sergio leal priere\n\n<a href=\"https://github.com/Sergiito13\">Sergiito13</a>\n\n‏۲۳ آذر ۱۴۰۵ — ساعت ۱۵:۲۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏ممنون، <a href=\"https://github.com/brianteeman\">@brianteeman</a>. من PR را در `2459cbd` به‌روزرسانی کردم تا به‌جای کدگذاری سخت (hardcoding) کامپوننت‌های پشتیبانی‌شده، از `isSupported()` برای ویرایش Schema.org در فرانت‌اند استفاده شود. پلاگین دیگر کاربر واردشده را به‌صورت خودکار برای ویرایش مجاز نمی‌داند؛ مجوز همچنان با خودِ کامپوننت است. من ذخیره‌سازی در فرانت‌اند را برای مقالات (Articles) و مخاطبین (Contacts) بررسی کردم و بررسی‌های GitHub Actions و Drone در این کامیت با موفقیت انجام شد."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۳ آذر ۱۴۰۵ — ساعت ۱۵:۴۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/2459cbda6114a657bae218a80563da106a5f37fa\">2459cbd</a> تست کردم.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49078\">issues.joomla.org/tracker/joomla-cms/49078</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-14T12:14:06Z",
+    "warnings": [],
+    "notification_message_id": 4069,
+    "process_message_ids": [
+        4100,
+        4101
+    ]
+}
