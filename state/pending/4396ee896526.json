@@ -1,0 +1,23 @@
+{
+    "pr": 49077,
+    "is_update": true,
+    "topic_name": "[#49077] - [6.3] [AI] اصلاح و گسترش داده‌های نمونه برای تست",
+    "thread_id": 3944,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Morteza Honar\n\n<a href=\"https://github.com/mortezahonar\">mortezahonar</a>\n\n‏۲۳ آذر ۱۴۰۵ — ساعت ۱۶:۰۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏احتمالاً نتیجه تست را کمی زود علامت‌گذاری کردم. اگر نیاز باشد، آن را بازمی‌گردانم."
+        }
+    ],
+    "last_item_at": "2026-12-14T12:36:10Z",
+    "warnings": [],
+    "notification_message_id": 4109,
+    "process_message_ids": [
+        4111,
+        4112
+    ]
+}
