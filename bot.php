@@ -828,10 +828,15 @@ function pollGitHubTopics(): void
             continue;
         }
 
-        notifyGitHubUpdate([
-            'type' => $type,
-            'number' => $number,
-        ], $topic);
+        try {
+            notifyGitHubUpdate([
+                'type' => $type,
+                'number' => $number,
+            ], $topic);
+        } catch (Throwable $e) {
+            $log('github notification failed for ' . $type . '-' . $number . ': ' . safeErrorSummary($e));
+            continue;
+        }
 
         $topic['last_github_seen_at'] = $newest;
 

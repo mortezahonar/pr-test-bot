@@ -23,9 +23,9 @@ final class Telegram implements TelegramSender
      *
      * @param array<string, mixed> $params
      */
-    public function call(string $method, array $params = [], int $timeout = 60): mixed
+    public function call(string $method, array $params = [], int $timeout = 60, int $networkRetries = 0): mixed
     {
-        $res = Http::form($this->url($method), $params, $timeout);
+        $res = Http::form($this->url($method), $params, $timeout, $networkRetries);
 
         if (!is_array($res['json']) || ($res['json']['ok'] ?? false) !== true) {
             throw $this->apiFailure($method, $res);
@@ -78,10 +78,10 @@ final class Telegram implements TelegramSender
      *
      * @param array<string, mixed> $params
      */
-    private function callText(string $method, array $params, int $timeout = 60): mixed
+    private function callText(string $method, array $params, int $timeout = 60, int $networkRetries = 0): mixed
     {
         try {
-            return $this->call($method, $params, $timeout);
+            return $this->call($method, $params, $timeout, $networkRetries);
         } catch (TelegramApiException $e) {
             if (!$e->parseError) {
                 throw $e;
@@ -107,7 +107,7 @@ final class Telegram implements TelegramSender
                 }
             }
 
-            return $this->call($method, $params, $timeout);
+            return $this->call($method, $params, $timeout, $networkRetries);
         }
     }
 
@@ -198,7 +198,7 @@ final class Telegram implements TelegramSender
             $params['reply_markup'] = json_encode($keyboard);
         }
 
-        return $this->rateLimit->call(fn () => $this->callText('editMessageText', $params));
+        return $this->rateLimit->call(fn () => $this->callText('editMessageText', $params, 60, 2));
     }
 
     public function editMessageCaption(string $chatId, int $messageId, string $caption): array|bool

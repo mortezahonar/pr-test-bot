@@ -63,37 +63,45 @@ final class Http
     /**
      * Multipart/form POST. Returns ['status' => int, 'raw' => string, 'json' => mixed].
      */
-    public static function form(string $url, array $fields, int $timeout = 60): array
+    public static function form(string $url, array $fields, int $timeout = 60, int $networkRetries = 0): array
     {
-        $ch = curl_init($url);
+        $networkRetries = max(0, min(2, $networkRetries));
 
-        $opts = [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_POST           => true,
-            CURLOPT_POSTFIELDS     => $fields,
-            CURLOPT_TIMEOUT        => $timeout,
-            CURLOPT_CONNECTTIMEOUT => 20,
-        ];
+        for ($attempt = 0; $attempt <= $networkRetries; $attempt++) {
+            $ch = curl_init($url);
 
-        if (self::$proxy !== '') {
-            $opts[CURLOPT_PROXY] = self::$proxy;
+            $opts = [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_POST           => true,
+                CURLOPT_POSTFIELDS     => $fields,
+                CURLOPT_TIMEOUT        => $timeout,
+                CURLOPT_CONNECTTIMEOUT => 20,
+            ];
+
+            if (self::$proxy !== '') {
+                $opts[CURLOPT_PROXY] = self::$proxy;
+            }
+
+            curl_setopt_array($ch, $opts);
+
+            $raw = curl_exec($ch);
+            $error = curl_error($ch);
+            $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+
+            if ($raw !== false) {
+                return [
+                    'status' => $status,
+                    'raw'    => $raw,
+                    'json'   => json_decode($raw, true),
+                ];
+            }
+
+            if ($attempt < $networkRetries) {
+                sleep($attempt + 1);
+            }
         }
 
-        curl_setopt_array($ch, $opts);
-
-        $raw = curl_exec($ch);
-        $error = curl_error($ch);
-        $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
-
-        if ($raw === false) {
-            throw new RuntimeException('HTTP form request failed: ' . $error . ' (' . $url . ')');
-        }
-
-        return [
-            'status' => $status,
-            'raw'    => $raw,
-            'json'   => json_decode($raw, true),
-        ];
+        throw new RuntimeException('HTTP form request failed: ' . $error . ' (' . $url . ')');
     }
 }
