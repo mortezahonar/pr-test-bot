@@ -1,0 +1,52 @@
+{
+    "pr": 49077,
+    "is_update": true,
+    "topic_name": "[#49077] - [6.3] [AI] اصلاح و گسترش داده‌های نمونه برای تست",
+    "thread_id": 3944,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۳ آذر ۱۴۰۵ — ساعت ۱۴:۱۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏دو خطای کوچک در ماژول منوی All Front End Views پیدا کردم - یک درخواست ادغام (Pull Request) به شاخه (Branch) شما ارسال کردم."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۳ آذر ۱۴۰۵ — ساعت ۱۴:۱۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏مایلم فیلد یادداشت (note) استفاده شود - از آنجایی که این فیلد قابل‌جستجو است، می‌توان از آن برای یافتن داده‌های نمونه استفاده کرد که سپس قابل‌حذف هستند.\n\n‏این تغییر باید برای هوش مصنوعی آسان باشد - ارزش انجام دستی را ندارد."
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/1169329c-7c44-4738-8698-17bd3c4a4d08",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۳ آذر ۱۴۰۵ — ساعت ۱۴:۱۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏در غیر این صورت همه‌چیز خوب به نظر می‌رسد - و قطعاً بهتر از قبل است"
+        },
+        {
+            "kind": "message",
+            "text": "Morteza Honar\n\n<a href=\"https://github.com/mortezahonar\">mortezahonar</a>\n\n‏۲۳ آذر ۱۴۰۵ — ساعت ۱۴:۵۵"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/cba842691874e5dd8ace61772665e2c9157d8d36\">cba8426</a> تست کردم.\n\n‏ممنون.\n‏―――――――――――――――――\n‏این کامنت با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49077\">issues.joomla.org/tracker/joomla-cms/49077</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-14T11:25:09Z",
+    "warnings": [],
+    "notification_message_id": 4082,
+    "process_message_ids": [
+        4083,
+        4084
+    ]
+}
