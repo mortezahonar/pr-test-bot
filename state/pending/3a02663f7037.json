@@ -1,0 +1,23 @@
+{
+    "pr": 48957,
+    "is_update": true,
+    "topic_name": "[#48957] - [6.3] مدیریت رسانه (Media Manager): پاک‌سازی نام فایل‌ها هنگام بارگذاری (Upload)",
+    "thread_id": 2588,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Hans Kuijpers\n\n<a href=\"https://github.com/hans2103\">hans2103</a>\n\n‏۲۲ آذر ۱۴۰۵ — ساعت ۲۲:۵۹"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/krishnagandhicode\">@krishnagandhicode</a> لطفاً این PR را دوباره روی وضعیت RTC قرار دهید؟ این PR اکنون دو تست موفق انسانی روی آخرین نسخه (cb9136d838) توسط <a href=\"https://github.com/sadjadii-sadjadii\">@sadjadii-sadjadii</a> و <a href=\"https://github.com/exlemor\">@exlemor</a> دارد و تمام بررسی‌های CI نیز با موفقیت انجام شده‌اند.\n\n‏از هر دوی شما بابت تست مجدد متشکرم!"
+        }
+    ],
+    "last_item_at": "2026-12-13T19:29:34Z",
+    "warnings": [],
+    "notification_message_id": 4062,
+    "process_message_ids": [
+        4063,
+        4064
+    ]
+}
