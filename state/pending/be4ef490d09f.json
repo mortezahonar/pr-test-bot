@@ -1,0 +1,35 @@
+{
+    "pr": 49075,
+    "is_update": true,
+    "topic_name": "[#49075] - [6.2] [AI] نام‌های ترجمه‌شدهٔ لایه‌های (Layout) قالب‌های والد را در فرم ماژول حفظ کن",
+    "thread_id": 3924,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Morteza Honar\n\n<a href=\"https://github.com/mortezahonar\">mortezahonar</a>\n\n‏۲۳ آذر ۱۴۰۵ — ساعت ۱۱:۱۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/ca455e5aac9959b31f59b76ae29b6807049391f8\">ca455e5</a> تست کردم.\n\n‏ممنون.\n‏―――――――――――――――――\n‏این نظر با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49075\">issues.joomla.org/tracker/joomla-cms/49075</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Krishna Gandhi\n\n<a href=\"https://github.com/krishnagandhicode\">krishnagandhicode</a>\n\n‏۲۳ آذر ۱۴۰۵ — ساعت ۱۱:۳۰"
+        },
+        {
+            "kind": "message",
+            "text": "RTC، چرا که دو تست انسانی موفق را پشت سر گذاشته است.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49075\">issues.joomla.org/tracker/joomla-cms/49075</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3704\">RTC</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        }
+    ],
+    "last_item_at": "2026-12-14T08:00:07Z",
+    "warnings": [],
+    "notification_message_id": 4068,
+    "process_message_ids": [
+        4070,
+        4071
+    ]
+}
