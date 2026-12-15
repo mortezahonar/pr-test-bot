@@ -1,0 +1,15 @@
+{
+    "49078": {
+        "thread_id": 3966,
+        "topic": "[#49078] - [6.3] فعال‌سازی ویرایش Schema.org در فرم‌های مقالات فرانت‌اند",
+        "source_type": "pr",
+        "source_url": "",
+        "last_comment_at": "2026-12-14T12:14:06Z",
+        "last_item_at": "2026-12-12T23:16:06Z",
+        "created_at": "2026-12-13T01:06:37Z",
+        "tracker": "https://issues.joomla.org/tracker/joomla-cms/49078",
+        "github": "https://github.com/joomla/joomla-cms/pull/49078",
+        "last_github_seen_at": "2026-12-15T08:18:13Z",
+        "notification_message_id": 4162
+    }
+}
