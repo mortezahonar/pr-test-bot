@@ -1,0 +1,23 @@
+{
+    "pr": 49078,
+    "is_update": true,
+    "topic_name": "[#49078] - [6.3] فعال‌سازی ویرایش Schema.org در فرم‌های مقالات فرانت‌اند",
+    "thread_id": 3966,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Morteza Honar\n\n<a href=\"https://github.com/mortezahonar\">mortezahonar</a>\n\n‏۲۴ آذر ۱۴۰۵ — ساعت ۱۱:۴۸"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/2459cbda6114a657bae218a80563da106a5f37fa\">2459cbd</a> تست کردم\n\n‏با تشکر.\n‏―――――――――――――――――\n‏این کامنت با <a href=\"https://github.com/joomla/jissues\">اپلیکیشن J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49078\">issues.joomla.org/tracker/joomla-cms/49078</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-15T08:18:13Z",
+    "warnings": [],
+    "notification_message_id": 4162,
+    "process_message_ids": [
+        4163,
+        4164
+    ]
+}
