@@ -1,0 +1,27 @@
+{
+    "pr": 48665,
+    "is_update": true,
+    "topic_name": "[#48665] - [6.3] افزودن پارامترهایی برای مخفی‌سازی لینک‌ها در ورود (Login).",
+    "thread_id": 4253,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3716\">Updates Requested</a>» توسط <a href=\"https://github.com/richard67\">richard67</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Richard Fath\n\n<a href=\"https://github.com/richard67\">richard67</a>\n\n‏۲۶ آذر ۱۴۰۵ — ساعت ۱۶:۳۴"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/chmst\">@chmst</a> آیا می‌توانید پیشنهادهای تغییر <a href=\"https://github.com/LadySolveig\">@LadySolveig</a> را اعمال کنید؟ پیشاپیش متشکرم."
+        }
+    ],
+    "last_item_at": "2026-12-17T13:04:00Z",
+    "warnings": [],
+    "notification_message_id": 4292,
+    "process_message_ids": [
+        4293,
+        4294
+    ]
+}
