@@ -1,0 +1,13 @@
+{
+    "48665": {
+        "thread_id": 4253,
+        "topic": "[#48665] - [6.3] افزودن پارامترهایی برای مخفی‌سازی لینک‌ها در ورود (Login).",
+        "source_type": "pr",
+        "source_url": "",
+        "last_comment_at": "2026-12-17T08:48:11Z",
+        "last_item_at": "2026-12-17T08:48:11Z",
+        "created_at": "2026-12-17T09:55:07Z",
+        "tracker": "https://issues.joomla.org/tracker/joomla-cms/48665",
+        "github": "https://github.com/joomla/joomla-cms/pull/48665"
+    }
+}
