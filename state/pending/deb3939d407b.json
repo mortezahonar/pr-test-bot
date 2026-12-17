@@ -1,0 +1,16 @@
+{
+    "pr": 48178,
+    "is_update": true,
+    "topic_name": "[#48178] - [6.3] جستجوی هوشمند (Smart Search): پیاده‌سازی ترتیب جستجوی فراوانی معکوس سند (Inverse Document Frequency)",
+    "thread_id": 2707,
+    "actions": [],
+    "last_item_at": null,
+    "warnings": [
+        "No new items."
+    ],
+    "notification_message_id": 4222,
+    "process_message_ids": [
+        4224,
+        4225
+    ]
+}
