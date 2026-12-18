@@ -1,0 +1,39 @@
+{
+    "pr": 49018,
+    "is_update": true,
+    "topic_name": "[#49018] - [6.2] tinyMCE 8.12.0",
+    "thread_id": 2750,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3710\">Conflicting Files</a>» توسط <a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: github-actions[bot]\n\n<a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a>\n\n‏۲۷ آذر ۱۴۰۵ — ساعت ۱۷:۵۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏این درخواست ادغام (Pull Request) دارای تعارض است، لطفاً پیش از اینکه بتوانیم درخواست ادغام (Pull Request) را ارزیابی کنیم، آن‌ها را برطرف کنید."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۷ آذر ۱۴۰۵ — ساعت ۱۷:۵۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏تعارض برطرف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3710\">Conflicting Files</a>» توسط <a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a> حذف شد"
+        }
+    ],
+    "last_item_at": "2026-12-18T14:26:41Z",
+    "warnings": [],
+    "notification_message_id": 4299,
+    "process_message_ids": [
+        4303,
+        4304
+    ]
+}
