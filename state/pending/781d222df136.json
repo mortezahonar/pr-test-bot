@@ -1,0 +1,35 @@
+{
+    "pr": 49075,
+    "is_update": true,
+    "topic_name": "[#49075] - [6.2] [AI] حفظ نام‌های لایه‌ی (Layout) ترجمه‌شده‌ی قالب‌های والد در فرم ماژول",
+    "thread_id": 3924,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏ادغام شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏بسته شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Viviana Menzel\n\n<a href=\"https://github.com/drmenzelit\">drmenzelit</a>\n\n‏۲۷ آذر ۱۴۰۵ — ساعت ۱۹:۱۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏متشکرم"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3704\">RTC</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> حذف شد"
+        }
+    ],
+    "last_item_at": "2026-12-18T15:43:14Z",
+    "warnings": [],
+    "notification_message_id": 4300,
+    "process_message_ids": [
+        4327,
+        4328
+    ]
+}
