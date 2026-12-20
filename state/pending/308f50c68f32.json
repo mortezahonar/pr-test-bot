@@ -1,0 +1,27 @@
+{
+    "pr": 49025,
+    "is_update": true,
+    "topic_name": "[#49025] - [6.3] شفاف‌سازی پیام تست ایمیل",
+    "thread_id": 2863,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3710\">Conflicting Files</a>» توسط <a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: github-actions[bot]\n\n<a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a>\n\n‏۲۹ آذر ۱۴۰۵ — ساعت ۱۷:۴۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏این درخواست ادغام (Pull Request) دارای تداخل‌هایی است، لطفاً پیش از آنکه بتوانیم درخواست ادغام را ارزیابی کنیم، آن‌ها را برطرف کنید."
+        }
+    ],
+    "last_item_at": "2026-12-20T14:11:10Z",
+    "warnings": [],
+    "notification_message_id": 4344,
+    "process_message_ids": [
+        4345,
+        4346
+    ]
+}
