@@ -1,0 +1,340 @@
+{
+    "pr": 44214,
+    "is_update": false,
+    "topic_name": "[#44214] - [6.2] پیش‌نویس - اصلاح برای آیتم‌های تقویمی Guidedtours - رفع گزارش مشکل (Issue) <a href=\"https://github.com/joomla/joomla-cms/issues/43671\">#43671</a>",
+    "thread_id": null,
+    "actions": [
+        {
+            "kind": "topic",
+            "name": "[#44214] - [6.2] پیش‌نویس - اصلاح برای آیتم‌های تقویمی Guidedtours - رفع گزارش مشکل (Issue) <a href=\"https://github.com/joomla/joomla-cms/issues/43671\">#43671</a>"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Elisa Foltyn\n\n<a href=\"https://github.com/coolcat-creations\">coolcat-creations</a>\n\n‏۱۷ مهر ۱۴۰۳ — ساعت ۲۰:۲۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏[6.2] پیش‌نویس - اصلاح برای آیتم‌های تقویمی Guidedtours - رفع گزارش مشکل (Issue) <a href=\"https://github.com/joomla/joomla-cms/issues/43671\">#43671</a>\n\n<a href=\"https://issues.joomla.org/tracker/joomla-cms/44214\">https://issues.joomla.org/tracker/joomla-cms/44214</a>\n<a href=\"https://github.com/joomla/joomla-cms/pull/44214\">https://github.com/joomla/joomla-cms/pull/44214</a>\n\n‏درخواست ادغام (Pull Request) برای گزارش مشکل (Issue) <a href=\"https://github.com/joomla/joomla-cms/issues/43671\">#43671</a> .\n\n‏### خلاصه تغییرات (Summary of Changes)\n‏من مطمئن نیستم که جاوااسکریپتی (Javascript) که اضافه کردم درست است یا در موقعیت مناسبی از کد قرار دارد.\n‏تنها چیزی که هست این است که کار می‌کند ;)\n‏شاید <a href=\"https://github.com/obuisard\">@obuisard</a> بتواند مرا راهنمایی کند که آیا نیاز است چیزی در آنجا تغییر کند تا به «روش صحیح» انجام شود.\n\n‏### دستورالعمل تست (Testing Instructions)\n‏دستورالعمل‌های <a href=\"https://github.com/joomla/joomla-cms/issues/43671\">https://github.com/joomla/joomla-cms/issues/43671</a> را دنبال کنید.\n\n‏### نتیجه واقعی پیش از اعمال این درخواست ادغام (Actual result BEFORE applying this Pull Request)\n‏پنجره بازشو (Popup) تقویم در دسترس نیست.\n\n‏### نتیجه مورد انتظار پس از اعمال این درخواست ادغام (Expected result AFTER applying this Pull Request)\n‏پنجره بازشو (Popup) تقویم در جلو قرار دارد.\n\n‏### لینک به مستندات (Link to documentations)\n‏لطفاً انتخاب کنید:\n‏- [ ] لینک مستندات برای docs.joomla.org: &lt;link&gt;\n‏- [x ] نیازی به تغییرات مستندات برای docs.joomla.org نیست\n\n‏- [ ] لینک درخواست ادغام (Pull Request) برای manual.joomla.org: &lt;link&gt;\n‏- [ x] نیازی به تغییرات مستندات برای manual.joomla.org نیست"
+        },
+        {
+            "kind": "message",
+            "text": "‏درخواست بازبینی"
+        },
+        {
+            "kind": "message",
+            "text": "‏درخواست بازبینی"
+        },
+        {
+            "kind": "message",
+            "text": "‏درخواست بازبینی"
+        },
+        {
+            "kind": "message",
+            "text": "‏درخواست بازبینی"
+        },
+        {
+            "kind": "message",
+            "text": "‏درخواست بازبینی"
+        },
+        {
+            "kind": "message",
+            "text": "‏درخواست بازبینی"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3APR-4.4-dev\">PR-4.4-dev</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3700\">Unit/System Tests</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Elisa Foltyn\n\n<a href=\"https://github.com/coolcat-creations\">coolcat-creations</a>\n\n‏۱۷ مهر ۱۴۰۳ — ساعت ۲۰:۲۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏چگونه می‌توانم شاخه پایه (base branch) را تغییر دهم، :-( اشتباهاً روی 4.4 کلیک کردم"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Quy\n\n<a href=\"https://github.com/Quy\">Quy</a>\n\n‏۱۷ مهر ۱۴۰۳ — ساعت ۲۰:۴۹"
+        },
+        {
+            "kind": "message",
+            "text": "‏در گیت‌هاب، عنوان را ویرایش کنید. یک منوی کشویی برای تغییر شاخه (Branch) پایه وجود دارد.\n\n<a href=\"https://github.com/user-attachments/assets/a08bbd32-9eb1-454a-9466-a4a5b5b10f0b\">44214</a>"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Richard Fath\n\n<a href=\"https://github.com/richard67\">richard67</a>\n\n‏۱۷ مهر ۱۴۰۳ — ساعت ۲۱:۰۷"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/coolcat-creations\">@coolcat-creations</a> کدام شاخه (Branch) پایه مناسب است؟ شما می‌توانید آن را در GitHub همان‌طور که در <a href=\"https://github.com/Quy\">@Quy</a> توضیح داده شده است تغییر دهید، یا اگر شاخه مناسب را بدانم، می‌توانم این کار را برای شما انجام دهم."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Elisa Foltyn\n\n<a href=\"https://github.com/coolcat-creations\">coolcat-creations</a>\n\n‏۱۷ مهر ۱۴۰۳ — ساعت ۲۱:۴۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏من آن را روی 5.2 نیاز دارم :)"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Richard Fath\n\n<a href=\"https://github.com/richard67\">richard67</a>\n\n‏۱۷ مهر ۱۴۰۳ — ساعت ۲۲:۳۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏انجام شد."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3703\">NPM Resource Changed</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3APR-5.2-dev\">PR-5.2-dev</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3700\">Unit/System Tests</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3APR-4.4-dev\">PR-4.4-dev</a>» توسط <a href=\"https://github.com/richard67\">richard67</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏عنوان از «5.2 Fix for Guidedtours Calendar Items - fir Issue #43671» به «5.2 Fix for Guidedtours Calendar Items - fix Issue #43671» تغییر کرد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Olivier Buisard\n\n<a href=\"https://github.com/obuisard\">obuisard</a>\n\n‏۱۷ مهر ۱۴۰۳ — ساعت ۲۳:۱۵"
+        },
+        {
+            "kind": "message",
+            "text": "‏من بررسی کردم و تغییرات را تست کردم. این PR در مسیر درستی قرار دارد.\n\n‏اگرچه موافقم که این موضوع عمدتاً یک مشکل z-index است، اما مطمئن نیستم که تغییر کلاس ضروری باشد، زیرا تفاوتی با آن یا بدون آن نمی‌بینم (مگر اینکه چیزی را از قلم انداخته باشم).\n\n‏این PR مشکل را برای کلیک‌های ماوس حل می‌کند اما دسترسی‌پذیری (Accessibility) ندارد. به محض اینکه از کلیدهای جهت‌نما برای تغییر تاریخ‌ها در تقویم استفاده می‌شود، فوکوس دکمه‌های مرحله تور (tour step) تغییر می‌کند و تور شروع به «هدایت خود به خارج» از آن مرحله می‌کند و به مراحل بعدی یا قبلی می‌رود. بنابراین، به نوعی، ما باید رویدادهای مرتبط با تور را تا زمانی که تاریخ انتخاب شود، «مسدود» کنیم.\n\n‏همچنین می‌بینم که دکمه‌های تقویم از طریق کلیدهای صفحه‌کلید قابل دسترسی نیستند (نمی‌دانم برای دسترسی به «امروز»، «بستن» و غیره از چه ترکیبی باید استفاده کرد). اما این مشکلی نیست که به تورها مربوط باشد."
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Richard Fath\n\n<a href=\"https://github.com/richard67\">richard67</a>\n\n‏۱۸ مهر ۱۴۰۳ — ساعت ۰۰:۱۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏علاوه بر آن، این PR دارای خطاهای سبک کدنویسی جاوااسکریپت (JavaScript) است. لاگ را اینجا ببینید: <a href=\"https://ci.joomla.org/joomla/joomla-cms/79465/1/20\">https://ci.joomla.org/joomla/joomla-cms/79465/1/20</a>"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Elisa Foltyn\n\n<a href=\"https://github.com/coolcat-creations\">coolcat-creations</a>\n\n‏۱۸ مهر ۱۴۰۳ — ساعت ۰۰:۴۸"
+        },
+        {
+            "kind": "message",
+            "text": "‏بله، هنوز برای تست آماده نیست، بلکه برای بحث و گفتگو قرار داده شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱۸ مهر ۱۴۰۳ — ساعت ۱۲:۰۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏> بله، هنوز برای تست آماده نیست، بلکه برای بحث و گفتگو قرار داده شده است.\n\n‏لطفاً PR را به حالت پیش‌نویس (Draft) تغییر دهید."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Elisa Foltyn\n\n<a href=\"https://github.com/coolcat-creations\">coolcat-creations</a>\n\n‏۱۸ مهر ۱۴۰۳ — ساعت ۱۲:۴۸"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/obuisard\">@obuisard</a> ممنون، من افزودن کلاس را حذف کردم چون حق با شماست، این کار هیچ چیزی را تغییر نمی‌دهد. همچنین، منظورم از «قابل‌دسترسی» (accessible)، دسترسی‌پذیری (accessibility) نبود، بلکه امکان کلیک کردن داخل تقویم بود. من پیمایش در تور (tour) را هنگام باز بودن تقویم غیرفعال کردم، اما پس از آن مرحله، تور خراب می‌شود و مراحل در موقعیت صحیح خود نمایش داده نمی‌شوند، چرا؟ آیا روشی که برای حل مشکل به کار بردم و مکانی که این کار را انجام دادم درست است؟\n<a href=\"https://github.com/richard67\">@richard67</a> خطاهای lint را هم برطرف کردم :-)"
+        },
+        {
+            "kind": "message",
+            "text": "‏عنوان از «5.2 Fix for Guidedtours Calendar Items - fix Issue #43671» به «Draft - [5.2.] Fix for Guidedtours Calendar Items - fix Issue #43671» تغییر کرد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Elisa Foltyn\n\n<a href=\"https://github.com/coolcat-creations\">coolcat-creations</a>\n\n‏۱۸ مهر ۱۴۰۳ — ساعت ۱۲:۵۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏انجام شد.\n\n‏ممنون!"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱۸ مهر ۱۴۰۳ — ساعت ۱۳:۳۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏این روش تبدیل یک درخواست ادغام (Pull Request) به پیش‌نویس (Draft) است\n<a href=\"https://github.com/user-attachments/assets/3a5491b7-2533-4b65-bbce-9725fe26da02\">image</a>"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Elisa Foltyn\n\n<a href=\"https://github.com/coolcat-creations\">coolcat-creations</a>\n\n‏۱۸ مهر ۱۴۰۳ — ساعت ۱۳:۳۵"
+        },
+        {
+            "kind": "message",
+            "text": "‏متشکرم <a href=\"https://github.com/brianteeman\">@brianteeman</a>"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Olivier Buisard\n\n<a href=\"https://github.com/obuisard\">obuisard</a>\n\n‏۱۸ مهر ۱۴۰۳ — ساعت ۱۷:۳۳"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/obuisard\">@obuisard</a> ممنون، من افزودن کلاس را حذف کردم چون حق با شماست، هیچ تغییری ایجاد نمی‌کند. همچنین، منظورم از «قابل‌دسترسی» (accessible)، دسترسی‌پذیری (accessibility) نبود، بلکه امکان کلیک کردن روی تقویم بود. من پیمایش تور را هنگام باز بودن تقویم غیرفعال کردم، اما پس از آن مرحله، تور خراب می‌شود و مراحل در موقعیت صحیح خود نمایش داده نمی‌شوند، چرا؟ آیا روشی که برای حل مشکل استفاده کردم و مکانی که آن را اعمال کردم درست است؟ <a href=\"https://github.com/richard67\">@richard67</a> خطاهای lint را هم برطرف کردم :-)\n\n‏از بابت این PR ممنونم Elisa. هرچه در ساخت تورها پیش می‌رویم، به محدودیت‌های بیشتری برمی‌خوریم و امیدوارم بتوانیم این محدودیت‌ها را به‌مرور زمان «برطرف» کنیم.\n‏در مورد آخرین تغییری که برای غیرفعال کردن رویدادهای صفحه‌کلید تور انجام دادید، هنوز باید بررسی کنم تا ببینم چرا باعث به‌هم‌ریختگی تور می‌شود."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Elisa Foltyn\n\n<a href=\"https://github.com/coolcat-creations\">coolcat-creations</a>\n\n‏۱۸ مهر ۱۴۰۳ — ساعت ۱۸:۰۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏ممنون که آن را بررسی کردید، دسترسی‌پذیری (a11y) تقویم یک گزارش مشکل (Issue) بازِ دیگر است :)"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3A%22Guided+Tours%22\">Guided Tours</a>» توسط <a href=\"https://github.com/obuisard\">obuisard</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Olivier Buisard\n\n<a href=\"https://github.com/obuisard\">obuisard</a>\n\n‏۲۷ مهر ۱۴۰۳ — ساعت ۰۶:۳۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏شاید بهتر باشد استفاده از کلیدهای جهت‌نما را در Shepherd (کتابخانه‌ای که تورهای راهنما بر پایه آن هستند) بازبینی کنیم...\n<a href=\"https://github.com/shepherd-pro/shepherd/issues/1873#issuecomment-1119405892\">https://github.com/shepherd-pro/shepherd/issues/1873#issuecomment-1119405892</a>"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3708\">bug</a>» توسط <a href=\"https://github.com/Hackwar\">Hackwar</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Hannes Papenberg\n\n<a href=\"https://github.com/Hackwar\">Hackwar</a>\n\n‏۲۷ دی ۱۴۰۳ — ساعت ۱۲:۰۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏خبری در این مورد هست؟"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Olivier Buisard\n\n<a href=\"https://github.com/obuisard\">obuisard</a>\n\n‏۲۷ دی ۱۴۰۳ — ساعت ۲۰:۱۹"
+        },
+        {
+            "kind": "message",
+            "text": "‏> خبری در این مورد هست؟\n\n‏فکر می‌کنم ما قادر به رفع این مورد نخواهیم بود، فیلد تقویمی (Calendar Field) خودش دسترسی‌پذیری (Accessibility) ندارد."
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Harald Leithner\n\n<a href=\"https://github.com/HLeithner\">HLeithner</a>\n\n‏۲۶ فروردین ۱۴۰۴ — ساعت ۱۹:۴۵"
+        },
+        {
+            "kind": "message",
+            "text": "‏این درخواست ادغام (Pull Request) به‌طور خودکار به 5.3-dev بازنشانی (rebase) شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏عنوان از «Draft - [5.2.] Fix for Guidedtours Calendar Items - fix Issue #43671» به «[5.3] Draft - [5.2.] Fix for Guidedtours Calendar Items - fix Issue #43671» تغییر کرد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3APR-5.3-dev\">PR-5.3-dev</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3APR-5.2-dev\">PR-5.2-dev</a>» توسط <a href=\"https://github.com/exlemor\">exlemor</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏ارجاع به: Calendar Items Cannot Be Selected PR 44214 / Issue 43671 (<a href=\"https://github.com/joomla-projects/guided-tours/issues/18\">https://github.com/joomla-projects/guided-tours/issues/18</a>)"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Harald Leithner\n\n<a href=\"https://github.com/HLeithner\">HLeithner</a>\n\n‏۲۳ مهر ۱۴۰۴ — ساعت ۲۰:۳۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏این درخواست ادغام (Pull Request) به‌طور خودکار به 5.4-dev بازنشانی (rebase) شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏عنوان از «[5.3] Draft - [5.2.] Fix for Guidedtours Calendar Items - fix Issue #43671» به «[5.4] Draft - Fix for Guidedtours Calendar Items - fix Issue #43671» تغییر کرد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3712\">PR-5.4-dev</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3APR-5.3-dev\">PR-5.3-dev</a>» توسط <a href=\"https://github.com/richard67\">richard67</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Harald Leithner\n\n<a href=\"https://github.com/HLeithner\">HLeithner</a>\n\n‏۱۵ آبان ۱۴۰۵ — ساعت ۰۲:۴۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏این درخواست ادغام (Pull Request) به‌طور خودکار به 6.2-dev بازنشانی (rebase) شده است. جوملا! 5.4 اکنون در حالت «فقط امنیتی» (security only mode) قرار دارد."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3710\">Conflicting Files</a>» توسط <a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: github-actions[bot]\n\n<a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a>\n\n‏۱۵ آبان ۱۴۰۵ — ساعت ۰۸:۴۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏این درخواست ادغام (Pull Request) دارای تداخل‌هایی است، لطفاً پیش از آنکه بتوانیم درخواست ادغام را ارزیابی کنیم، آن‌ها را برطرف کنید."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3712\">PR-5.4-dev</a>» توسط <a href=\"https://github.com/muhme\">muhme</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3699\">PR-6.2-dev</a>» توسط <a href=\"https://github.com/muhme\">muhme</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏عنوان از «[5.4] Draft - Fix for Guidedtours Calendar Items - fix Issue #43671» به «[6.2] Draft - Fix for Guidedtours Calendar Items - fix Issue #43671» تغییر کرد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3710\">Conflicting Files</a>» توسط <a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Hannes Papenberg\n\n<a href=\"https://github.com/Hackwar\">Hackwar</a>\n\n‏۲۶ آذر ۱۴۰۵ — ساعت ۰۰:۲۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏من برای حل فایل‌های دارای تداخل، پیش‌قدم شدم."
+        },
+        {
+            "kind": "message",
+            "text": "Mohsen sadjadii\n\n<a href=\"https://github.com/sadjadii-sadjadii\">sadjadii-sadjadii</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۵:۰۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این مورد را در PR <a href=\"https://github.com/joomla/joomla-cms/pull/44214\">#44214</a> با موفقیت تست نکردم.\n\n‏تست‌شده در هر دو زبان انگلیسی (`en-GB`، تقویم میلادی) و فارسی (`fa-IR`، تقویم جلالی) پس از بازسازی JS مربوط به `plg_system_guidedtours`، با استفاده از یک مرحله از تور راهنما (Guided Tour) که `.field-calendar` را هدف قرار می‌دهد:\n\n‏- **نتیجه واقعی:** در هر دو زبان انگلیسی و فارسی، کلیک روی `#jform_publish_up_btn` باعث باز شدن `.js-calendar.open` در **پشت** `.shepherd-modal-overlay-container` (تیره شده/مسدود شده) می‌شود و کلیک روی یک تاریخ، `#jform_publish_up` را به‌روزرسانی نمی‌کند (کلیک توسط لایه تور مسدود می‌شود).\n‏- **علت اصلی:** در `guidedtours.es6.js`، هندلر (handler) عبارت `button.classList.contains('shepherd-enabled')` را روی `button[data-inputfield]` بررسی می‌کند. هنگامی که مرحله تور، `.field-calendar` را هدف قرار می‌دهد (همان‌طور که در <a href=\"https://github.com/joomla/joomla-cms/issues/43671\">#43671</a> توضیح داده شد)، کلاس `shepherd-enabled` به خودِ `.field-calendar` اضافه می‌شود و نه دکمه داخلی، بنابراین `.js-calendar` با `z-index: 1060` در پشت لایه `9997` باقی می‌ماند.\n\n‏بررسی `fieldCalendar.classList.contains('shepherd-enabled') || button.classList.contains('shepherd-enabled')` (یا مدیریت `.field-calendar.shepherd-enabled .js-calendar`) باید این مورد را نیز برطرف کند.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/44214\">issues.joomla.org/tracker/joomla-cms/44214</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "Mohsen sadjadii\n\n<a href=\"https://github.com/sadjadii-sadjadii\">sadjadii-sadjadii</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۵:۱۲"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/9d8dec02-717c-44b0-8ae1-69f84f7e2327",
+            "caption": "‏گام نهایی"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/47b79908-2e40-4f91-9ac3-8b5cc3418e59",
+            "caption": "‏گام نهایی 88"
+        }
+    ],
+    "last_item_at": "2026-12-21T11:42:43Z",
+    "warnings": []
+}
