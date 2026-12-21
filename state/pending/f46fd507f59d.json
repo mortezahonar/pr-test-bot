@@ -1,0 +1,35 @@
+{
+    "pr": 49025,
+    "is_update": true,
+    "topic_name": "[#49025] - [6.3] شفاف‌سازی پیام تست ایمیل",
+    "thread_id": 2863,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۹:۴۹"
+        },
+        {
+            "kind": "message",
+            "text": "‏سلام برایان، من روی نسخه 6.3 nightly با اعمال PR (همان کد c8d8854، به‌علاوه ادغام با 6.3-dev) و Mailpit به‌عنوان سرور SMTP تست کردم.\n\n‏| مورد | قبل از PR | بعد از PR |\n‏|---|---|---|\n‏| پیکربندی سراسری (Global Configuration) SMTP با پورت اشتباه، بدون تنظیمات برای هر قالب | `SMTP Error: Could not connect to SMTP host. Failed to connect to server` | `Test mail could not be sent.` |\n‏| قالب ایمیل تست با تنظیمات SMTP معتبر اختصاصی خود | | پیام موفقیت‌آمیز با ذکر قالب ایمیل تست، همراه با یک لینک فعال. ایمیل دریافت شد |\n‏| قالب ایمیل تست با پورت اشتباه | | `Test mail could not be sent using the mail settings configured in the Test Mail template.` |\n‏| پیکربندی سراسری ذخیره‌شده به‌عنوان PHP Mail، قالب ایمیل تست روی SMTP | | هشدار `The email was sent to … but using SMTP as fallback.` ایمیل از آدرس فرستنده قالب دریافت شد |\n\n‏### مشکلات\n\n‏۱. **پیام خطای واقعی از بین رفته است، حتی بدون تنظیمات برای هر قالب.** عبارت `$e->getMessage()` با یک رشته ثابت جایگزین شده است، بنابراین ادمین دیگر نمی‌بیند که چرا ایمیل ارسال نشده است (میزبان، پورت، احراز هویت اشتباه و غیره). این به نظر یک گام به عقب است تا یک بهبود.\n‏۲. **وقتی قالب از میلری متفاوت از میلر ذخیره‌شده در تنظیمات سراسری استفاده می‌کند، پیام جدید ظاهر نمی‌شود.** بررسی `SUCCESS_FALLBACK` قبل از بررسی قالب اجرا می‌شود، بنابراین ادمین هشداری درباره یک بازگشت به حالت قبل (fallback) دریافت می‌کند که اتفاق نیفتاده است. فکر می‌کنم این همان چیزی است که این PR برای بهبود آن ایجاد شده بود.\n‏۳. شاخه خطای دوم (جایی که `send()` مقدار `false` برمی‌گرداند) از `Text::_('COM_CONFIG_SENDMAIL_ERROR_TEMPLATE_CONFIG')` استفاده می‌کند، بنابراین این رشته یک `%s` تحت‌اللفظی را نشان می‌دهد. نادر است، زیرا میلر به‌صورت پیش‌فرض استثنا (exception) پرتاب می‌کند.\n‏۴. جزئی: عملگر nullsafe در `$templateParams?->` غیرضروری است زیرا در سطر ۱۳۱۸ همیشه یک رجیستری اعلام می‌شود. و `COM_CONFIG_SENDMAIL_TEMPLATE_LINK` در فایل ini به ترتیب حروف الفبا نیست.\n\n‏پی‌نوشت: من از هوش مصنوعی خواستم این پیام را پیش‌نویس کند، اما خودم تمام بخش‌هایی که توضیح نبود را با کلمات خودم بازنویسی کردم. بنابراین نشانه‌گذاری (markup) خوب به نظر می‌رسد اما بقیه متن، کلمات خودم است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۹:۵۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏به دلیل مشکلات یافت‌شده، به وضعیت در انتظار (pending) بازگشت.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">issues.joomla.org/tracker/joomla-cms/49025</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3704\">RTC</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> حذف شد"
+        }
+    ],
+    "last_item_at": "2026-12-21T16:22:47Z",
+    "warnings": [],
+    "notification_message_id": 4455,
+    "process_message_ids": [
+        4456,
+        4457
+    ]
+}
