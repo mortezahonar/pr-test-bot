@@ -1,0 +1,31 @@
+{
+    "pr": 46902,
+    "is_update": true,
+    "topic_name": "[#46902] - [6.3] {loadmoduleid} شامل عنوان (include title)",
+    "thread_id": 2163,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۵:۵۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏ممنون - بالاخره به نتیجه رسیدیم. گاهی اوقات نمی‌توان برای بازبینی چیزی به هوش مصنوعی تکیه کرد."
+        },
+        {
+            "kind": "message",
+            "text": "Morteza Honar\n\n<a href=\"https://github.com/mortezahonar\">mortezahonar</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۶:۰۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏من هم از کسانی هستم که این PR را دنبال می‌کردم.\n\n‏جدای از عملکرد این PR، شیوه‌ای که هنگام عدم توافق آرا پیش رفت، آموزنده بود.\n\n‏با تشکر از <a href=\"https://github.com/brianteeman\">@brianteeman</a> برای این قابلیت، ممنون از همه."
+        }
+    ],
+    "last_item_at": "2026-12-21T12:37:24Z",
+    "warnings": [],
+    "notification_message_id": 4441,
+    "process_message_ids": [
+        4442,
+        4443
+    ]
+}
