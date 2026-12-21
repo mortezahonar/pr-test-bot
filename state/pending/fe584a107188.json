@@ -1,0 +1,35 @@
+{
+    "pr": 48893,
+    "is_update": true,
+    "topic_name": "[#48893] - [6.3] صفحه‌بندی (Pagination) در صفحه‌های کوچک (جایگزین)",
+    "thread_id": 2261,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3715\">RMDQ</a>» توسط <a href=\"https://github.com/TLWebdesign\">TLWebdesign</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۰۰:۵۹"
+        },
+        {
+            "kind": "message",
+            "text": "‏سلام، من این مورد را تست کردم و متوجه شدم که اگر صفحه‌بندی (pagination) داخل یک کانتینر فلکس (flex container) باشد، همیشه فقط یک عدد را نشان می‌دهد. هسته جوملا (core) این کار را انجام نمی‌دهد، اما افزونه‌ها و بازنویسی‌ها (overrides) ممکن است چنین رفتاری داشته باشند. بنابراین نمی‌دانم که آیا باید در این مورد کاری انجام دهیم یا خیر. طبق تست من، به نظر می‌رسد افزودن `width: 100%` به `.pagination__wrapper` مشکل را حل می‌کند. اما من متخصص CSS نیستم و این راهکاری است که Claude به من پیشنهاد داد. فقط قبل از اینکه دکمه ادغام (merge) را بزنم، خواستم این موضوع را مطرح کنم."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۰۱:۱۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏من آن را همان‌طور که هست ادغام (Merge) می‌کنم و اگر افزونه‌ها و غیره مشکلی گزارش کردند، می‌توانیم دوباره آن را بررسی کنیم."
+        }
+    ],
+    "last_item_at": "2026-12-21T21:43:16Z",
+    "warnings": [],
+    "notification_message_id": 4482,
+    "process_message_ids": [
+        4504,
+        4505
+    ]
+}
