@@ -1,0 +1,207 @@
+{
+    "pr": 48887,
+    "is_update": false,
+    "topic_name": "[#48887] - [6.2] Com_config: اصلاح نمایش و بازچینی گروه‌های تو در توی فیلترهای متنی",
+    "thread_id": null,
+    "actions": [
+        {
+            "kind": "topic",
+            "name": "[#48887] - [6.2] Com_config: اصلاح نمایش و بازچینی گروه‌های تو در توی فیلترهای متنی"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Nikhil-sinhaa\n\n<a href=\"https://github.com/Nikhil-sinhaa\">Nikhil-sinhaa</a>\n\n‏۲۹ آبان ۱۴۰۵ — ساعت ۱۳:۱۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏[6.2] Com_config: اصلاح نمایش و بازچینی گروه‌های تو در توی فیلترهای متنی\n\n<a href=\"https://issues.joomla.org/tracker/joomla-cms/48887\">https://issues.joomla.org/tracker/joomla-cms/48887</a>\n<a href=\"https://github.com/joomla/joomla-cms/pull/48887\">https://github.com/joomla/joomla-cms/pull/48887</a>\n\n‏درخواست ادغام (Pull Request) شماره <a href=\"https://github.com/joomla/joomla-cms/issues/48388\">#48388</a> را حل میکند.\n\n‏―――――――――――――――――\n‏- [x] <a href=\"https://developer.joomla.org/generative-ai-policy.html\">سیاست هوش مصنوعی مولد</a> را مطالعه کردم و مشارکت من یا با کمک هوش مصنوعی ایجاد نشده است و یا با <a href=\"https://t.me/Joomla_PR_test/211\">این سیاست</a> و مجوز GNU/GPL نسخه ۲ یا بالاتر سازگار است.\n‏―――――――――――――――――\n\n‏### خلاصه تغییرات (Summary of Changes)\n\n‏فیلد «فیلترهای متن (Text Filters)» در «تنظیمات سراسری (Global Configuration)» یک جدول بود و درخت گروه با کاراکترهای `⋮` (از لایه `treeprefix`) ترسیم می‌شد. صفحه‌خوان‌ها (Screen readers) این کاراکترها را به عنوان «سه نقطه عمودی (vertical ellipsis)» می‌خواندند و هیچ چیزی در نشانه‌گذاری (markup) وجود نداشت که بگوید کدام گروه فرزندِ کدام گروه است. جدول همچنین بیش از حد عریض بود، بنابراین ستون «ویژگی‌های فیلتر (Filter Attributes)» حتی در دسکتاپ پشت یک نوار اسکرول قرار می‌گرفت و در عرض 320px، کل صفحه به صورت افقی اسکرول می‌شد.\n\n‏اکنون هر گروه کاربری یک `&lt;fieldset&gt;` است که نام گروه به عنوان `&lt;legend&gt;` در آن قرار دارد. گروه‌های فرزند در داخل فیلدست (fieldset) والد تو در تو شده‌اند، مشابه درخت گروه کاربری، و `⋮` حذف شده است.\n\n‏- انتخاب‌گرها و ورودی‌ها اکنون دارای یک `&lt;label&gt;` قابل مشاهده هستند (نوع فیلتر، تگ‌های فیلتر، ویژگی‌های فیلتر)، زیرا دیگر سرستون‌های جدول وجود ندارند.\n‏- این سه فیلد در یک ردیف فلکس (flex row) قرار دارند که در صورت نیاز می‌شکند (wrap)، بنابراین در صفحه‌های کوچک روی هم قرار می‌گیرند.\n‏- گروه‌های تو در تو با یک حاشیه سمت چپ تورفتگی دارند که از ویژگی‌های منطقی (logical properties) برای RTL استفاده می‌کند.\n‏- `id=\"filter-config\"`، `data-parent`، `data-id` و نام فیلدها بدون تغییر باقی مانده‌اند، بنابراین اسکریپت «تنظیم گروه‌های فرزند روی بدون فیلتر (No Filtering)» و داده‌های ذخیره‌شده مانند قبل کار می‌کنند.\n‏- پوشش `table-responsive` از لایه `joomla.content.text_filters` حذف شد، زیرا دیگر جدولی برای اسکرول کردن وجود ندارد.\n‏- دستور `#page-filters .form-select { inline-size: auto; }` جایگزین شد، زیرا فقط برای جدول مورد نیاز بود.\n\n‏من به لایه مشترک `treeprefix` دست نزدم، چرا که بسیاری از لیست‌های دیگر از آن استفاده می‌کنند. `JGLOBAL_FILTER_GROUPS_LABEL` دیگر توسط این فیلد استفاده نمی‌شود اما من آن را در فایل زبان باقی گذاشتم.\n\n‏### دستورالعمل تست (Testing Instructions)\n\n‏دستور `npm run build` (یا `npm run build -- -n templates/administrator/atum`) را اجرا کنید، یا از پکیج از پیش ساخته‌شده استفاده کنید.\n\n1. به مسیر سیستم (System) → تنظیمات سراسری (Global Configuration) → فیلترهای متن (Text Filters) بروید.\n2. هر گروه باید سه فیلد خود را داشته باشد، گروه‌های فرزند باید زیر والد خود تورفتگی داشته باشند و نباید هیچ `⋮` وجود داشته باشد.\n3. با یک صفحه‌خوان، روی یک گروه تو در تو مانند «ناشر (Publisher)» تب کنید. باید نام گروه را همراه با «نوع فیلتر (Filter Type)» بخواند و خبری از «سه نقطه عمودی» نباشد.\n4. عرض مرورگر را 320px کنید، یا در 1280px روی 400% زوم کنید. نباید اسکرول افقی وجود داشته باشد و همه نام‌ها، برچسب‌ها و فیلدها باید قابل مشاهده باشند.\n5. عبارت `marquee` را به «تگ‌های فیلتر (Filter Tags)» برای «ویرایشگر (Editor)» اضافه کنید، ذخیره کنید، صفحه را ریلود کنید و بررسی کنید که هنوز آنجا باشد. سپس دوباره آن را حذف کنید.\n6. «نویسنده (Author)» را روی «بدون فیلتر (No Filtering)» تنظیم کنید و اعلان (prompt) را تأیید کنید. «ویرایشگر (Editor)» و «ناشر (Publisher)» نیز باید مانند قبل به «بدون فیلتر (No Filtering)» تغییر کنند.\n7. با کلید تب بین فیلدها حرکت کنید. ترتیب از بالا به پایین، گروه به گروه است و هر فیلد دارای کادر فوکوس (focus outline) معمولی است.\n\n‏### نتیجه واقعی قبل از اعمال این درخواست ادغام (Pull Request)\n\n‏کاراکترهای `⋮` برای سلسله‌مراتب، نام‌های طولانی مانند «– Administrator» از آن‌ها جدا شده و می‌شکنند، و «ویژگی‌های فیلتر (Filter Attributes)» پشت یک نوار اسکرول افقی قرار دارد:"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/4fd47c02-f7ab-4142-99f9-0bcd7bbd82f8",
+            "caption": "‏پیشوند درختیِ سه‌نقطه دسکتاپ قبل از ۰۱ (before-01-desktop-ellipsis-tree-prefix)"
+        },
+        {
+            "kind": "message",
+            "text": "‏در عرض ۳۲۰ پیکسل، شما فقط نام گروه و بخشی از منوی کشویی «نوع فیلتر (Filter Type)» را می‌بینید و صفحه به صورت افقی اسکرول می‌شود:"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/3b15e902-0df5-488a-ba29-2ec5fb538f39",
+            "caption": "‏قبل از -320px-table-cut-off"
+        },
+        {
+            "kind": "message",
+            "text": "‏### نتیجه مورد انتظار پس از اعمال این درخواست ادغام (Pull Request)\n\n‏هر گروه یک فیلدست (fieldset) است، گروه‌های فرزند به‌صورت تو در تو و تورفته نمایش داده می‌شوند و هر سه فیلد قابل‌مشاهده هستند:"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/dead6b5b-86b9-49d6-b815-4ce6c9c4050f",
+            "caption": "‏بعد از ۰۱-گروه‌های-تودرتوی-دسکتاپ (after-01-desktop-nested-groups)"
+        },
+        {
+            "kind": "message",
+            "text": "‏در عرض ۳۲۰ پیکسل، فیلدها زیر نام گروه قرار می‌گیرند و هیچ اسکرول افقی وجود ندارد:"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/578a253b-e0c6-4a75-a3af-51f72352b5ad",
+            "caption": "‏بعد از -320px-reflow-nested-groups"
+        },
+        {
+            "kind": "message",
+            "text": "‏یک نکته‌ای که متوجه شدم: در عرض 320px در گروه‌های عمیق‌تر، منوی کشویی بسته «نوع فیلتر (Filter Type)» می‌تواند انتهای یک گزینه طولانی مانند «Default Forbidden List» را قطع کند، زیرا Atum فضایی را برای فلش منوی کشویی نگه می‌دارد. متن کامل هنگام باز شدن منوی کشویی نمایش داده می‌شود.\n\n‏در مرورگرهای Chrome و Firefox در لینوکس با قالب Atum، در حالت‌های تیره و روشن، RTL و رنگ‌های اجباری (forced colours) تست شد.\n\n<b>پیوند به مستندات</b>\n\n‏لطفاً انتخاب کنید:\n\n‏- [ ] پیوند مستندات برای guide.joomla.org:\n\n‏- [x] نیازی به تغییر مستندات برای guide.joomla.org نیست\n\n‏- [ ] پیوند Pull Request برای manual.joomla.org:\n\n‏- [x] نیازی به تغییر مستندات برای manual.joomla.org نیست"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3703\">NPM Resource Changed</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3699\">PR-6.2-dev</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۹ آبان ۱۴۰۵ — ساعت ۱۳:۲۹"
+        },
+        {
+            "kind": "message",
+            "text": "‏ممنون"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۹ آبان ۱۴۰۵ — ساعت ۱۳:۳۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏لطفاً مرزها را بررسی کنید."
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/0fb1a9ba-48e6-4e11-9b9d-b0748a9798f7",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/2a3e101d-2a22-45f0-a6ca-1fcb4528da07",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Nikhil-sinhaa\n\n<a href=\"https://github.com/Nikhil-sinhaa\">Nikhil-sinhaa</a>\n\n‏۲۹ آبان ۱۴۰۵ — ساعت ۱۴:۵۴"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/brianteeman\">@brianteeman</a>"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/56d2bdab-a65f-4e46-860d-9f60f2ee0218",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/1820c152-0491-459c-8d19-0cdd393276d1",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/e240fbef-105d-49c0-99d3-32313d45bd2e",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/c8911d29-80ca-4b5f-b8e9-78ca06373373",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۹ آبان ۱۴۰۵ — ساعت ۱۵:۲۸"
+        },
+        {
+            "kind": "message",
+            "text": "‏آن خط به این دلیل وجود دارد که:"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۹ آبان ۱۴۰۵ — ساعت ۱۶:۴۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏برای شفاف‌سازی، من فکر نمی‌کنم که این کادر اصلاً باید وجود داشته باشد."
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/318bd038-25d4-43fa-a00a-bd6e875cdebb",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "message",
+            "text": "‏```\n‏    .filter-group {\n      margin-block-start: 1rem;\n      padding-block-start: 0;\n      padding-inline-start: .75rem;\n      border-block-start: 0;\n      border-inline-start: 2px solid var(--gray-600);\n‏    }\n‏```"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۹ آبان ۱۴۰۵ — ساعت ۱۹:۰۵"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/ac4d5d0ecbebdf127240103c5ae66cecf0900353\">ac4d5d0</a> تست کردم.\n‏―――――――――――――――――\n‏این نظر با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48887\">issues.joomla.org/tracker/joomla-cms/48887</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Nikhil-sinhaa\n\n<a href=\"https://github.com/Nikhil-sinhaa\">Nikhil-sinhaa</a>\n\n‏۲۹ آبان ۱۴۰۵ — ساعت ۱۹:۰۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏آن را حذف کردم. اکنون تمام گروه‌ها دارای خط جداکننده یکسان بدون حاشیه کناری و بدون تورفتگی هستند."
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/c6cc7b5e-ab39-4ca3-89a2-67932dc520e6",
+            "caption": "‏بعد از ۰۱-گروه‌های-تودرتوی-دسکتاپ (after-01-desktop-nested-groups)"
+        },
+        {
+            "kind": "message",
+            "text": "‏در ۳۲۰ پیکسل:"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/e7b4484a-21f1-4dd9-94fd-886eddd9277e",
+            "caption": "‏بعد از -320px-reflow-nested-groups"
+        },
+        {
+            "kind": "message",
+            "text": "Mohsen sadjadii\n\n<a href=\"https://github.com/sadjadii-sadjadii\">sadjadii-sadjadii</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۴:۳۲"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/Nikhil-sinhaa\">@Nikhil-sinhaa</a>\n\n‏درخواست ادغام (Pull Request) <a href=\"https://github.com/joomla/joomla-cms/pull/48887\">#48887</a> را در هر دو زبان انگلیسی (`en-GB`، LTR) و فارسی (`fa-IR`، RTL) در ابعاد `1280x800` و `320x800` (پس از بازسازی `templates/administrator/atum`) تست کردم:\n\n‏### چه چیزی به‌خوبی کار کرد ✅\n‏- تمام کاراکترهای `⋮` حذف شده‌اند و گروه‌ها به‌عنوان عناصر `&lt;fieldset class=&quot;filter-group&quot;&gt;` تو در تو با عناوین `&lt;legend&gt;` و برچسب‌های قابل‌مشاهده رندر می‌شوند.\n‏- بازچینی واکنش‌گرا (Responsive reflow) در هر دو حالت LTR و RTL به‌درستی کار می‌کند: هر ۳ فیلد در عرض `320px` به‌صورت مرتب روی هم قرار می‌گیرند و هیچ سرریز افقی (horizontal overflow) وجود ندارد.\n‏- ذخیره `marquee` در `Filter Tags` برای `Editor` پس از بارگذاری مجدد باقی ماند و تنظیم `Author` روی `No Filtering` همان‌طور که انتظار می‌رفت به `Editor` و `Publisher` نیز اعمال شد.\n\n‏### مشکل یافت‌شده ❌ (عدم تورفتگی و حاشیه در گروه‌های تو در تو)\n‏در توضیحات PR و مرحله ۲ دستورالعمل تست ذکر شده است:\n‏- *\"گروه‌های تو در تو با یک حاشیه سمت چپ تورفتگی دارند، که از ویژگی‌های منطقی برای RTL استفاده می‌کند.\"*\n‏- *\"گروه‌های فرزند باید زیر گروه والد تورفتگی داشته باشند\"*\n\n‏با این حال، در `media_source/templates/administrator/atum/scss/pages/_com_config.scss` (و CSS کامپایل‌شده)، کلاس `.filter-group` فقط دارای `padding-block-start: 1rem` و `border-block-start: 1px solid var(--border-color)` است — هیچ قاعده‌ای برای `.filter-group .filter-group` با `padding-inline-start` یا `border-inline-start` وجود ندارد. در نتیجه، گروه‌های فرزند (مانند `Guest` زیر `Public`، `Administrator` زیر `Manager` و غیره) در هیچ‌کدام از حالت‌های LTR یا RTL به‌صورت بصری تورفتگی ندارند (به اسکرین‌شات پیوست‌شده مراجعه کنید).\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/48887\">issues.joomla.org/tracker/joomla-cms/48887</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "Mohsen sadjadii\n\n<a href=\"https://github.com/sadjadii-sadjadii\">sadjadii-sadjadii</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۴:۳۹"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/f80d3fe0-22e0-485c-8170-c7aec49595e2",
+            "caption": "‏گام نهایی ۱۰"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/03124d38-dfd3-46d2-bb82-7bfc47c3829b",
+            "caption": "‏گام_نهایی_۲۲"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/fabaed20-6408-4a79-ba5b-2b652087f26e",
+            "caption": "‏گام نهایی ۲۸"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/e6a1dbd7-3c7d-4fe0-b365-f3b6ddbccd87",
+            "caption": "‏گام نهایی"
+        }
+    ],
+    "last_item_at": "2026-12-21T11:09:43Z",
+    "warnings": []
+}
