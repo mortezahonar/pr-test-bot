@@ -2,7 +2,7 @@
     "pr": 44214,
     "is_update": false,
     "topic_name": "[#44214] - [6.2] پیش‌نویس - اصلاح برای آیتم‌های تقویمی Guidedtours - رفع گزارش مشکل (Issue) <a href=\"https://github.com/joomla/joomla-cms/issues/43671\">#43671</a>",
-    "thread_id": null,
+    "thread_id": 4396,
     "actions": [
         {
             "kind": "topic",
@@ -336,5 +336,8 @@
         }
     ],
     "last_item_at": "2026-12-21T11:42:43Z",
-    "warnings": []
+    "warnings": [],
+    "next_action": 8,
+    "sent": 7,
+    "photos": 0
 }
