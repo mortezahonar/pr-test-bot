@@ -1,0 +1,39 @@
+{
+    "pr": 49021,
+    "is_update": true,
+    "topic_name": "[#49021] - [6.3] افزودن اکشن ایمیل تست برای قالب‌های ایمیل",
+    "thread_id": 2763,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۰۱:۲۰"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/brianteeman\">@brianteeman</a> ممنون بابت مشارکت دوباره‌تان 😁 و ممنون از <a href=\"https://github.com/mortezahonar\">@mortezahonar</a> و <a href=\"https://github.com/exlemor\">@exlemor</a> بابت تست کردن."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۰۱:۲۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏متشکرم"
+        },
+        {
+            "kind": "message",
+            "text": "Morteza Honar\n\n<a href=\"https://github.com/mortezahonar\">mortezahonar</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۰۱:۴۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏> <a href=\"https://github.com/brianteeman\">@brianteeman</a>دوباره از مشارکت شما متشکرم 😁 و با تشکر از<a href=\"https://github.com/mortezahonar\">@mortezahonar</a>و<a href=\"https://github.com/exlemor\">@exlemor</a>برای آزمایش\n\n‏ممنون <a href=\"https://github.com/TLWebdesign\">@TLWebdesign</a>"
+        }
+    ],
+    "last_item_at": "2026-12-21T22:11:57Z",
+    "warnings": [],
+    "notification_message_id": 4513,
+    "process_message_ids": [
+        4518,
+        4519
+    ]
+}
