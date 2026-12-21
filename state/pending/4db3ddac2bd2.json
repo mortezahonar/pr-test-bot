@@ -1,0 +1,36 @@
+{
+    "pr": 49172,
+    "is_update": true,
+    "topic_name": "[#49172] - [6.2] رفع سرریز منوی هدر هنگام افزودن آیتم‌های منوی متعدد",
+    "thread_id": 4409,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Hitesh M\n\n<a href=\"https://github.com/hiteshm0\">hiteshm0</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۸:۲۳"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/brianteeman\">@brianteeman</a>، می‌توانید به من اطلاع دهید که چه کلاس‌هایی روی عنصر `ul` والد در نصب شما اعمال شده‌اند؟"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/6ec41953-6f0f-41ea-a22b-29b227de470b",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۸:۳۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشکل را پیدا کردم - من از لایه (Layout) پیش‌فرضِ تاشو (collapsible) برای منو استفاده می‌کردم. با لایه (Layout) منوی کشوییِ تاشو (collapsible dropdown)، همان‌طور که توصیف کردید کار می‌کند."
+        }
+    ],
+    "last_item_at": "2026-12-21T15:06:23Z",
+    "warnings": [],
+    "notification_message_id": 4454,
+    "process_message_ids": [
+        4535,
+        4536
+    ]
+}
