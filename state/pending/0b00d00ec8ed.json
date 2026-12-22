@@ -1,0 +1,47 @@
+{
+    "pr": 48178,
+    "is_update": true,
+    "topic_name": "[#48178] - [6.3] جستجوی هوشمند (Smart Search): پیاده‌سازی ترتیب جستجوی فراوانی معکوس سند (Inverse Document Frequency)",
+    "thread_id": 2707,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3711\">Feature</a>» توسط <a href=\"https://github.com/Hackwar\">Hackwar</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏ادغام شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏بسته شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «<a href=\"https://t.me/Joomla_PR_test/3101/3704\">RTC</a>» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Hannes Papenberg\n\n<a href=\"https://github.com/Hackwar\">Hackwar</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۸:۰۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏متشکرم!"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۸:۰۲"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/Hackwar\">@Hackwar</a> ممنون بابت این بهبود. <a href=\"https://github.com/brianteeman\">@brianteeman</a> <a href=\"https://github.com/muhme\">@muhme</a> <a href=\"https://github.com/exlemor\">@exlemor</a> <a href=\"https://github.com/sadjadii-sadjadii\">@sadjadii-sadjadii</a> <a href=\"https://github.com/ceford\">@ceford</a> ممنون بابت تست این درخواست ادغام (Pull Request)."
+        }
+    ],
+    "last_item_at": "2026-12-21T14:32:17Z",
+    "warnings": [],
+    "notification_message_id": 4453,
+    "process_message_ids": [
+        4627,
+        4628
+    ]
+}
