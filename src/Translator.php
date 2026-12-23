@@ -103,11 +103,11 @@ final class Translator
     {
         // Keep blockquote boundaries as placeholders: the provider translates
         // the quoted text, but Telegram still receives a real quote.
-        $s = preg_replace_callback('#<blockquote\b[^>]*>#i', static function (array $m): string {
+        $s = preg_replace_callback('#<blockquote\b[^>]*>#i', function (array $m): string {
             return $this->atom('quote_open', []);
         }, $s) ?? $s;
 
-        $s = preg_replace_callback('#</blockquote>#i', static function (array $m): string {
+        $s = preg_replace_callback('#</blockquote>#i', function (array $m): string {
             return $this->atom('quote_close', []);
         }, $s) ?? $s;
 
