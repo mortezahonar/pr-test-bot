@@ -310,6 +310,29 @@ final class PrService
         $actions = [];
         $buffer = $prefix;
         $lastLine = '';
+        $quoteDepth = 0;
+        $pendingPhotos = [];
+
+        $flushBuffer = static function () use (&$actions, &$buffer): void {
+            if (trim($buffer) === '') {
+                return;
+            }
+
+            $actions[] = ['kind' => 'message', 'text' => Persian::rtl(trim($buffer))];
+            $buffer = '';
+        };
+
+        $flushPendingPhotos = static function () use (&$actions, &$pendingPhotos): void {
+            foreach ($pendingPhotos as $photo) {
+                $actions[] = [
+                    'kind' => 'photo',
+                    'url' => $photo['url'],
+                    'caption' => $photo['caption'],
+                ];
+            }
+
+            $pendingPhotos = [];
+        };
 
         foreach ($this->segments($body) as $segment) {
             if ($segment['type'] === 'text') {
@@ -321,12 +344,16 @@ final class PrService
                     $lastLine = (string) (end($lines) ?: '');
                 }
 
-                continue;
-            }
+                $lower = strtolower($segment['html']);
+                $quoteDepth += substr_count($lower, '<blockquote') - substr_count($lower, '</blockquote>');
+                $quoteDepth = max(0, $quoteDepth);
 
-            if ($buffer !== '') {
-                $actions[] = ['kind' => 'message', 'text' => Persian::rtl(trim($buffer))];
-                $buffer = '';
+                if ($quoteDepth === 0 && $pendingPhotos !== []) {
+                    $flushBuffer();
+                    $flushPendingPhotos();
+                }
+
+                continue;
             }
 
             $caption = $segment['alt'] !== '' ? $segment['alt'] : $lastLine;
@@ -335,12 +362,20 @@ final class PrService
                 $caption = $this->translator->translateTitle($caption);
             }
 
-            $actions[] = ['kind' => 'photo', 'url' => $segment['src'], 'caption' => $caption === '' ? null : Persian::rtl($caption)];
+            $caption = $caption === '' ? null : Persian::rtl($caption);
+
+            if ($quoteDepth > 0) {
+                $pendingPhotos[] = ['url' => $segment['src'], 'caption' => $caption];
+
+                continue;
+            }
+
+            $flushBuffer();
+            $actions[] = ['kind' => 'photo', 'url' => $segment['src'], 'caption' => $caption];
         }
 
-        if (trim($buffer) !== '') {
-            $actions[] = ['kind' => 'message', 'text' => Persian::rtl(trim($buffer))];
-        }
+        $flushBuffer();
+        $flushPendingPhotos();
 
         return $actions;
     }

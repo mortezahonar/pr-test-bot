@@ -1,0 +1,27 @@
+name: php-tests
+
+on:
+  push:
+    branches:
+      - docs/pr-test-bot-skill
+
+permissions:
+  contents: read
+
+concurrency:
+  group: php-tests
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run tests
+        run: |
+          set -e
+          find tests -maxdepth 1 -name '*.php' -print0 | xargs -0 -n1 php
+          find . -path ./.git -prune -o -path ./state -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l

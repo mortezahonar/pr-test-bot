@@ -93,7 +93,7 @@ final class Translator
         $s = preg_replace('#<p[^>]*>#i', '', $s) ?? $s;
         $s = str_replace('</p>', "\n", $s);
         $s = preg_replace('#</?sub>#i', '', $s) ?? $s;
-        $s = preg_replace('#</?(b|strong|i|em|u|s|del|ins|blockquote|details|summary|tt)>#i', '', $s) ?? $s;
+        $s = preg_replace('#</?(b|strong|i|em|u|s|del|ins|details|summary|tt)>#i', '', $s) ?? $s;
         $s = preg_replace('#\n{3,}#', "\n\n", $s) ?? $s;
 
         return trim($s);
@@ -101,6 +101,16 @@ final class Translator
 
     private function protect(string $s): string
     {
+        // Keep blockquote boundaries as placeholders: the provider translates
+        // the quoted text, but Telegram still receives a real quote.
+        $s = preg_replace_callback('#<blockquote\b[^>]*>#i', static function (array $m): string {
+            return $this->atom('quote_open', []);
+        }, $s) ?? $s;
+
+        $s = preg_replace_callback('#</blockquote>#i', static function (array $m): string {
+            return $this->atom('quote_close', []);
+        }, $s) ?? $s;
+
         // Joomla's documentation section is fixed; only its four checkbox
         // states come from the PR. Protect the complete section as one atom.
         $s = preg_replace_callback(
@@ -326,6 +336,10 @@ final class Translator
                 return $this->esc($data['hash']);
             case 'img':
                 return '';
+            case 'quote_open':
+                return '<blockquote>';
+            case 'quote_close':
+                return '</blockquote>';
         }
 
         return '';
@@ -334,6 +348,11 @@ final class Translator
     private function postProcess(string $s): string
     {
         $s = str_replace('[[HR]]', Persian::separator(), $s);
+
+        if (substr_count($s, '<blockquote') !== substr_count($s, '</blockquote>')) {
+            $s = preg_replace('#</?blockquote\b[^>]*>#i', '', $s) ?? $s;
+        }
+
         $s = $this->collapseBlankLines($s);
         $s = $this->tidyTags($s);
 
