@@ -3,7 +3,7 @@ name: php-tests
 on:
   push:
     branches:
-      - docs/pr-test-bot-skill
+      - main
 
 permissions:
   contents: read
