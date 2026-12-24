@@ -1,0 +1,18 @@
+در گزارش مشکل (Issue) خود، من از این کد استفاده کردم که در اینجا به‌خوبی کار می‌کند
+
+```php
+if ($items) {
+    $inputVars = $app->getInput()->getArray();
+    //add
+    $branchIds = [];
+    foreach ($items as $i => $item) {
+        // Check the branch before applying the module's start level.
+        if ($item->level > 1 && !isset($branchIds[$item->parent_id])) {
+            unset($items[$i]);
+            continue;
+        }
+        $branchIds[$item->id] = true;
+        //end
+        $item->parent = false;
+        $itemParams = $item->getParams();
+```

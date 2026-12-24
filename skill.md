@@ -52,6 +52,10 @@
 | `data/translate_system.txt` | prompt سیستم ترجمه |
 | `data/labels.json` | labelها، associationها، event templates، review states |
 | `data/label_reference.json` | فرهنگ‌نامهٔ پایدار Topic 3101 |
+| `data/code_message.txt` | متن پیام کد PSR-12 برای اصلاح/ارسال یک‌بارمصور |
+| `scripts/fix_code_message.php` | ویرایش/ارسال پیام ۵۰۴۲ با fixture، edit-first و reply fallback |
+| `fix-code-message.request.json` | درخواست یک‌بارمصور و پرچم processed |
+| `tests/CodeMessageTest.php` | قالب‌بندی fixture پیام کد را بررسی می‌کند |
 
 ---
 
@@ -346,6 +350,7 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 - concurrency جدا، timeout 15، permissions contents write.
 - glossary fetch، `php bot.php --poll-github`، persist: commit و در حلقه ۳ مرحله `fetch origin main` → `rebase origin/main` → `push origin HEAD:main`؛ در شکست `rebase --abort` و sleep ۲؛ بعد از ۳ fail → exit 1.
 - recovery: هر اجرا، stuck job ۴۹۰۰۶ (`28f240b53724`، checkpoint ۳۲/۳۳) را از state file مستقیم با `php bot.php --job $KEY` اجرا می‌کند؛ worker برای job ۴۹۰۰۶ از دست رفته 404 می‌دهد و job از `/pending` در دسترس نیست. job missing/complete skip می‌شود. کلید برای این one-off هاردکد شده؛ بعد از تأیید کامل‌شدن می‌توان مرحله را برداشت.
+- code message fix: هر اجرا `fix-code-message.request.json` را می‌بیند؛ اگر `processed=false` است، متن PSR-12 را از `data/code_message.txt` می‌خواند، `Persian::rtl` را اعمال می‌کند، اول `editMessageText` برای ۵۰۴۲ را تلاش می‌کند و در صورت نبود مجوز به `sendMessage` با `reply_to_message_id=5014` برمی‌گردد؛ موفقیت پرچم `processed=true` را می‌نویسد. مرحلهٔ workflow و `git add` در persist آن را به‌روز می‌کند. Bot API پیام را نمی‌خواند؛ متن از repo می‌آید و بات باید مجوز edit/send داشته باشد.
 - نکتهٔ تاریخچه: نسخهٔ قبلی این مرحله state را به `docs/pr-test-bot-skill` push می‌کرد، در حالی که checkout `main` بود؛ به‌همین‌دلیل `state/topics/49025.json` add/add conflict می‌داد و ۹ اجرا fail می‌کرد. با commit `09a03c0` مقصد به `main` تغییر کرد.
 - اگر notify ارسال شود ولی push state fail باشد، هر poll بعدی همان تغییر را تکراری notify می‌کند (مشاهده شد: ۹–۱۰ پیام تکراری برای 49226 در تپیک 4916). با push موفق به main، poll `51591936384` دیگر 49226 را notify نکرد.
 - تأیید: `51591123233` (09a03c0) success و state `f377d85`؛ `51591936384` (f377d857) success. اجرای `51589496460` روی commit قدیمی است و با کد جدید معنای فعلی ندارد.
@@ -355,6 +360,7 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 - `publish_label_reference.php`: `--update` پیام‌های موجود را با شناسهٔ URL ویرایش می‌کند (`topic_not_modified` نادیده)؛ `--summary` خلاصه؛ حالت عادی رکوردهای فاقد لینک را منتشر می‌کند.
 - `edit_label_reference.php`: ویرایش داده.
 - `update_topic_icons.php`: رکوردهای topic را می‌خواند؛ برای PR شماره را از key/URL می‌گیرد، PR را از GitHub می‌خواند و آیکون را با `TopicIcon` می‌سازد (merged ✅، RTC 🔬، غیر آن 🧪)؛ اگر با `topic_icon` state یکسان بود دست نمی‌زند، وگرنه با `editForumTopicIconByEmoji` ست و `topic_icon` را save می‌کند. برای غیر PR آیکون 🧪 است. `TOPIC_NOT_MODIFIED` = unchanged؛ خطاها در stderr و exit ۱.
+- `fix_code_message.php`: اسکریپت یک‌بارمصور پیام کد ۵۰۴۲ است؛ متن PSR-12 را از `data/code_message.txt` می‌گیرد، بلوک را به `<pre><code>` تبدیل و `Persian::rtl` را اعمال می‌کند، اول edit و بعد reply ارسال می‌کند و درخواست را processed علامت می‌زند. PSR-12 استاندارد عمومی است؛ این مخزن فرمت‌زن عمومی PHP ندارد و کد از یک گزارش جوملا می‌آید، اما مخزن جوملا دست نمی‌زنیم؛ همهٔ تغییرات در این ربات است.
 
 ---
 
@@ -389,13 +395,14 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 
 ## ۱۳) تست‌ها (PHP سفارشی، بدون PHPUnit)
 
-فایل‌ها: `GitHubTargetUrlTest.php`، `PrJobExecutorTest.php`، `PrServiceInitialLinksTest.php`، `PrServiceLabelLinkTest.php`، `PrServiceLabelColorsTest.php`، `PrServiceTargetImageTest.php`، `TopicIconTest.php`، `TelegramMessageFormatterTest.php`، `TelegramRateLimitTest.php`، `TranslatorAiPolicyTest.php`، `TranslatorDocumentationTest.php`، `TranslatorFencedCodeTest.php`، `TranslatorPullRequestLinkTest.php`، `TranslatorRedCircleTest.php`، `TranslatorWhiteCheckMarkTest.php`، `TranslatorBlockQuoteTest.php`.
+فایل‌ها: `GitHubTargetUrlTest.php`، `PrJobExecutorTest.php`، `PrServiceInitialLinksTest.php`، `PrServiceLabelLinkTest.php`، `PrServiceLabelColorsTest.php`، `PrServiceTargetImageTest.php`، `TopicIconTest.php`، `TelegramMessageFormatterTest.php`، `TelegramRateLimitTest.php`، `TranslatorAiPolicyTest.php`، `TranslatorDocumentationTest.php`، `TranslatorFencedCodeTest.php`، `TranslatorPullRequestLinkTest.php`، `TranslatorRedCircleTest.php`، `TranslatorWhiteCheckMarkTest.php`، `TranslatorBlockQuoteTest.php`، `CodeMessageTest.php`.
 
 - `PrJobExecutorTest` با fake `TelegramSender` و temp store: preview counts، checkpoint بعد از خطای photo، نگه‌داشتن pending، thread/sent/next_action و action `topic_icon` با emoji 🧪/🔬.
 - `TopicIconTest` اولویت merged ✅، RTC 🔬 و پیش‌فرض 🧪 را بررسی می‌کند.
 - `PrServiceLabelColorsTest` با reflection `eventMessage` برای `#000000`، `#0e8a16` و `#8b4513` دو مربع/<mark> و بدون inline background را بررسی می‌کند؛ `#8b4513` باید قهوهای باشد.
 - `TranslatorBlockQuoteTest` برای Markdown/HTML/تودرتو/فنس/تصویر درون نقل قول تست می‌شود.
 - `TranslatorFencedCodeTest` برای فنس Markdown و بلوک HTML `<pre>`، حفظ محتوا/خط خالی و شروع LRM خطوط کد تست می‌شود.
+- `CodeMessageTest` fixture پیام کد را بررسی می‌کند که بلوک PHP چندخطی و تودرتو/فاصله‌های PSR-12 دارد.
 - workflow `php-tests` روی main فعال است و trigger را main دارد؛ نسخهٔ برنچ آن trigger شاخهٔ برنچ بود و به main کپی نشد. اجرای `a604e65` سبز بود (`51604947141`)؛ fix `topic_not_modified` در `b5270a3` هم سبز بود (`51609224977`).
 - تست زندهٔ آیکون: topicهای RTC/merged درست ست شدند؛ باگ no-op topic normal اصلاح شد؛ تاپیکهای تست RTC/merged حذف شدند.
 - رفع `bot.yml`: push state با retry/fetch/rebase؛ باگ ۴۹۰۰۶ (pending job در runner گم شد) اصلاح شد. چون worker هم job ۴۹۰۰۶ را از دست داد، recovery حالا state file را با `php bot.php --job` مستقیم اجرا می‌کند.
