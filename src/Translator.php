@@ -35,7 +35,7 @@ final class Translator
 
     public function translateTitle(string $text): string
     {
-        return $this->translate($text, false);
+        return $this->translate($text, false, false, false);
     }
 
     /**
@@ -44,13 +44,18 @@ final class Translator
      */
     public function translateBody(string $html): string
     {
-        $source = $this->looksLikeHtml($html) ? $html : $this->markdownBlockquotesToHtml($html);
+        $htmlInput = $this->looksLikeHtml($html);
+        $source = $htmlInput ? $html : $this->markdownBlockquotesToHtml($html);
 
-        return $this->translate($this->normalize($source), true);
+        return $this->translate($source, true, $htmlInput);
     }
 
-    private function translate(string $source, bool $markup): string
-    {
+    private function translate(
+        string $source,
+        bool $markup,
+        bool $htmlInput = false,
+        bool $normalize = true
+    ): string {
         $source = trim($source);
 
         if ($source === '') {
@@ -58,7 +63,13 @@ final class Translator
         }
 
         $this->atoms = [];
-        $protected = $this->protect($source);
+        $source = $this->protectCodeBlocks($source, $htmlInput);
+
+        if ($normalize) {
+            $source = $this->normalize($source);
+        }
+
+        $protected = $this->protectMarkup($source);
 
         if (trim($protected) === '') {
             return '';
@@ -166,7 +177,102 @@ final class Translator
         return implode("\n", $out);
     }
 
-    private function protect(string $s): string
+    /**
+     * Protect an HTML <pre>...</pre> block as one atom. GitHub renders
+     * fenced code this way when the body is HTML; the whole block stays
+     * untranslated and keeps its original markup/blank lines.
+     */
+    private function protectPreBlocks(string $s): string
+    {
+        return preg_replace_callback('#<pre\b[^>]*>.*?</pre\s*>#is', function (array $m): string {
+            return $this->atom('pre_html', ['html' => $m[0]]);
+        }, $s) ?? $s;
+    }
+
+    /**
+     * Protect a Markdown fenced code block (```/~~~) as one atom.
+     *
+     * The opening line may carry an info string (usually the language); the
+     * closing fence must use the same character and be at least as long.
+     * An unclosed fence consumes the rest of the input, as CommonMark does.
+     */
+    private function protectFencedBlocks(string $s): string
+    {
+        $lines = explode("\n", $s);
+        $out = [];
+        $i = 0;
+        $count = count($lines);
+
+        while ($i < $count) {
+            if (preg_match('/^([ \t]{0,3})(`{3,}|~{3,})(.*)$/', $lines[$i], $m) === 1) {
+                $fence = $m[2];
+                $info = trim($m[3]);
+                $j = $i + 1;
+                $code = [];
+                $closed = false;
+
+                while ($j < $count) {
+                    if (
+                        preg_match(
+                            '/^[ \t]{0,3}' . preg_quote($fence[0], '/') . '{' . strlen($fence) . ',}[ \t]*$/',
+                            $lines[$j]
+                        ) === 1
+                    ) {
+                        $closed = true;
+                        break;
+                    }
+
+                    $code[] = $lines[$j];
+                    $j++;
+                }
+
+                $out[] = $this->atom('fence', [
+                    'text' => implode("\n", $code),
+                    'lang' => $this->fenceLanguage($info),
+                ]);
+                $i = $closed ? $j + 1 : $count;
+
+                continue;
+            }
+
+            $out[] = $lines[$i];
+            $i++;
+        }
+
+        return implode("\n", $out);
+    }
+
+    private function fenceLanguage(string $info): string
+    {
+        if ($info === '') {
+            return '';
+        }
+
+        $parts = preg_split('/\s+/', $info) ?: [];
+        $lang = trim((string) ($parts[0] ?? ''), '`~');
+
+        return preg_match('/^[A-Za-z0-9_+#.-]+$/', $lang) === 1 ? $lang : '';
+    }
+
+    /**
+     * Protect code blocks before normalize() can rewrite tags or collapse
+     * blank lines inside them. Markdown fences and HTML <pre> blocks are
+     * atoms; the rest of protectMarkup() handles the surrounding markup.
+     */
+    private function protectCodeBlocks(string $s, bool $htmlInput): string
+    {
+        if ($htmlInput) {
+            $s = $this->protectPreBlocks($s);
+            $s = $this->protectFencedBlocks($s);
+        } else {
+            $s = $this->protectFencedBlocks($s);
+            $s = $this->protectPreBlocks($s);
+        }
+
+        return $s;
+    }
+
+    private function protectMarkup(string $s): string
     {
         // Keep blockquote boundaries as placeholders: the provider translates
         // the quoted text, but Telegram still receives a real quote.
@@ -345,6 +451,19 @@ final class Translator
                 return '</a>';
             case 'code':
                 return '<code>' . $this->esc($data['text']) . '</code>';
+            case 'pre_html':
+                // Original HTML block: keep its markup and escaping intact.
+                return (string) $data['html'];
+            case 'fence':
+                $lang = (string) ($data['lang'] ?? '');
+
+                if (preg_match('/^[A-Za-z0-9_+#.-]+$/', $lang) !== 1) {
+                    $lang = '';
+                }
+
+                $class = $lang === '' ? '' : ' class="language-' . $this->esc($lang) . '"';
+
+                return '<pre><code' . $class . '>' . $this->esc((string) $data['text']) . '</code></pre>';
             case 'emoji':
                 return $data['text'];
             case 'pr_ref':
@@ -431,8 +550,32 @@ final class Translator
         $lines = explode("\n", $s);
         $out = [];
         $blank = 0;
+        $inPre = false;
 
         foreach ($lines as $line) {
+            if ($inPre) {
+                // Code blocks keep their blank lines; only the prose around
+                // them is collapsed.
+                $out[] = $line;
+
+                if (preg_match('#</pre\s*>#i', $line) === 1) {
+                    $inPre = false;
+                }
+
+                continue;
+            }
+
+            if (preg_match('#<pre\b#i', $line) === 1) {
+                $inPre = true;
+                $out[] = $line;
+
+                if (preg_match('#</pre\s*>#i', $line) === 1) {
+                    $inPre = false;
+                }
+
+                continue;
+            }
+
             if (trim($line) === '') {
                 $blank++;
                 if ($blank > 1) {

@@ -253,7 +253,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 ### `Translator`
 - `translateTitle` → `translate($text,false)`؛ `translateBody` اگر ورود HTML به‌سپرمد همان را normalize/translate می‌کند، وگرنه اول بلوک‌های نقل قول Markdown را به `<blockquote>` HTML تبدیل می‌کند (یا `looksLikeHtml` HTML را مستقیم می‌پذیرد) و بعد normalize/translate.
 - `normalize`: `\r\n` → `\n`، `<br>` → newline، `<hr>` → marker، فاصله بین `</p><p>`، حذف `<p>/</p>`، حذف برخی tags، collapse خطوط خالی.
-- `protect`/`restore`: atomها برای documentation block، commit hash، URL/anchor، code، mention/entity و shortcodes (بسته به prompt)؛ markerها با `[[...]]`/`⟦...⟧` (بسته به پیاده‌سازی) محافظت می‌شوند.
+- `protect`/`restore`: atomها برای documentation block، commit hash، URL/anchor، code، mention/entity و shortcodes (بسته به prompt)؛ markerها با `[[...]]`/`⟦...⟧` (بسته به پیاده‌سازی) محافظت می‌شوند. فنس‌های کد (```/~~~) و بلوک‌های HTML `<pre>` هم قبل از ترجمه atom می‌شوند؛ خروجی فنس `<pre><code class="language-...">` است، محتوایش ترجمه نمی‌شود و خط خالی‌های داخل کد پس از collapse هم حفظ می‌شوند.
 - `postProcess`: tidy tags و collapse blank lines؛ خروجی trim.
 - ورودی خالی → خالی.
 
@@ -272,7 +272,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 ### `Persian`
 - ثابتها: RLM `U+200F`، ZWNJ، NBSP، SEPARATOR_DASH `U+2015`.
 - `date($iso)`: UTC → Iran (+3:30) با تبدیل جلالی الگوریتمی (تقویم جلالی با طول ماه ثابت ۳۱/۳۱/۳۱/۳۱/۳۱/۳۱/۳۰/۳۰/۳۰/۳۰/۳۰/۲۹ و سال غیابی)، خروجی `روز ماه سال — ساعت HH:MM` با اعداد فارسی؛ timestamp نامعتبر → خام.
-- `rtl`: هر خط؛ خط خالی، خطی که از RLM شروع شده، و خطی که اولین کاراکترش `[A-Za-z0-9/<]` است را عوض نمی‌کند؛ بقیه با RLM شروع می‌شوند. خط HTML هم عوض نمی‌شود.
+- `rtl`: هر خط؛ خط خالی، خطی که از RLM شروع شده، و خطی که اولین کاراکترش `[A-Za-z0-9/<]` است را عوض نمی‌کند؛ بقیه با RLM شروع می‌شوند. خطوط داخل فنس کد (```/~~~) یا بلوک HTML `<pre>` با LRM `U+200E` شروع می‌شوند (نه RLM) و خط خالی آن‌ها دست‌نخورده می‌ماند، پس کد درون متن RTL به‌صورت LTR isolated می‌ماند. خط HTML هم عوض نمی‌شود.
 - `separator()`: RLM + ۱۷ خط تیره.
 - `faDigits` / `latinDigits` (فارسی/عربی → لاتین).
 
@@ -386,12 +386,13 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 
 ## ۱۳) تست‌ها (PHP سفارشی، بدون PHPUnit)
 
-فایل‌ها: `GitHubTargetUrlTest.php`، `PrJobExecutorTest.php`، `PrServiceInitialLinksTest.php`، `PrServiceLabelLinkTest.php`، `PrServiceLabelColorsTest.php`، `PrServiceTargetImageTest.php`، `TopicIconTest.php`، `TelegramMessageFormatterTest.php`، `TelegramRateLimitTest.php`، `TranslatorAiPolicyTest.php`، `TranslatorDocumentationTest.php`، `TranslatorPullRequestLinkTest.php`، `TranslatorRedCircleTest.php`، `TranslatorWhiteCheckMarkTest.php`، `TranslatorBlockQuoteTest.php`.
+فایل‌ها: `GitHubTargetUrlTest.php`، `PrJobExecutorTest.php`، `PrServiceInitialLinksTest.php`، `PrServiceLabelLinkTest.php`، `PrServiceLabelColorsTest.php`، `PrServiceTargetImageTest.php`، `TopicIconTest.php`، `TelegramMessageFormatterTest.php`، `TelegramRateLimitTest.php`، `TranslatorAiPolicyTest.php`، `TranslatorDocumentationTest.php`، `TranslatorFencedCodeTest.php`، `TranslatorPullRequestLinkTest.php`، `TranslatorRedCircleTest.php`، `TranslatorWhiteCheckMarkTest.php`، `TranslatorBlockQuoteTest.php`.
 
 - `PrJobExecutorTest` با fake `TelegramSender` و temp store: preview counts، checkpoint بعد از خطای photo، نگه‌داشتن pending، thread/sent/next_action و action `topic_icon` با emoji 🧪/🔬.
 - `TopicIconTest` اولویت merged ✅، RTC 🔬 و پیش‌فرض 🧪 را بررسی می‌کند.
 - `PrServiceLabelColorsTest` با reflection `eventMessage` برای `#000000`، `#0e8a16` و `#8b4513` دو مربع/<mark> و بدون inline background را بررسی می‌کند؛ `#8b4513` باید قهوهای باشد.
 - `TranslatorBlockQuoteTest` برای Markdown/HTML/تودرتو/فنس/تصویر درون نقل قول تست می‌شود.
+- `TranslatorFencedCodeTest` برای فنس Markdown و بلوک HTML `<pre>`، حفظ محتوا/خط خالی و شروع LRM خطوط کد تست می‌شود.
 - workflow `php-tests` روی main فعال است و trigger را main دارد؛ نسخهٔ برنچ آن trigger شاخهٔ برنچ بود و به main کپی نشد. اجرای `a604e65` سبز بود (`51604947141`)؛ fix `topic_not_modified` در `b5270a3` هم سبز بود (`51609224977`).
 - تست زندهٔ آیکون: topicهای RTC/merged درست ست شدند؛ باگ no-op topic normal اصلاح شد؛ تاپیکهای تست RTC/merged حذف شدند.
 - رفع `bot.yml`: push state با retry/fetch/rebase؛ باگ ۴۹۰۰۶ (pending job در runner گم شد) اصلاح شد و باید آپدیت ۴۹۰۰۶ دوباره trigger شود.

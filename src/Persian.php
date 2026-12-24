@@ -104,8 +104,48 @@ final class Persian
     {
         $lines = explode("\n", $text);
         $out = [];
+        $inCode = false;
+        $codeClose = null;
 
         foreach ($lines as $line) {
+            if ($inCode) {
+                // Code stays LTR: a left-to-right mark at the start of every
+                // line keeps the block from being laid out as part of the
+                // surrounding Persian text. Blank lines are left untouched.
+                $out[] = trim($line) === '' ? $line : self::ltrLine($line);
+
+                if ($codeClose !== null && preg_match($codeClose, $line) === 1) {
+                    $inCode = false;
+                    $codeClose = null;
+                }
+
+                continue;
+            }
+
+            // Markdown fence (label messages may still be Markdown).
+            if (preg_match('/^([ \t]{0,3})(`{3,}|~{3,}).*$/', $line, $m) === 1) {
+                $inCode = true;
+                $char = preg_quote($m[2][0], '/');
+                $length = strlen($m[2]);
+                $codeClose = '/^[ \t]{0,3}' . $char . '{' . $length . ',}[ \t]*$/';
+                $out[] = self::ltrLine($line);
+                continue;
+            }
+
+            // Single-line <pre> block.
+            if (preg_match('#^([ \t]{0,3}<pre\b[^>]*>.*?)</pre\s*>$#is', $line) === 1) {
+                $out[] = self::ltrLine($line);
+                continue;
+            }
+
+            // Multi-line <pre> block (GitHub HTML code blocks).
+            if (preg_match('#^([ \t]{0,3}<pre\b)#i', $line) === 1) {
+                $inCode = true;
+                $codeClose = '#</pre\s*>#i';
+                $out[] = self::ltrLine($line);
+                continue;
+            }
+
             $trimmed = trim($line);
 
             // An empty line, a line that already carries the mark, and a line
@@ -128,6 +168,18 @@ final class Persian
         }
 
         return implode("\n", $out);
+    }
+
+    private static function ltrLine(string $line): string
+    {
+        if (
+            str_starts_with($line, "\u{200E}")
+            || preg_match('/^(?:&#x200e;|&#8206;|&lrm;)/i', $line) === 1
+        ) {
+            return $line;
+        }
+
+        return "\u{200E}" . $line;
     }
 
     /**
