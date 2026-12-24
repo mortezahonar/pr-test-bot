@@ -269,11 +269,20 @@ final class Telegram implements TelegramSender
 
     public function editForumTopicIcon(string $chatId, int $threadId, string $iconId): bool
     {
-        return (bool) $this->rateLimit->call(fn () => $this->call('editForumTopic', [
-            'chat_id'              => $chatId,
-            'message_thread_id'    => $threadId,
-            'icon_custom_emoji_id' => $iconId,
-        ]));
+        try {
+            return (bool) $this->rateLimit->call(fn () => $this->call('editForumTopic', [
+                'chat_id'              => $chatId,
+                'message_thread_id'    => $threadId,
+                'icon_custom_emoji_id' => $iconId,
+            ]));
+        } catch (TelegramApiException $e) {
+            // No change means the topic already has the requested icon.
+            if ($e->reason === 'topic_not_modified') {
+                return true;
+            }
+
+            throw $e;
+        }
     }
 
     public function editForumTopic(string $chatId, int $threadId, string $name): bool

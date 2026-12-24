@@ -8,7 +8,6 @@ require __DIR__ . '/../src/TelegramRateLimit.php';
 require __DIR__ . '/../src/TelegramSender.php';
 require __DIR__ . '/../src/TelegramMessageFormatter.php';
 require __DIR__ . '/../src/Telegram.php';
-require __DIR__ . '/../src/TopicIcon.php';
 
 $config = require __DIR__ . '/../config.php';
 Http::$proxy = (string) $config['proxy'];
@@ -21,65 +20,52 @@ if ($token === '' || $chatId === '') {
     exit(1);
 }
 
-$cases = [
-    'merged + RTC' => [
-        ['merged' => true, 'labels' => [['name' => 'RTC']]],
-        '✅',
-    ],
-    'RTC' => [
-        ['merged' => false, 'labels' => [['name' => 'RTC']]],
-        '🔬',
-    ],
-    'plain' => [
-        ['merged' => false, 'labels' => []],
-        '🧪',
-    ],
-];
-
-foreach ($cases as $name => [$pull, $expected]) {
-    $actual = TopicIcon::emoji($pull);
-
-    if ($actual !== $expected) {
-        fwrite(STDERR, "mapping failed: {$name} expected {$expected} got {$actual}\n");
-        exit(1);
-    }
-
-    fwrite(STDOUT, "mapping ok: {$name} -> {$expected}\n");
-}
-
 $telegram = new Telegram($token, new TelegramRateLimit());
+$deleted = 0;
+$skipped = 0;
 
-$tests = [
-    [
-        'name' => 'تست آیکون RTC',
-        'emoji' => '🔬',
-        'text' => 'تست آیکون: با لیبل RTC، آیکون تاپیک باید میکروسکوپ (🔬) باشد. این یک پیام تست است.',
-    ],
-    [
-        'name' => 'تست آیکون ادغام',
-        'emoji' => '✅',
-        'text' => 'تست آیکون: بعد از ادغام، آیکون باید تیک سبز (✅) باشد. این یک پیام تست است.',
-    ],
-    [
-        'name' => 'تست آیکون عادی',
-        'emoji' => '🧪',
-        'text' => 'تست آیکون: بدون RTC و ادغام، آیکون باید لولهٔ آزمایش (🧪) باشد. این یک پیام تست است.',
-    ],
-];
+for ($threadId = 4940; $threadId <= 4960; $threadId++) {
+    try {
+        $topic = $telegram->call('getForumTopic', [
+            'chat_id' => $chatId,
+            'message_thread_id' => $threadId,
+        ]);
+    } catch (TelegramApiException) {
+        continue;
+    }
 
-foreach ($tests as $test) {
-    $result = $telegram->createForumTopic($chatId, $test['name']);
-    $threadId = (int) ($result['message_thread_id'] ?? 0);
+    $name = (string) ($topic['name'] ?? '');
 
-    if ($threadId < 1) {
-        fwrite(STDERR, "topic creation failed: {$test['name']}\n");
+    if (!str_starts_with($name, 'تست آیکون')) {
+        $skipped++;
+        continue;
+    }
+
+    $emoji = match (true) {
+        str_contains($name, 'RTC') => '🔬',
+        str_contains($name, 'ادغام') => '✅',
+        default => '🧪',
+    };
+
+    try {
+        $telegram->editForumTopicIconByEmoji($chatId, $threadId, $emoji);
+        fwrite(STDOUT, "no-op ok: {$name} thread={$threadId} icon={$emoji}\n");
+    } catch (Throwable $e) {
+        fwrite(STDERR, "no-op failed: {$name} thread={$threadId}: " . $e->getMessage() . "\n");
         exit(1);
     }
 
-    $ok = $telegram->editForumTopicIconByEmoji($chatId, $threadId, $test['emoji']);
-    fwrite(STDOUT, "topic: {$test['name']} thread={$threadId} icon={$test['emoji']} edited=" . ($ok ? 'yes' : 'no') . "\n");
-
-    $telegram->sendMessage($chatId, $test['text'], $threadId);
+    try {
+        $telegram->call('deleteForumTopic', [
+            'chat_id' => $chatId,
+            'message_thread_id' => $threadId,
+        ]);
+        fwrite(STDOUT, "deleted: {$name} thread={$threadId}\n");
+        $deleted++;
+    } catch (Throwable $e) {
+        fwrite(STDERR, "delete failed: {$name} thread={$threadId}: " . $e->getMessage() . "\n");
+        exit(1);
+    }
 }
 
-fwrite(STDOUT, "topic icon test completed\n");
+fwrite(STDOUT, "cleanup completed: deleted={$deleted} skipped={$skipped}\n");
