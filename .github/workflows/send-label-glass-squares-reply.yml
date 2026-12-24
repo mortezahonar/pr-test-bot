@@ -1,0 +1,28 @@
+name: send label glass squares reply
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/label-glass-squares-reply.json
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout label branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs/pr-test-bot-skill
+
+      - name: Send glass squares reply
+        env:
+          PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
+          PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
+          MESSAGE_THREAD_ID: '4699'
+          REPLY_TO_MESSAGE_ID: '4796'
+        run: php scripts/send_label_glass_squares_reply.php
