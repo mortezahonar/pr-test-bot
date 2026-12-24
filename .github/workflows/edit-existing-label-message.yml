@@ -1,0 +1,30 @@
+name: edit existing label message
+
+on:
+  repository_dispatch:
+    types: [edit_existing_label_message]
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: JSON payload with url, label, actor and event
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: docs/pr-test-bot-skill
+
+      - name: Edit message
+        env:
+          PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
+          PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
+          PAYLOAD: ${{ github.event.client_payload.payload || inputs.payload }}
+        run: php scripts/edit_existing_label_message.php "$PAYLOAD"

@@ -36,7 +36,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: docs/pr-test-bot-skill
 
       - name: Fetch shared Joomla glossary
         run: bash scripts/fetch_shared_glossary.sh "$PR_GLOSSARY"
@@ -56,8 +56,8 @@ jobs:
           fi
           git commit -m "state: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           for attempt in 1 2 3; do
-            git fetch origin main
-            if git rebase origin/main && git push origin HEAD:main; then
+            git fetch origin docs/pr-test-bot-skill
+            if git rebase origin/docs/pr-test-bot-skill && git push origin HEAD:docs/pr-test-bot-skill; then
               exit 0
             fi
             git rebase --abort || true

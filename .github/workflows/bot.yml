@@ -41,7 +41,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: docs/pr-test-bot-skill
 
       - name: Fetch shared Joomla glossary
         run: bash scripts/fetch_shared_glossary.sh "$PR_GLOSSARY"
