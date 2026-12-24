@@ -1,0 +1,41 @@
+name: restore label message
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/label-restore.json
+
+permissions:
+  contents: read
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Read payload
+        id: payload
+        run: |
+          echo "label=$(jq -r .label .github/label-restore.json)" >> "$GITHUB_OUTPUT"
+          echo "actor=$(jq -r .actor .github/label-restore.json)" >> "$GITHUB_OUTPUT"
+          echo "event=$(jq -r .event .github/label-restore.json)" >> "$GITHUB_OUTPUT"
+          echo "thread=$(jq -r .thread .github/label-restore.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout label branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs/pr-test-bot-skill
+
+      - name: Restore message
+        env:
+          RESTORE_LABEL: ${{ steps.payload.outputs.label }}
+          RESTORE_ACTOR: ${{ steps.payload.outputs.actor }}
+          RESTORE_EVENT: ${{ steps.payload.outputs.event }}
+          RESTORE_THREAD_ID: ${{ steps.payload.outputs.thread }}
+          PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
+          PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
+        run: php scripts/restore_label_message.php
