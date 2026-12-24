@@ -794,7 +794,12 @@ function handleGitHubEvent(array $envelope): void
     }
 
     $eventAt = githubEventTimestamp((string) ($envelope['event'] ?? ''), $envelope['github_event']);
-    if ($eventAt !== '' && $eventAt > (string) ($topic['last_github_seen_at'] ?? '')) {
+    if ($eventAt !== '' && $eventAt <= (string) ($topic['last_github_seen_at'] ?? '')) {
+        $log('github update skipped (stale event): ' . $target['type'] . '-' . $target['number']);
+        return;
+    }
+
+    if ($eventAt !== '') {
         $topic['last_github_seen_at'] = $eventAt;
     }
 
@@ -890,6 +895,21 @@ function pollGitHubTopics(): void
         }
 
         if ($count === 0 || $newest === $after) {
+            continue;
+        }
+
+        // Only notify if the newest comment is significantly newer than the
+        // last seen timestamp. This prevents false positives from minor
+        // timestamp discrepancies between the webhook and the API.
+        if ($after !== '' && strtotime($newest) - strtotime($after) < 60) {
+            // Update last_github_seen_at but do not notify.
+            $topic['last_github_seen_at'] = $newest;
+            if ($type === 'pr') {
+                $store->saveTopic($number, $topic);
+            } else {
+                $store->saveTypedTopic($type . '-' . $number, $topic);
+            }
+            $log('github poll: minor timestamp difference for ' . $type . '-' . $number . ', updated seen timestamp without notifying');
             continue;
         }
 
