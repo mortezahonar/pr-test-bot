@@ -39,7 +39,6 @@ $labeled = $method->invoke($service, [
     'raw'        => ['label' => ['name' => 'bug', 'color' => '000000']],
 ]);
 
-fwrite(STDERR, "DEBUG labeled: $labeled\n");
 $assert(substr_count($labeled, '⬛') === 2, 'labeled label must use a black square at both ends');
 $assert(str_contains($labeled, '<mark>'), 'labeled label must keep the mark background');
 $assert(str_contains($labeled, 'https://t.me/Joomla_PR_test/3108'), 'labeled label must link to its reference message');

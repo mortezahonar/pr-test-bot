@@ -24,7 +24,7 @@ jobs:
       - name: Checkout label branch
         uses: actions/checkout@v4
         with:
-          ref: docs/pr-test-bot-skill
+          ref: main
 
       - name: Edit message
         env:

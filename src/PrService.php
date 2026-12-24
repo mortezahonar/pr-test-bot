@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require __DIR__ . '/LabelColorIcon.php';
+
 final class PrService
 {
     private array $nameCache = [];
@@ -423,10 +425,12 @@ final class PrService
         $login = $item['login'];
         $actor = $login !== '' ? $this->profileLink($login) : '';
         $template = $this->labels['events'][$event] ?? $event;
+        $labelName = (string) ($raw['label']['name'] ?? '');
+        $labelColor = (string) ($raw['label']['color'] ?? '');
 
         $replace = [
             '{actor}' => $actor,
-            '{label}' => $this->labelLink((string) ($raw['label']['name'] ?? '')),
+            '{label}' => $labelName !== '' ? $this->coloredLabelLink($labelName, $labelColor) : '',
             '{old}'   => (string) ($raw['rename']['from'] ?? ''),
             '{new}'   => (string) ($raw['rename']['to'] ?? ''),
             '{title}' => (string) ($raw['source']['issue']['title'] ?? ''),
@@ -467,6 +471,19 @@ final class PrService
         $encoded = $simple ? rawurlencode($label) : '%22' . urlencode($label) . '%22';
 
         return 'https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+state%3Aopen+label%3A' . $encoded;
+    }
+
+    private function coloredLabelLink(string $name, string $color): string
+    {
+        $hex = ltrim($color, '#');
+
+        if ($hex === '') {
+            return $this->labelLink($name);
+        }
+
+        $icon = LabelColorIcon::forHex($hex);
+
+        return $icon . ' <mark>' . $this->labelLink($name) . '</mark> ' . $icon;
     }
 
     private function header(string $login, string $association, string $createdAt): string
