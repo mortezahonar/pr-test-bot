@@ -1,0 +1,37 @@
+name: edit label mock
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/label-mock-edit.json
+
+permissions:
+  contents: read
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Read message id
+        id: msg
+        run: echo "id=$(jq -r .message_id .github/label-mock-edit.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout label branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs/pr-test-bot-skill
+
+      - name: Install Persian font
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core
+
+      - name: Edit message
+        env:
+          PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
+          PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
+          MESSAGE_ID: ${{ steps.msg.outputs.id }}
+        run: php scripts/edit_label_mock_message.php
