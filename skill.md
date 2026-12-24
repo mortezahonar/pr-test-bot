@@ -280,7 +280,13 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 - `date($iso)`: UTC → Iran (+3:30) با تبدیل جلالی الگوریتمی (تقویم جلالی با طول ماه ثابت ۳۱/۳۱/۳۱/۳۱/۳۱/۳۱/۳۰/۳۰/۳۰/۳۰/۳۰/۲۹ و سال غیابی)، خروجی `روز ماه سال — ساعت HH:MM` با اعداد فارسی؛ timestamp نامعتبر → خام.
 - `rtl`: هر خط؛ خط خالی، خطی که از RLM شروع شده، و خطی که اولین کاراکترش `[A-Za-z0-9/<]` است را عوض نمی‌کند؛ بقیه با RLM شروع می‌شوند. خطوط داخل فنس کد (```/~~~) یا بلوک HTML `<pre>` با LRM `U+200E` شروع می‌شوند (نه RLM) و خط خالی آن‌ها دست‌نخورده می‌ماند، پس کد درون متن RTL به‌صورت LTR isolated می‌ماند. خط HTML هم عوض نمی‌شود.
 - `separator()`: RLM + ۱۷ خط تیره.
+### Persian
+- ثابتها: RLM `U+200F`، ZWNJ، NBSP، SEPARATOR_DASH `U+2015`.
+- `date($iso)`: UTC → Iran (+3:30) با تبدیل جلالی الگوریتمی (تقویم جلالی با طول ماه ثابت ۳۱/۳۱/۳۱/۳۱/۳۱/۳۱/۳۰/۳۰/۳۰/۳۰/۳۰/۲۹ و سال غیابی)، خروجی `روز ماه سال — ساعت HH:MM` با اعداد فارسی؛ timestamp نامعتبر → خام.
+- `rtl`: هر خط؛ خط خالی، خطی که از RLM شروع شده، و خطی که اولین کاراکترش `[A-Za-z0-9/<]` است را عوض نمی‌کند؛ بقیه با RLM شروع می‌شوند. خطوط داخل فنس کد (```/~~~) یا بلوک HTML `<pre>` با LRM `U+200E` شروع می‌شوند (نه RLM) و خط خالی آن‌ها دست‌نخورده می‌ماند، پس کد درون متن RTL به‌صورت LTR isolated می‌ماند. خط HTML هم عوض نمی‌شود.
+- `separator()`: RLM + ۱۷ خط تیره.
 - `faDigits` / `latinDigits` (فارسی/عربی → لاتین).
+- کد PHP باید همیشه مطابق PSR-12 قالب‌بندی شود؛ این قاعده برای همهٔ کدهای مخزن، fixtureهای پیام و هر کدی که در Telegram ارسال می‌شود اعمال می‌شود. استاندارد عمومی است و فقط محدود به یک PR یا fixture نیست. فرمت‌زن عمومی PHP در این مخزن وجود ندارد؛ قالب‌بندی دستی و بررسی با `php -l` و تست‌های اختصاصی انجام می‌شود.
 
 ### `TelegramMessageFormatter`
 - `prefixLrm`: اگر code block کامل (``` یا `<pre>`/`<code>`) بود یا از LRM/entity LRM شروع شد، بدون تغییر؛ وگرنه LRM اول.
@@ -349,7 +355,7 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 - trigger: `schedule: */5 * * * *`، `workflow_dispatch` (input `poll_github`)، `repository_dispatch: [poll_github]`.
 - concurrency جدا، timeout 15، permissions contents write.
 - glossary fetch، `php bot.php --poll-github`، persist: commit و در حلقه ۳ مرحله `fetch origin main` → `rebase origin/main` → `push origin HEAD:main`؛ در شکست `rebase --abort` و sleep ۲؛ بعد از ۳ fail → exit 1.
-- code message fix: هر اجرا `fix-code-message.request.json` را می‌بیند؛ اگر `processed=false` است، متن PSR-12 را از `data/code_message.txt` می‌خواند، بلوک را به `<pre><code>` تبدیل و `Persian::rtl` را اعمال می‌کند، اول edit و بعد reply ارسال می‌کند و درخواست را processed علامت می‌زند. مرحلهٔ workflow و `git add` در persist آن را به‌روز می‌کند. Bot API پیام را نمی‌خواند؛ متن از repo می‌آید و بات باید مجوز edit/send داشته باشد. درخواست یک‌بارمصور است و بعد از processed=true هیچ کاری نمی‌کند.
+- code message fix: هر اجرا `fix-code-message.request.json` را می‌بیند؛ اگر `processed=false` است، متن PSR-12 را از `data/code_message.txt` می‌خواند، بلوک را به `<pre><code>` تبدیل و `Persian::rtl` را اعمال می‌کند، اول edit و بعد reply ارسال می‌کند و درخواست را processed علامت می‌زند. مرحلهٔ workflow و `git add` در persist آن را به‌روز می‌کند. Bot API پیام را نمی‌خواند؛ متن از repo می‌آید و بات باید مجوز edit/send داشته باشد. درخواست یک‌بارمصور است و بعد از processed=true هیچ کاری نمی‌کند. PSR-12 استاندارد عمومی برای همهٔ کدهاست؛ فقط محدود به این PR یا fixture نیست.
 - recovery: هر اجرا، stuck job ۴۹۰۰۶ (`28f240b53724`، checkpoint ۳۲/۳۳) را از state file مستقیم با `php bot.php --job $KEY` اجرا می‌کند؛ worker برای job ۴۹۰۰۶ از دست رفته 404 می‌دهد و job از `/pending` در دسترس نیست. job missing/complete skip می‌شود. کلید برای این one-off هاردکد شده؛ بعد از تأیید کامل‌شدن می‌توان مرحله را برداشت.
 - نکتهٔ تاریخچه: نسخهٔ قبلی این مرحله state را به `docs/pr-test-bot-skill` push می‌کرد، در حالی که checkout `main` بود؛ به‌همین‌دلیل `state/topics/49025.json` add/add conflict می‌داد و ۹ اجرا fail می‌کرد. با commit `09a03c0` مقصد به `main` تغییر کرد.
 - اگر notify ارسال شود ولی push state fail باشد، هر poll بعدی همان تغییر را تکراری notify می‌کند (مشاهده شد: ۹–۱۰ پیام تکراری برای 49226 در تپیک 4916). با push موفق به main، poll `51591936384` دیگر 49226 را notify نکرد.
@@ -360,7 +366,7 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 - `publish_label_reference.php`: `--update` پیام‌های موجود را با شناسهٔ URL ویرایش می‌کند (`topic_not_modified` نادیده)؛ `--summary` خلاصه؛ حالت عادی رکوردهای فاقد لینک را منتشر می‌کند.
 - `edit_label_reference.php`: ویرایش داده.
 - `update_topic_icons.php`: رکوردهای topic را می‌خواند؛ برای PR شماره را از key/URL می‌گیرد، PR را از GitHub می‌خواند و آیکون را با `TopicIcon` می‌سازد (merged ✅، RTC 🔬، غیر آن 🧪)؛ اگر با `topic_icon` state یکسان بود دست نمی‌زند، وگرنه با `editForumTopicIconByEmoji` ست و `topic_icon` را save می‌کند. برای غیر PR آیکون 🧪 است. `TOPIC_NOT_MODIFIED` = unchanged؛ خطاها در stderr و exit ۱.
-- `fix_code_message.php`: اسکریپت یک‌بارمصور پیام کد ۵۰۴۲ است؛ متن PSR-12 را از `data/code_message.txt` می‌گیرد، بلوک را به `<pre><code>` تبدیل و `Persian::rtl` را اعمال می‌کند، اول edit و بعد reply ارسال می‌کند و درخواست را processed علامت می‌زند. PSR-12 استاندارد عمومی است؛ این مخزن فرمت‌زن عمومی PHP ندارد و کد از یک گزارش جوملا می‌آید، اما مخزن جوملا دست نمی‌زنیم؛ همهٔ تغییرات در این ربات است.
+- `fix_code_message.php`: اسکریپت یک‌بارمصور پیام کد ۵۰۴۲ است؛ متن PSR-12 را از `data/code_message.txt` می‌گیرد، بلوک را به `<pre><code>` تبدیل و `Persian::rtl` را اعمال می‌کند، اول edit و بعد reply ارسال می‌کند و درخواست را processed علامت می‌زند. PSR-12 استاندارد عمومی است؛ همهٔ کدهای این مخزن و هر کدی که در Telegram ارسال می‌شود باید مطابق PSR-12 قالب‌بندی شوند. این مخزن فرمت‌زن عمومی PHP ندارد و کد از یک گزارش جوملا می‌آید، اما مخزن جوملا دست نمی‌زنیم؛ همهٔ تغییرات در این ربات است.
 
 ---
 
