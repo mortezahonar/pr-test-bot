@@ -16,25 +16,25 @@ $assert(preg_match('#```php\n(.*?)```#s', $text, $m) === 1, 'the fixture must co
 $code = $m[1];
 
 $expected = "            if (\$items) {\n"
-    . "                \$inputVars     = \$app->getInput()->getArray();\n"
-    . "                \$validBranches = [];\n"
+    . "                \$inputVars = \$app->getInput()->getArray();\n"
+    . "//add\n"
+    . "                \$branchIds = [];\n"
     . "\n"
     . "                foreach (\$items as \$i => \$item) {\n"
-    . "                    // Exclude items whose parent is missing from the menu.\n"
-    . "                    if (\$item->level > 1 && !isset(\$validBranches[\$item->parent_id])) {\n"
+    . "                    // Check the branch before applying the module's start level.\n"
+    . "                    if (\$item->level > 1 && !isset(\$branchIds[\$item->parent_id])) {\n"
     . "                        unset(\$items[\$i]);\n"
     . "                        continue;\n"
     . "                    }\n"
     . "\n"
-    . "                    \$validBranches[\$item->id] = true;\n"
-    . "\n"
+    . "                    \$branchIds[\$item->id] = true;\n"
+    . "//end\n"
     . "                    \$item->parent = false;\n"
-    . "                    \$itemParams   = \$item->getParams();\n"
-    . "\n";
+    . "                    \$itemParams   = \$item->getParams();";
 
 $assert(
     $code === $expected,
-    'the fixture must contain the exact code from the GitHub API without any changes'
+    'the fixture must contain the exact code from the PR comment without any changes'
 );
 
-fwrite(STDOUT, "OK: code message fixture exactly matches GitHub API.\n");
+fwrite(STDOUT, "OK: code message fixture exactly matches PR comment.\n");

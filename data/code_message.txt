@@ -2,19 +2,18 @@
 
 ```php
             if ($items) {
-                $inputVars     = $app->getInput()->getArray();
-                $validBranches = [];
+                $inputVars = $app->getInput()->getArray();
+//add
+                $branchIds = [];
 
                 foreach ($items as $i => $item) {
-                    // Exclude items whose parent is missing from the menu.
-                    if ($item->level > 1 && !isset($validBranches[$item->parent_id])) {
+                    // Check the branch before applying the module's start level.
+                    if ($item->level > 1 && !isset($branchIds[$item->parent_id])) {
                         unset($items[$i]);
                         continue;
                     }
 
-                    $validBranches[$item->id] = true;
-
+                    $branchIds[$item->id] = true;
+//end
                     $item->parent = false;
-                    $itemParams   = $item->getParams();
-
-```
+                    $itemParams   = $item->getParams();```
