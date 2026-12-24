@@ -288,6 +288,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 - `createForumTopic` با `icon_custom_emoji_id` از `laboratoryIconId` (کاشته‌شده؛ اگر sticker 🧪 نبود exception).
 - `iconIdByEmoji` از `getForumTopicIconStickers` شناسهٔ custom emoji را با emoji پیدا/کاشت می‌کند؛ `editForumTopicIconByEmoji` همان را روی topic ست می‌کند.
 - `editForumTopicIcon`، `editForumTopic`، `getForumTopicIconStickers`.
+- `editForumTopicIcon` با `topic_not_modified` یعنی آیکون از قبل همان است؛ موفق/بدون تغییر حساب می‌شود (تست زندهٔ آیکون این را کشف و fix کرد).
 
 ### `TopicIcon`
 
@@ -391,7 +392,8 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 - `TopicIconTest` اولویت merged ✅، RTC 🔬 و پیش‌فرض 🧪 را بررسی می‌کند.
 - `PrServiceLabelColorsTest` با reflection `eventMessage` برای `#000000`، `#0e8a16` و `#8b4513` دو مربع/<mark> و بدون inline background را بررسی می‌کند؛ `#8b4513` باید قهوهای باشد.
 - `TranslatorBlockQuoteTest` برای Markdown/HTML/تودرتو/فنس/تصویر درون نقل قول تست می‌شود.
-- workflow `php-tests` روی main فعال است و trigger را main دارد؛ نسخهٔ برنچ آن trigger شاخهٔ برنچ بود و به main کپی نشد. اجرای `a604e65` سبز بود (`51604947141`).
+- workflow `php-tests` روی main فعال است و trigger را main دارد؛ نسخهٔ برنچ آن trigger شاخهٔ برنچ بود و به main کپی نشد. اجرای `a604e65` سبز بود (`51604947141`)؛ fix `topic_not_modified` در `b5270a3` هم سبز بود (`51609224977`).
+- تست زندهٔ آیکون: topicهای RTC/merged درست ست شدند؛ باگ no-op topic normal اصلاح شد؛ تاپیکهای تست RTC/merged حذف شدند.
 - بقیه تست‌های translator/format/rate limit/GitHub URL تست واحد رشته/فراخوانی‌اند؛ ظاهر واقعی Telegram یا API زنده را اثبات نمی‌کنند.
 
 ---
@@ -424,6 +426,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 10. **هدف push state در `github-poll` باید همان شاخهٔ چک‌اوت‌شده باشد**؛ push به شاخهٔ دیگر باعث conflict و باز گرفتن نوتیفیکاسیون‌های تکراری می‌شود.
 11. **poll قبل از persist notify می‌کند**؛ اگر push state fail شود، تغییر دوباره notify می‌شود. retry state push و هدف درست را حفظ کن.
 12. **استیکرهای 🔬/✅ باید در ست آیکون topic chat وجود داشته باشند**؛ اگر نبودند، edit icon با runtime error خطا می‌دهد و state `topic_icon` جلو نمی‌رود. پس از افزودن استیکر با `update_topic_icons` ترمیم شود.
+13. **action `topic_icon` برای topic جدید عادی** با آیکون پیش‌فرض 🧪 اگر `topic_not_modified` مدیریت نشود job fail می‌کند؛ اکنون `editForumTopicIcon` آن را no-op موفق می‌کند.
 
 ---
 
