@@ -21,25 +21,27 @@ if ($token === '' || $chatId === '') {
 }
 
 $telegram = new Telegram($token, new TelegramRateLimit());
-$deleted = 0;
-$failed = 0;
+$threadId = 4952;
 
-foreach ([4952] as $threadId) {
-    try {
+try {
+    $topic = $telegram->call('getForumTopic', [
+        'chat_id' => $chatId,
+        'message_thread_id' => $threadId,
+    ]);
+    fwrite(STDOUT, "getForumTopic {$threadId}: " . json_encode($topic) . "\n");
+
+    $name = (string) ($topic['name'] ?? '');
+
+    if (str_starts_with($name, 'تست آیکون')) {
         $telegram->call('deleteForumTopic', [
             'chat_id' => $chatId,
             'message_thread_id' => $threadId,
         ]);
         fwrite(STDOUT, "deleted thread={$threadId}\n");
-        $deleted++;
-    } catch (Throwable $e) {
-        fwrite(STDERR, "delete failed thread={$threadId}: " . $e->getMessage() . "\n");
-        $failed++;
+    } else {
+        fwrite(STDOUT, "thread={$threadId} is not a test topic: {$name}\n");
     }
-}
-
-fwrite(STDOUT, "cleanup completed: deleted={$deleted} failed={$failed}\n");
-
-if ($failed > 0) {
+} catch (Throwable $e) {
+    fwrite(STDERR, "getForumTopic {$threadId} failed: " . $e->getMessage() . "\n");
     exit(1);
 }
