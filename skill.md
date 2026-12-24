@@ -382,7 +382,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 - `PrJobExecutorTest` با fake `TelegramSender` و temp store: preview counts، checkpoint بعد از خطای photo، نگه‌داشتن pending، thread/sent/next_action.
 - `PrServiceLabelColorsTest` با reflection `eventMessage` برای `#000000` و `#0e8a16` دو مربع/<mark> و بدون inline background را بررسی می‌کند.
 - `TranslatorBlockQuoteTest` برای Markdown/HTML/تودرتو/فنس/تصویر درون نقل قول تست می‌شود.
-- workflow `php-tests` روی main فعال است و trigger را main دارد؛ نسخهٔ برنچ آن trigger شاخهٔ برنچ بود و به main کپی نشد. آخرین اجرا سبز بود (`51590402461` روی `09a03c0`).
+- workflow `php-tests` روی main فعال است و trigger را main دارد؛ نسخهٔ برنچ آن trigger شاخهٔ برنچ بود و به main کپی نشد. اجرای `623e1d5` سبز بود (`51593191000`).
 - بقیه تست‌های translator/format/rate limit/GitHub URL تست واحد رشته/فراخوانی‌اند؛ ظاهر واقعی Telegram یا API زنده را اثبات نمی‌کنند.
 
 ---
