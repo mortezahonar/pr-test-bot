@@ -1,0 +1,16 @@
+{
+    "pr": 49185,
+    "is_update": true,
+    "topic_name": "[#49185] - [6.2] [AI] اصلاح رندر منو زمانی که آیتم‌های والد غیرقابل‌دسترس هستند",
+    "thread_id": 5014,
+    "actions": [],
+    "last_item_at": null,
+    "warnings": [
+        "No new items."
+    ],
+    "notification_message_id": 5075,
+    "process_message_ids": [
+        5076,
+        5077
+    ]
+}
