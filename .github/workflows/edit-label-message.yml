@@ -1,0 +1,54 @@
+name: edit-label-message
+
+on:
+  workflow_dispatch:
+    inputs:
+      message_id:
+        description: "Existing label message id (e.g. 3700)"
+        required: true
+        type: string
+      link_url:
+        description: "Link URL to append (e.g. https://t.me/Joomla_PR_test/4142)"
+        required: true
+        type: string
+      link_text:
+        description: "Link text"
+        required: false
+        type: string
+        default: "راهنمای کامل لیبل‌ها"
+      rebuild:
+        description: "Rebuild the message text from data/label_reference.json"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: edit-label-message
+  cancel-in-progress: false
+
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
+      PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
+      MESSAGE_ID: ${{ inputs.message_id }}
+      LINK_URL: ${{ inputs.link_url }}
+      LINK_TEXT: ${{ inputs.link_text }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Edit label message
+        run: |
+          ARGS=(--message-id "$MESSAGE_ID" --link-url "$LINK_URL" --link-text "$LINK_TEXT")
+          if [ "${{ inputs.rebuild }}" = "true" ]; then
+            ARGS+=(--rebuild)
+          fi
+          php scripts/edit_label_message.php "${ARGS[@]}"
