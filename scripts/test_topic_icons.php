@@ -24,7 +24,7 @@ $telegram = new Telegram($token, new TelegramRateLimit());
 $deleted = 0;
 $failed = 0;
 
-foreach ([4949, 4950, 4951] as $threadId) {
+foreach ([4952] as $threadId) {
     try {
         $telegram->call('deleteForumTopic', [
             'chat_id' => $chatId,
