@@ -1,0 +1,198 @@
+{
+    "pr": 49025,
+    "is_update": false,
+    "topic_name": "[#49025] - [6.3] شفاف‌سازی پیام تست ایمیل",
+    "thread_id": null,
+    "actions": [
+        {
+            "kind": "topic",
+            "name": "[#49025] - [6.3] شفاف‌سازی پیام تست ایمیل"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱۵ آذر ۱۴۰۵ — ساعت ۱۳:۰۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏[6.3] شفاف‌سازی پیام تست ایمیل\n\n<a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">https://issues.joomla.org/tracker/joomla-cms/49025</a>\n<a href=\"https://github.com/joomla/joomla-cms/pull/49025\">https://github.com/joomla/joomla-cms/pull/49025</a>\n\n\n\n‏درخواست ادغام (Pull Request) شماره # را حل میکند.\n\n‏―――――――――――――――――\n‏- [x] <a href=\"https://developer.joomla.org/generative-ai-policy.html\">سیاست هوش مصنوعی مولد</a> را مطالعه کردم و مشارکت من یا با کمک هوش مصنوعی ایجاد نشده است و یا با <a href=\"https://t.me/Joomla_PR_test/211\">این سیاست</a> و مجوز GNU/GPL نسخه ۲ یا بالاتر سازگار است.\n‏―――――――――――――――――\n\n‏### خلاصه تغییرات (Summary of Changes)\n‏جریان ایمیل تست تنظیمات سراسری (Global Configuration) را به‌روزرسانی می‌کند تا مشخص شود چه زمانی ایمیل تست با استفاده از تنظیمات ایمیل پیکربندی‌شده به‌طور خاص برای قالب ایمیل تست ارسال می‌شود، نه تنظیمات ایمیل واردشده در تنظیمات سراسری (Global Configuration).\n\n‏ من ساعت‌ها وقت صرف خطایابی این موضوع کردم که چرا ایمیل تست ارسال نمی‌شد در حالی که تنظیمات ایمیل در تنظیمات سراسری صحیح بود. مشکل این بود که من تصادفاً گزینه ایمیل به ازای هر قالب ایمیل را در com_mails با پیکربندی نامعتبر تنظیم کرده بودم ولی خودم نمی‌دانستم. این مورد آن را برطرف می‌کند.\n\n‏وقتی پیکربندی ایمیل جایگزین برای قالب com_config.test_mail فعال باشد، پیام‌های موفقیت و خطا اکنون توضیح می‌دهند که از تنظیمات ایمیل قالب استفاده شده است. پیام‌های موجود هنگام استفاده از تنظیمات ایمیل تنظیمات سراسری (Global Configuration) بدون تغییر باقی می‌مانند.\n\n‏### دستورالعمل‌های تست\n\n‏- به مسیر سیستم (System) ← تنظیمات سراسری (Global Configuration) ← سرور (Server) بروید و تنظیمات ایمیل را پیکربندی کنید.\n‏- از دکمه ارسال ایمیل تست (Send Test Mail) برای ارسال یک ایمیل تست استفاده کنید.\n‏- تأیید کنید که پیام موفقیت موجود نمایش داده می‌شود و ایمیل دریافت می‌شود.\n\n‏سپس گزینه‌های ایمیل به ازای هر قالب را تنظیم کنید\n\n‏به مسیر سیستم (System) ← قالب‌های ایمیل (Mail Templates) ← گزینه‌ها (Options) بروید\n‏گزینه تنظیمات ایمیل به ازای هر قالب (Per Template Mail Settings) را روی بله (Yes) قرار دهید\n‏قالب ایمیل تست (com_config.test_mail) را ویرایش کنید.\n‏در گزینه‌های آن قالب، گزینه تنظیمات ایمیل (Mail Settings) را روی بله (Yes) قرار دهید\n‏قالب را طوری پیکربندی کنید که از همان تنظیمات ایمیلی که در تنظیمات سراسری (Global Configuration) وجود دارد استفاده کند.\n‏به تنظیمات سراسری (Global Configuration) بازگردید و ایمیل تست دیگری ارسال کنید.\n‏به قالب ایمیل بازگردید و تنظیمات ایمیل را به یک تنظیم نامعتبر تغییر دهید، مثلاً به یک پورت نامعتبر تغییر دهید\n‏به تنظیمات سراسری (Global Configuration) بازگردید و ایمیل تست دیگری ارسال کنید.\n\n‏### نتیجه واقعی قبل از اعمال این درخواست ادغام (Pull Request)\n‏پیام موفقیت نشان نمی‌دهد که از تنظیمات به ازای قالب ایمیل استفاده شده است\n‏پیام شکست (خطا) نشان نمی‌دهد که از تنظیمات به ازای قالب ایمیل استفاده شده است\n\n‏### نتیجه مورد انتظار بعد از اعمال این درخواست ادغام (Pull Request)\n‏پیام موفقیت صریحاً بیان می‌کند که ایمیل تست با استفاده از تنظیمات پیکربندی‌شده برای قالب ایمیل تست ارسال شده است و از تنظیمات ایمیل تنظیمات سراسری (Global Configuration) استفاده نشده است.\n‏پیام شکست (خطا) صریحاً بیان می‌کند که ایمیل تست با استفاده از تنظیمات پیکربندی‌شده برای قالب ایمیل تست ارسال شده است و از تنظیمات ایمیل تنظیمات سراسری (Global Configuration) استفاده نشده است."
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/038462f0-d65c-4c12-8e96-8d802522bb67",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/5ca3e305-0df9-4353-8981-4371947899c0",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "message",
+            "text": "<b>پیوند به مستندات</b>\n\n‏لطفاً انتخاب کنید:\n\n‏- [ ] پیوند مستندات برای guide.joomla.org:\n\n‏- [x] نیازی به تغییر مستندات برای guide.joomla.org نیست\n\n‏- [ ] پیوند Pull Request برای manual.joomla.org:\n\n‏- [x] نیازی به تغییر مستندات برای manual.joomla.org نیست"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟩 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3701\">Language Change</a></mark> 🟩» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟩 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3702\">PR-6.3-dev</a></mark> 🟩» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏عنوان از «[6.3] Clarigy Mail Test Message» به «[6.3] Clarify Mail Test Message» تغییر کرد"
+        },
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۱۶ آذر ۱۴۰۵ — ساعت ۰۸:۵۸"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این مورد ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/bd39174e884a70896379d6ed68c6782c3dccf794\">bd39174</a> تست کردم.\n\n‏من توانستم این را با موفقیت تست کنم. ممنون <a href=\"https://github.com/brianteeman\">@brianteeman</a>.\n\n‏تنها نگرانی من طول پیام به زبان انگلیسی برای زبان‌هایی است که ۳۰ تا ۴۰ درصد طولانی‌تر هستند، آیا این خیلی طولانی نخواهد شد؟\n\n‏(همچنین مشخص نیست که مشکل در کجا باید برطرف شود، آیا نمی‌توانیم «Global Configuration: Test Mail template» را به <a href=\"https://www.domain.com/_j63dev/administrator/index.php?option=com_mails&amp;task=template.edit&amp;template_id=com_config.test_mail&amp;language=en-GB\">https://www.domain.com/_j63dev/administrator/index.php?option=com_mails&amp;task=template.edit&amp;template_id=com_config.test_mail&amp;language=en-GB</a> لینک کنیم (قابل کلیک کنیم)؟ چیزی شبیه به این خواهد بود:\n\n‏ایمیل تست با استفاده از تنظیمات ایمیل پیکربندی‌شده در [Global Configuration: Test Mail template](./administrator/index.php?option=com_mails&task=template.edit&template_id=com_config.test_mail&language=en-GB \"Global Configuration: Test mail template\") ارسال نشد. تنظیمات ایمیل Global Configuration استفاده نشدند.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">issues.joomla.org/tracker/joomla-cms/49025</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱۶ آذر ۱۴۰۵ — ساعت ۱۲:۴۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏رشته‌های زبان به‌روزرسانی‌شده - کوتاه‌تر و همراه با لینک"
+        },
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۱۶ آذر ۱۴۰۵ — ساعت ۱۵:۵۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/c8d8854e4a5fc1b68735e696beb3d075b716d36e\">c8d8854</a> تست کردم.\n\n‏سلام <a href=\"https://github.com/brianteeman\">@brianteeman</a>، بابت به‌روزرسانی متشکرم، این کار آن را بسیار آسان‌تر می‌کند :) توانستم این را با موفقیت تست کنم.\n‏―――――――――――――――――\n‏این کامنت با <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">issues.joomla.org/tracker/joomla-cms/49025</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "Morteza Honar\n\n<a href=\"https://github.com/mortezahonar\">mortezahonar</a>\n\n‏۱۷ آذر ۱۴۰۵ — ساعت ۰۰:۳۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/c8d8854e4a5fc1b68735e696beb3d075b716d36e\">c8d8854</a> تست کردم.\n\n‏متشکرم."
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/9041c734-649c-4c4e-90cb-c77a68803a9a",
+            "caption": "Screenshot_۲۰۲۶۱۲۰۸-۰۰۱۳۰۸_Chrome"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/67fdef5e-ccba-43d0-aad2-c638eba09be2",
+            "caption": "Screenshot_۲۰۲۶۱۲۰۷-۲۳۰۶۳۵_Chrome"
+        },
+        {
+            "kind": "message",
+            "text": "‏مورد خطا (محدودیت محیط Playground):\n‏تلاش شد تا پیام خطا با تنظیم یک پورت نامعتبر (SMTP: 9999) تست شود. با این حال، محیط Playground به دلیل شکست در اتصال/وقفه زمانی، یک خطای عمومی HTTP 503 (خطای دریافت JSON) برمی‌گرداند.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">issues.joomla.org/tracker/joomla-cms/49025</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Krishna Gandhi\n\n<a href=\"https://github.com/krishnagandhicode\">krishnagandhicode</a>\n\n‏۱۷ آذر ۱۴۰۵ — ساعت ۰۴:۴۹"
+        },
+        {
+            "kind": "message",
+            "text": "RTC\n‏―――――――――――――――――\n‏این دیدگاه با <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">issues.joomla.org/tracker/joomla-cms/49025</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟩 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3704\">RTC</a></mark> 🟩» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «⬜ <mark><a href=\"https://t.me/Joomla_PR_test/3101/3710\">Conflicting Files</a></mark> ⬜» توسط <a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: github-actions[bot]\n\n<a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a>\n\n‏۲۹ آذر ۱۴۰۵ — ساعت ۱۷:۴۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏این درخواست ادغام (Pull Request) دارای تداخل است، لطفاً پیش از اینکه بتوانیم درخواست ادغام (Pull Request) را ارزیابی کنیم، آن‌ها را برطرف کنید."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «⬜ <mark><a href=\"https://t.me/Joomla_PR_test/3101/3710\">Conflicting Files</a></mark> ⬜» توسط <a href=\"https://github.com/github-actions[bot]\">github-actions[bot]</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۹ آذر ۱۴۰۵ — ساعت ۱۷:۵۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏تعارض‌ها برطرف شدند"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۹:۴۹"
+        },
+        {
+            "kind": "message",
+            "text": "‏سلام Brian، من روی 6.3 nightly با اعمال درخواست ادغام (Pull Request) (همان کد c8d8854، به‌همراه ادغام با 6.3-dev) و سرور SMTP به نام Mailpit تست کردم.\n\n‏| حالت (Case) | قبل از درخواست ادغام (Pull Request) | بعد از درخواست ادغام (Pull Request) |\n‏|---|---|---|\n‏| تنظیمات سراسری (Global Configuration) SMTP با پورت اشتباه، بدون تنظیمات به‌ازای هر قالب | `SMTP Error: Could not connect to SMTP host. Failed to connect to server` | `Test mail could not be sent.` |\n‏| قالب ایمیل تست (Test Mail) با تنظیمات معتبر SMTP اختصاصی خود | | پیام موفقیت شامل اشاره به قالب ایمیل تست (Test Mail)، با یک لینک فعال. ایمیل دریافت شد |\n‏| قالب ایمیل تست (Test Mail) با پورت اشتباه | | `Test mail could not be sent using the mail settings configured in the Test Mail template.` |\n‏| تنظیمات سراسری (Global Configuration) ذخیره‌شده به‌صورت PHP Mail، قالب ایمیل تست (Test Mail) روی SMTP | | هشدار `The email was sent to … but using SMTP as fallback.` ایمیل از آدرس فرستندهٔ قالب دریافت شد |\n\n‏### مشکلات\n\n‏۱. **پیام خطای اصلی حذف شده است، همچنین بدون تنظیمات به‌ازای هر قالب.** عبارت `$e->getMessage()` با یک رشته متنی ثابت جایگزین شده است، بنابراین ادمین دیگر علت ناموفق بودن ارسال ایمیل (هاست، پورت، احراز هویت اشتباه و...) را نمی‌بیند. این مورد به‌جای یک بهبود، یک گام به عقب به نظر می‌رسد.\n‏۲. **وقتی قالب از یک ارسال‌کننده ایمیل متفاوت از مقدار سراسری ذخیره‌شده استفاده می‌کند، پیام جدید ظاهر نمی‌شود.** بررسی `SUCCESS_FALLBACK` قبل از بررسی قالب اجرا می‌شود، بنابراین ادمین هشداری دربارهٔ یک جایگزین (fallback) دریافت می‌کند که رخ نداده است. فکر می‌کنم هدف از این درخواست ادغام (Pull Request) بهبود همین مورد بوده است.\n‏۳. شاخهٔ خطای دوم (زمانی که `send()` مقدار `false` را برمی‌گرداند) از `Text::_('COM_CONFIG_SENDMAIL_ERROR_TEMPLATE_CONFIG')` استفاده می‌کند، بنابراین رشته متنی یک `%s` واقعی را نشان می‌دهد. البته این مورد نادر است، زیرا ارسال‌کننده ایمیل به‌صورت پیش‌فرض استثنا (exception) پرتاب می‌کند.\n‏۴. جزیی: عملگر nullsafe یعنی `$templateParams?->` غیرضروری است زیرا در سطر ۱۳۱۸ همیشه یک registry تعریف می‌کند. همچنین `COM_CONFIG_SENDMAIL_TEMPLATE_LINK` در فایل ini به‌ترتیب الفبایی نیست.\n\n‏پ.ن: من از هوش مصنوعی برای پیش‌نویس این پیام استفاده کردم، اما تمام بخش‌هایی که توضیح نبودند را با کلمات خودم دوباره نوشتم. بنابراین نشانه‌گذاری‌ها خوب به نظر می‌رسند اما بقیه کلمات خودم هستند."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۹:۵۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏به دلیل مشکلات یافت‌شده، به وضعیت در انتظار (pending) بازگشت.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">issues.joomla.org/tracker/joomla-cms/49025</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟩 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3704\">RTC</a></mark> 🟩» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۲۰:۲۰"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/TLWebdesign\">@TLWebdesign</a> من یک اصلاح سریع انجام دادم که امیدوارم کار کند - وقت کافی برای بررسی کامل آن ندارم - اما می‌دانم که عجله دارید. اگر تست‌های شما همچنان نتیجه‌بخش نبود، مجبور خواهم بود فعلاً این درخواست ادغام (Pull Request) را ببندم و در سال جدید دوباره به آن رسیدگی کنم."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۲۰:۲۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏پی‌نوشت: من ۱۰۰٪ مطمئن نیستم که این قابلیت جایگزین (fallback) قبل از این PR هم به‌درستی کار می‌کرده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۰۱:۱۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏می‌توانم تأیید کنم که فال‌بک (Fallback) مانند قبل از درخواست ادغام (Pull Request) بود. ضمناً عجله‌ای نیست، ما هنوز ۲ انتشار دیگر بعد از آلفا ۲ پیش از فریز قابلیت‌ها (Feature Freeze) داریم. اما گرفتن یک تست دوم از <a href=\"https://github.com/exlemor\">@exlemor</a> یا <a href=\"https://github.com/mortezahonar\">@mortezahonar</a> خوب خواهد بود."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۰۱:۱۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/0f042c3a1e547c69a276f224971d5c11b88cb9ee\">0f042c3</a> تست کردم.\n\n‏من آن را با موفقیت تست کردم. تمام یافته‌های قبلی اکنون برطرف شده‌اند.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">issues.joomla.org/tracker/joomla-cms/49025</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "Morteza Honar\n\n<a href=\"https://github.com/mortezahonar\">mortezahonar</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۱۹:۰۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/0f042c3a1e547c69a276f224971d5c11b88cb9ee\">0f042c3</a> تست کردم.\n\n‏با تشکر.\n‏―――――――――――――――――\n‏این کامنت با <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">issues.joomla.org/tracker/joomla-cms/49025</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۳ دی ۱۴۰۵ — ساعت ۰۶:۳۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/0f042c3a1e547c69a276f224971d5c11b88cb9ee\">0f042c3</a> تست کردم.\n\n‏من مجدداً این را با موفقیت تست کردم. :) ممنون <a href=\"https://github.com/brianteeman\">@brianteeman</a> - تعطیلات خوبی داشته باشید!\n‏―――――――――――――――――\n‏این کامنت با <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">issues.joomla.org/tracker/joomla-cms/49025</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-24T03:00:31Z",
+    "warnings": []
+}
