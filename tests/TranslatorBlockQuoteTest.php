@@ -69,4 +69,10 @@ $assert(str_contains((string) ($actions[0]['text'] ?? ''), 'After image'), 'last
 $assert(($actions[1]['kind'] ?? null) === 'photo', 'quote image must follow the quote message');
 $assert(($actions[1]['url'] ?? null) === 'https://example.test/quote.png', 'quote image url must be preserved');
 
+$quoteMessage = (string) ($actions[0]['text'] ?? '');
+$assert(
+    str_contains($quoteMessage, '<blockquote>') && str_contains($quoteMessage, '</blockquote>'),
+    'quote tags must stay in one message when it contains an image'
+);
+
 fwrite(STDOUT, "OK: blockquotes stay intact and images inside them do not split the quote.\n");

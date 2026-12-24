@@ -308,74 +308,86 @@ final class PrService
     private function bodyActions(string $body, string $prefix = ''): array
     {
         $actions = [];
-        $buffer = $prefix;
-        $lastLine = '';
+        $buffer = '';
         $quoteDepth = 0;
         $pendingPhotos = [];
+        $prefixPending = $prefix !== '';
+        $translator = $this->translator;
 
-        $flushBuffer = static function () use (&$actions, &$buffer): void {
-            if (trim($buffer) === '') {
-                return;
+        $flush = function () use (&$actions, &$buffer, &$pendingPhotos, &$prefixPending, $prefix, $translator): string {
+            $translated = $translator->translateBody($buffer);
+            $text = trim($translated);
+
+            if ($text !== '') {
+                if ($prefixPending) {
+                    $text = trim($prefix . "\n\n" . $text);
+                    $prefixPending = false;
+                }
+
+                $actions[] = ['kind' => 'message', 'text' => Persian::rtl($text)];
             }
 
-            $actions[] = ['kind' => 'message', 'text' => Persian::rtl(trim($buffer))];
-            $buffer = '';
-        };
+            $lines = $text === '' ? [] : array_filter(array_map('trim', explode("\n", $text)));
+            $lastLine = (string) (end($lines) ?: '');
 
-        $flushPendingPhotos = static function () use (&$actions, &$pendingPhotos): void {
             foreach ($pendingPhotos as $photo) {
+                $caption = $photo['alt'] !== '' ? $translator->translateTitle($photo['alt']) : $lastLine;
                 $actions[] = [
                     'kind' => 'photo',
                     'url' => $photo['url'],
-                    'caption' => $photo['caption'],
+                    'caption' => $caption === '' ? null : Persian::rtl($caption),
                 ];
             }
 
+            $buffer = '';
             $pendingPhotos = [];
+
+            return $lastLine;
         };
 
         foreach ($this->segments($body) as $segment) {
             if ($segment['type'] === 'text') {
-                $translated = $this->translator->translateBody($segment['html']);
-
-                if ($translated !== '') {
-                    $buffer .= $translated . "\n\n";
-                    $lines = array_filter(array_map('trim', explode("\n", $translated)));
-                    $lastLine = (string) (end($lines) ?: '');
-                }
+                $buffer .= $segment['html'];
 
                 $lower = strtolower($segment['html']);
                 $quoteDepth += substr_count($lower, '<blockquote') - substr_count($lower, '</blockquote>');
                 $quoteDepth = max(0, $quoteDepth);
 
                 if ($quoteDepth === 0 && $pendingPhotos !== []) {
-                    $flushBuffer();
-                    $flushPendingPhotos();
+                    $flush();
                 }
 
                 continue;
             }
 
-            $caption = $segment['alt'] !== '' ? $segment['alt'] : $lastLine;
-
-            if ($caption !== '') {
-                $caption = $this->translator->translateTitle($caption);
-            }
-
-            $caption = $caption === '' ? null : Persian::rtl($caption);
-
             if ($quoteDepth > 0) {
-                $pendingPhotos[] = ['url' => $segment['src'], 'caption' => $caption];
+                $pendingPhotos[] = ['url' => $segment['src'], 'alt' => $segment['alt']];
 
                 continue;
             }
 
-            $flushBuffer();
-            $actions[] = ['kind' => 'photo', 'url' => $segment['src'], 'caption' => $caption];
+            if ($buffer === '' && $prefixPending) {
+                $actions[] = ['kind' => 'message', 'text' => Persian::rtl(trim($prefix))];
+                $prefixPending = false;
+            }
+
+            $lastLine = $flush();
+
+            $caption = $segment['alt'] !== '' ? $translator->translateTitle($segment['alt']) : $lastLine;
+
+            $actions[] = [
+                'kind' => 'photo',
+                'url' => $segment['src'],
+                'caption' => $caption === '' ? null : Persian::rtl($caption),
+            ];
         }
 
-        $flushBuffer();
-        $flushPendingPhotos();
+        if ($buffer === '' && $prefixPending) {
+            $actions[] = ['kind' => 'message', 'text' => Persian::rtl(trim($prefix))];
+            $prefixPending = false;
+        }
+
+        $flush();
 
         return $actions;
     }
