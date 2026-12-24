@@ -1,0 +1,23 @@
+name: check label timeline
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/label-timeline-check.json
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check PR timeline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/joomla/joomla-cms/issues/49049/timeline --paginate \
+            | jq -r '.[] | select(.event == "labeled" or .event == "unlabeled") | select(.label.name == "PR-6.2-dev") | "\(.event) | \(.created_at) | \(.actor.login) | \(.label.name) | \(.label.color)"'
