@@ -1,0 +1,29 @@
+name: check image tools
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/label-tools-check.json
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout label branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs/pr-test-bot-skill
+
+      - name: Show tools
+        run: |
+          set -x
+          convert -version || true
+          magick -version || true
+          php -v
+          php -m | grep -i -E 'gd|imagick' || true
+          fc-list | grep -i -E 'dejavu|noto' | head -20 || true
