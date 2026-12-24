@@ -28,6 +28,14 @@ $fakeTelegram = new class implements TelegramSender {
         return ['message_thread_id' => 987];
     }
 
+    public array $icons = [];
+
+    public function editForumTopicIconByEmoji(string $chatId, int $threadId, string $emoji): bool
+    {
+        $this->icons[] = ['icon', $emoji, $threadId];
+        return true;
+    }
+
     public function sendMessage(string $chatId, string $text, ?int $threadId = null, ?array $keyboard = null): array
     {
         $this->calls[] = ['message', $text, $threadId];
@@ -86,6 +94,26 @@ $assert(count(array_filter($fakeTelegram->calls, static fn (array $call): bool =
 $assert(count(array_filter($fakeTelegram->calls, static fn (array $call): bool => $call[0] === 'photo')) === 2, 'the failed photo is retried and then sent once');
 $assert(($store->loadPending('job123')['state_saved'] ?? false) === true, 'topic state completion must be checkpointed');
 $assert(($store->loadTopic(123)['thread_id'] ?? null) === 987, 'topic mapping must be saved after all actions complete');
+
+$iconJob = [
+    'pr' => 124,
+    'is_update' => false,
+    'topic_name' => 'Icon topic',
+    'thread_id' => null,
+    'actions' => [
+        ['kind' => 'topic', 'name' => 'Icon topic'],
+        ['kind' => 'topic_icon', 'emoji' => '🔬'],
+        ['kind' => 'message', 'text' => 'icon topic body'],
+    ],
+    'last_item_at' => '2026-01-01T00:00:00Z',
+];
+$store->savePending('jobIcon', $iconJob);
+$executor->execute('jobIcon', $store->loadPending('jobIcon'));
+
+$assert(count($fakeTelegram->icons) === 1, 'topic icon action must be applied once');
+$assert(($fakeTelegram->icons[0][1] ?? null) === '🔬', 'topic icon action must use the requested emoji');
+$assert(($fakeTelegram->icons[0][2] ?? null) === 987, 'topic icon action must target the created topic');
+$assert(($store->loadTopic(124)['thread_id'] ?? null) === 987, 'icon job must save the topic mapping');
 
 $removeTree = static function (string $path) use (&$removeTree): void {
     if (!is_dir($path)) {

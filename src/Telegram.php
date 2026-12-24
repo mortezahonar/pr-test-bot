@@ -5,7 +5,7 @@ declare(strict_types=1);
 final class Telegram implements TelegramSender
 {
     private TelegramRateLimit $rateLimit;
-    private ?string $forumTopicIconId = null;
+    private array $topicIconIds = [];
 
     public function __construct(private string $token, ?TelegramRateLimit $rateLimit = null)
     {
@@ -240,17 +240,31 @@ final class Telegram implements TelegramSender
 
     public function laboratoryIconId(): string
     {
-        if ($this->forumTopicIconId !== null) {
-            return $this->forumTopicIconId;
+        return $this->iconIdByEmoji('🧪', 'Telegram laboratory test tube topic icon was not found.');
+    }
+
+    public function iconIdByEmoji(string $emoji, string $notFound): string
+    {
+        if (isset($this->topicIconIds[$emoji])) {
+            return $this->topicIconIds[$emoji];
         }
 
         foreach ($this->getForumTopicIconStickers() as $sticker) {
-            if (($sticker['emoji'] ?? '') === '🧪' && (string) ($sticker['custom_emoji_id'] ?? '') !== '') {
-                return $this->forumTopicIconId = (string) $sticker['custom_emoji_id'];
+            if (($sticker['emoji'] ?? '') === $emoji && (string) ($sticker['custom_emoji_id'] ?? '') !== '') {
+                return $this->topicIconIds[$emoji] = (string) $sticker['custom_emoji_id'];
             }
         }
 
-        throw new RuntimeException('Telegram laboratory test tube topic icon was not found.');
+        throw new RuntimeException($notFound);
+    }
+
+    public function editForumTopicIconByEmoji(string $chatId, int $threadId, string $emoji): bool
+    {
+        return $this->editForumTopicIcon(
+            $chatId,
+            $threadId,
+            $this->iconIdByEmoji($emoji, 'Telegram topic icon "' . $emoji . '" was not found.')
+        );
     }
 
     public function editForumTopicIcon(string $chatId, int $threadId, string $iconId): bool

@@ -712,6 +712,35 @@ function updateKeyboard(string $type, int $number): array
     ]]]];
 }
 
+function syncTopicIcon(array &$topic, string $emoji): void
+{
+    global $telegram, $chatId, $log;
+
+    $threadId = (int) ($topic['thread_id'] ?? 0);
+
+    if ($threadId < 1) {
+        return;
+    }
+
+    if (($topic['topic_icon'] ?? '') === $emoji) {
+        return;
+    }
+
+    try {
+        $telegram->editForumTopicIconByEmoji($chatId, $threadId, $emoji);
+        $topic['topic_icon'] = $emoji;
+    } catch (TelegramApiException $e) {
+        if ($e->reason === 'topic_not_modified') {
+            $topic['topic_icon'] = $emoji;
+            return;
+        }
+
+        $log('topic icon update failed for thread ' . $threadId . ': ' . $e->reason);
+    } catch (Throwable) {
+        $log('topic icon update failed for thread ' . $threadId . ': runtime');
+    }
+}
+
 /** Process a verified GitHub webhook envelope fetched by the workflow. */
 function handleGitHubEvent(array $envelope): void
 {
@@ -742,6 +771,14 @@ function handleGitHubEvent(array $envelope): void
     }
 
     notifyGitHubUpdate($target, $topic);
+
+    if (($envelope['event'] ?? '') === 'pull_request') {
+        $pull = $envelope['github_event']['pull_request'] ?? null;
+
+        if (is_array($pull)) {
+            syncTopicIcon($topic, TopicIcon::emoji($pull));
+        }
+    }
 
     if ($delivery !== '') {
         if ($target['type'] === 'pr') {

@@ -12,7 +12,7 @@ on:
         type: boolean
         default: false
       update_topic_icons:
-        description: "Set all bot-managed forum topics to the laboratory test-tube icon"
+        description: "Sync bot-managed forum topic icons from PR labels/merged state"
         type: boolean
         default: false
 

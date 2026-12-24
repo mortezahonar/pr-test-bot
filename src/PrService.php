@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require __DIR__ . '/LabelColorIcon.php';
+require __DIR__ . '/TopicIcon.php';
 
 final class PrService
 {
@@ -58,6 +59,7 @@ final class PrService
 
         if (!$isUpdate) {
             $actions[] = ['kind' => 'topic', 'name' => $topicName];
+            $actions[] = ['kind' => 'topic_icon', 'emoji' => TopicIcon::emoji($pull)];
             $actions[] = ['kind' => 'message', 'text' => $this->header(
                 (string) $pull['user']['login'],
                 (string) ($pull['author_association'] ?? 'NONE'),

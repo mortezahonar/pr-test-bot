@@ -45,6 +45,14 @@ final class PrJobExecutor
             : null;
         $sent = max(0, (int) ($job['sent'] ?? 0));
         $photos = max(0, (int) ($job['photos'] ?? 0));
+        $topicIconEmoji = null;
+
+        foreach ($actions as $action) {
+            if (($action['kind'] ?? '') === 'topic_icon') {
+                $topicIconEmoji = (string) ($action['emoji'] ?? '');
+                break;
+            }
+        }
 
         for ($index = $nextAction; $index < $actionCount; $index++) {
             $action = $actions[$index];
@@ -57,6 +65,18 @@ final class PrJobExecutor
                     if ($threadId < 1) {
                         throw new RuntimeException('Telegram did not return a forum topic id.');
                     }
+                    break;
+
+                case 'topic_icon':
+                    if ($threadId === null || $threadId < 1) {
+                        throw new RuntimeException('Topic icon requires a forum topic id.');
+                    }
+
+                    $this->telegram->editForumTopicIconByEmoji(
+                        $this->chatId,
+                        $threadId,
+                        (string) ($action['emoji'] ?? '🧪')
+                    );
                     break;
 
                 case 'message':
@@ -114,6 +134,10 @@ final class PrJobExecutor
                     'last_item_at'    => (string) ($job['last_item_at'] ?? ''),
                     'created_at'      => gmdate('Y-m-d\TH:i:s\Z'),
                 ];
+
+                if ($topicIconEmoji !== null) {
+                    $topic['topic_icon'] = $topicIconEmoji;
+                }
 
                 if (isset($job['topic_key'])) {
                     $this->store->saveTypedTopic((string) $job['topic_key'], $topic);

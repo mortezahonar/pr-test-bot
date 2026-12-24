@@ -9,6 +9,8 @@ require __DIR__ . '/../src/TelegramSender.php';
 require __DIR__ . '/../src/TelegramMessageFormatter.php';
 require __DIR__ . '/../src/Telegram.php';
 require __DIR__ . '/../src/Store.php';
+require __DIR__ . '/../src/GitHub.php';
+require __DIR__ . '/../src/TopicIcon.php';
 
 $config = require __DIR__ . '/../config.php';
 Http::$proxy = (string) $config['proxy'];
@@ -22,15 +24,10 @@ if ($token === '' || $chatId === '') {
 }
 
 $telegram = new Telegram($token, new TelegramRateLimit());
-
-foreach ($telegram->getForumTopicIconStickers() as $sticker) {
-    fwrite(STDOUT, 'icon sticker: ' . ($sticker['emoji'] ?? '?') . "\t" . ($sticker['custom_emoji_id'] ?? '?') . "\n");
-}
-
-exit(0);
-
-$iconId = $telegram->laboratoryIconId();
+$github = new GitHub((string) $config['github_token']);
+$store = new Store((string) $config['state_dir']);
 $topicDir = (string) $config['state_dir'] . '/topics';
+
 $updated = 0;
 $unchanged = 0;
 $skipped = 0;
@@ -47,27 +44,86 @@ foreach ($files as $file) {
         continue;
     }
 
-    foreach ($record as $topic) {
-        $threadId = is_array($topic) ? (int) ($topic['thread_id'] ?? 0) : 0;
+    foreach ($record as $key => $topic) {
+        if (!is_array($topic)) {
+            $skipped++;
+            continue;
+        }
+
+        $threadId = (int) ($topic['thread_id'] ?? 0);
 
         if ($threadId < 1) {
             $skipped++;
             continue;
         }
 
+        $isPr = ($topic['source_type'] ?? '') === 'pr';
+        $emoji = TopicIcon::LAB;
+        $prNumber = null;
+
+        if ($isPr) {
+            $prNumber = (int) $key;
+
+            if ($prNumber < 1) {
+                $url = (string) ($topic['github'] ?? $topic['source_url'] ?? '');
+                $parsed = GitHub::parseTargetUrl($url);
+
+                if ($parsed === null || ($parsed['type'] ?? '') !== 'pr') {
+                    $failed[] = [
+                        'thread_id' => $threadId,
+                        'error' => 'cannot determine PR number',
+                    ];
+                    continue;
+                }
+
+                $prNumber = (int) $parsed['number'];
+            }
+
+            try {
+                $emoji = TopicIcon::emoji($github->pull($prNumber));
+            } catch (Throwable $e) {
+                $failed[] = [
+                    'thread_id' => $threadId,
+                    'pr' => $prNumber,
+                    'error' => $e->getMessage(),
+                ];
+                continue;
+            }
+        }
+
+        if (($topic['topic_icon'] ?? '') === $emoji) {
+            $unchanged++;
+            continue;
+        }
+
         try {
-            $telegram->editForumTopicIcon($chatId, $threadId, $iconId);
+            $telegram->editForumTopicIconByEmoji($chatId, $threadId, $emoji);
+            $topic['topic_icon'] = $emoji;
+
+            if ($isPr) {
+                $store->saveTopic($prNumber, $topic);
+            } else {
+                $store->saveTypedTopic((string) $key, $topic);
+            }
+
             $updated++;
-        } catch (TelegramApiException $e) {
-            if ($e->reason === 'topic_not_modified') {
+        } catch (Throwable $e) {
+            if ($e instanceof TelegramApiException && $e->reason === 'topic_not_modified') {
+                $topic['topic_icon'] = $emoji;
+
+                if ($isPr) {
+                    $store->saveTopic($prNumber, $topic);
+                } else {
+                    $store->saveTypedTopic((string) $key, $topic);
+                }
+
                 $unchanged++;
                 continue;
             }
 
             $failed[] = [
                 'thread_id' => $threadId,
-                'code' => $e->apiErrorCode,
-                'reason' => $e->reason,
+                'error' => $e->getMessage(),
             ];
         }
     }
