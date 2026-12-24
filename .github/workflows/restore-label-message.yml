@@ -36,6 +36,7 @@ jobs:
           RESTORE_ACTOR: ${{ steps.payload.outputs.actor }}
           RESTORE_EVENT: ${{ steps.payload.outputs.event }}
           RESTORE_THREAD_ID: ${{ steps.payload.outputs.thread }}
+          GITHUB_TOKEN: ${{ github.token }}
           PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
           PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
         run: php scripts/restore_label_message.php
