@@ -1,0 +1,14 @@
+{
+    "49185": {
+        "thread_id": 5014,
+        "topic": "[#49185] - [6.2] [AI] اصلاح رندر منو هنگامی که آیتم‌های والد غیرقابل‌دسترسی هستند",
+        "source_type": "pr",
+        "source_url": "",
+        "last_comment_at": "2026-12-21T14:50:36Z",
+        "last_item_at": "2026-12-21T14:50:36Z",
+        "created_at": "2026-12-24T19:36:24Z",
+        "topic_icon": "🔬",
+        "tracker": "https://issues.joomla.org/tracker/joomla-cms/49185",
+        "github": "https://github.com/joomla/joomla-cms/pull/49185"
+    }
+}
