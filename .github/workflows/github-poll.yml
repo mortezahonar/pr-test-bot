@@ -31,6 +31,8 @@ jobs:
       FALLBACK_API_KEY: ${{ secrets.FALLBACK_API_KEY }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PR_GLOSSARY: /tmp/pr-bot/joomla-translation-glossary.md
+      PR_HOOK_URL: ${{ secrets.PR_HOOK_URL }}
+      PR_HOOK_SECRET: ${{ secrets.PR_HOOK_SECRET }}
 
     steps:
       - name: Checkout
@@ -40,6 +42,39 @@ jobs:
 
       - name: Fetch shared Joomla glossary
         run: bash scripts/fetch_shared_glossary.sh "$PR_GLOSSARY"
+
+      # One-off recovery for the stuck 49006 update (job 28f240b53724,
+      # last checkpoint 32/33 after an unlogged RuntimeException). The
+      # completeness check makes this a no-op once the job finishes.
+      - name: Retry stuck pending job
+        env:
+          HOOK_URL: ${{ secrets.PR_HOOK_URL }}
+          HOOK_SECRET: ${{ secrets.PR_HOOK_SECRET }}
+          KEY: 28f240b53724
+        run: |
+          set -e
+          file="state/pending/$KEY.json"
+          if [ ! -f "$file" ]; then
+            echo "pending job $KEY is gone; nothing to retry"
+            exit 0
+          fi
+          if jq -e '(.state_saved == true) or ((.next_action // 0) >= ((.actions | length) // 0))' "$file" >/dev/null; then
+            echo "pending job $KEY is already complete; skipping"
+            exit 0
+          fi
+          mkdir -p /tmp/pr-bot
+          status=$(curl -sS --retry 3 --retry-connrefused -w '%{http_code}' \
+            -H "X-Bot-Secret: $HOOK_SECRET" \
+            "$HOOK_URL/pending/$KEY" -o /tmp/pr-bot/update.json)
+          if [ "$status" = "404" ]; then
+            echo "pending job $KEY was already consumed; skipping"
+            exit 0
+          fi
+          if [ "$status" != "200" ] || [ ! -s /tmp/pr-bot/update.json ]; then
+            echo "could not fetch pending job $KEY (HTTP $status)"
+            exit 1
+          fi
+          php bot.php --update-file /tmp/pr-bot/update.json
 
       - name: Poll GitHub topic changes
         run: php bot.php --poll-github

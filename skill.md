@@ -343,6 +343,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 - trigger: `schedule: */5 * * * *`، `workflow_dispatch` (input `poll_github`)، `repository_dispatch: [poll_github]`.
 - concurrency جدا، timeout 15، permissions contents write.
 - glossary fetch، `php bot.php --poll-github`، persist: commit و در حلقه ۳ مرحله `fetch origin main` → `rebase origin/main` → `push origin HEAD:main`؛ در شکست `rebase --abort` و sleep ۲؛ بعد از ۳ fail → exit 1.
+- recovery: هر اجرا، stuck job ۴۹۰۰۶ (`28f240b53724`، checkpoint ۳۲/۳۳) را از `/pending/$KEY` می‌گیرد و با `php bot.php --update-file` اجرا می‌کند؛ job missing/complete/404 skip می‌شود. کلید برای این one-off هاردکد شده؛ بعد از تأیید کامل‌شدن می‌توان مرحله را برداشت. به `PR_HOOK_URL`/`PR_HOOK_SECRET` نیاز دارد.
 - نکتهٔ تاریخچه: نسخهٔ قبلی این مرحله state را به `docs/pr-test-bot-skill` push می‌کرد، در حالی که checkout `main` بود؛ به‌همین‌دلیل `state/topics/49025.json` add/add conflict می‌داد و ۹ اجرا fail می‌کرد. با commit `09a03c0` مقصد به `main` تغییر کرد.
 - اگر notify ارسال شود ولی push state fail باشد، هر poll بعدی همان تغییر را تکراری notify می‌کند (مشاهده شد: ۹–۱۰ پیام تکراری برای 49226 در تپیک 4916). با push موفق به main، poll `51591936384` دیگر 49226 را notify نکرد.
 - تأیید: `51591123233` (09a03c0) success و state `f377d85`؛ `51591936384` (f377d857) success. اجرای `51589496460` روی commit قدیمی است و با کد جدید معنای فعلی ندارد.
@@ -421,7 +422,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 3. **`GitHub::request` و providerها** بدنه‌ی خام/URL در پیام exception/log می‌گذارند؛ گزارش نکن.
 4. **`Http::json`/form** URL را در exception می‌گذارد؛ در لاگ/گزارش آگاهانه نکن.
 5. **offset قبل از handler** ذخیره می‌شود؛ throw handler = update از دست رفته (at-most-once).
-6. **push state بدون retry** می‌تواند pending job را از دست بدهد؛ هر دو `bot.yml` و `github-poll.yml` حالا fetch/rebase/retry دارند. برای ۴۹۰۰۶، آپدیت قبلی در runner گم شد؛ باید دوباره update را trigger کند.
+6. **push state بدون retry** می‌تواند pending job را از دست بدهد؛ هر دو `bot.yml` و `github-poll.yml` حالا fetch/rebase/retry دارند. برای ۴۹۰۰۶، آپدیت قبلی در runner گم شد؛ به‌همین‌دلیل scheduled poll حالا آن job را خودش retry می‌کند (completeness-checked) و بعد از تأیید کامل‌شدن می‌توان مرحلهٔ recovery را بردار.
 7. **style دکمه** استفاده نشده؛ Telegram Bot API در این مسیر `style` نمی‌گیرد (اگر می‌خواهید color، باید قرارداد API/نسخه را تأیید کنید).
 8. **`PrService::plan` review comments را نمی‌گیرد** (فایل جداگانه `reviewComments` وجود دارد).
 9. **`planTarget` برای PR معتبر نیست** (از `issue()` می‌خواند و `pull_request` را throw می‌کند).
