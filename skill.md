@@ -34,7 +34,7 @@
 | `src/TelegramMessageFormatter.php` | LRM، rich message، تشخیص code block |
 | `src/LabelColorIcon.php` | نگاشت hex label گیتهاب به نزدیک‌ترین مربع رنگی استاندارد |
 | `src/Log.php` | sink ثابت برای generatorها |
-| `.github/workflows/bot.yml` | dispatch تلگرام، pending، health check، persist state (بدون retry push) |
+| `.github/workflows/bot.yml` | dispatch تلگرام، pending، health check، persist state (fetch/rebase/retry) |
 | `.github/workflows/github-poll.yml` | poll GitHub هر ۵ دقیقه، dispatch `poll_github`، persist با fetch/rebase/retry |
 | `.github/workflows/manage-label-reference.yml`، `publish-label-reference.yml`، `publish-label-reference-update.yml`، `update-label-reference.yml` | مدیریت/انتشار/ویرایش فرهنگ‌نامهٔ label |
 | `scripts/fetch_shared_glossary.sh` | دریافت glossary مشترک |
@@ -349,8 +349,8 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 - trigger: `schedule: */5 * * * *`، `workflow_dispatch` (input `poll_github`)، `repository_dispatch: [poll_github]`.
 - concurrency جدا، timeout 15، permissions contents write.
 - glossary fetch، `php bot.php --poll-github`، persist: commit و در حلقه ۳ مرحله `fetch origin main` → `rebase origin/main` → `push origin HEAD:main`؛ در شکست `rebase --abort` و sleep ۲؛ بعد از ۳ fail → exit 1.
+- code message fix: هر اجرا `fix-code-message.request.json` را می‌بیند؛ اگر `processed=false` است، متن PSR-12 را از `data/code_message.txt` می‌خواند، بلوک را به `<pre><code>` تبدیل و `Persian::rtl` را اعمال می‌کند، اول edit و بعد reply ارسال می‌کند و درخواست را processed علامت می‌زند. مرحلهٔ workflow و `git add` در persist آن را به‌روز می‌کند. Bot API پیام را نمی‌خواند؛ متن از repo می‌آید و بات باید مجوز edit/send داشته باشد. درخواست یک‌بارمصور است و بعد از processed=true هیچ کاری نمی‌کند.
 - recovery: هر اجرا، stuck job ۴۹۰۰۶ (`28f240b53724`، checkpoint ۳۲/۳۳) را از state file مستقیم با `php bot.php --job $KEY` اجرا می‌کند؛ worker برای job ۴۹۰۰۶ از دست رفته 404 می‌دهد و job از `/pending` در دسترس نیست. job missing/complete skip می‌شود. کلید برای این one-off هاردکد شده؛ بعد از تأیید کامل‌شدن می‌توان مرحله را برداشت.
-- code message fix: هر اجرا `fix-code-message.request.json` را می‌بیند؛ اگر `processed=false` است، متن PSR-12 را از `data/code_message.txt` می‌خواند، `Persian::rtl` را اعمال می‌کند، اول `editMessageText` برای ۵۰۴۲ را تلاش می‌کند و در صورت نبود مجوز به `sendMessage` با `reply_to_message_id=5014` برمی‌گردد؛ موفقیت پرچم `processed=true` را می‌نویسد. مرحلهٔ workflow و `git add` در persist آن را به‌روز می‌کند. Bot API پیام را نمی‌خواند؛ متن از repo می‌آید و بات باید مجوز edit/send داشته باشد.
 - نکتهٔ تاریخچه: نسخهٔ قبلی این مرحله state را به `docs/pr-test-bot-skill` push می‌کرد، در حالی که checkout `main` بود؛ به‌همین‌دلیل `state/topics/49025.json` add/add conflict می‌داد و ۹ اجرا fail می‌کرد. با commit `09a03c0` مقصد به `main` تغییر کرد.
 - اگر notify ارسال شود ولی push state fail باشد، هر poll بعدی همان تغییر را تکراری notify می‌کند (مشاهده شد: ۹–۱۰ پیام تکراری برای 49226 در تپیک 4916). با push موفق به main، poll `51591936384` دیگر 49226 را notify نکرد.
 - تأیید: `51591123233` (09a03c0) success و state `f377d85`؛ `51591936384` (f377d857) success. اجرای `51589496460` روی commit قدیمی است و با کد جدید معنای فعلی ندارد.
@@ -469,6 +469,8 @@ git diff --check
 ## ۱۸) وضعیت نهایی
 
 - main: patch label (`LabelColorIcon` + `coloredLabelLink` + mark/squares)، اسکریپت/workflow ویرایش نهایی (`edit_existing_label_message.php` + `edit-existing-label-message.yml` + `.github/label-edit.json`)، ابزار قدیمی append-link (`edit_label_message.php` + `edit-label-message.yml`)، تست‌ها (`PrServiceLabelColorsTest` + `TranslatorBlockQuoteTest` + بقیه)، `skill.md`، و workflowهای `bot`/`github-poll`/`php-tests` روی main. `github-poll` state را به main push می‌کند.
+- main: بلوک‌های کد فنس و HTML `<pre>` در `Translator` atom می‌شوند و جهت‌دهی LRM/RLM در `Persian::rtl` رعایت می‌شود (`TranslatorFencedCodeTest`).
+- main: recovery ۴۹۰۰۶ با `--job` و یک‌بارمصور پیام کد ۵۰۴۲ با `scripts/fix_code_message.php` از `data/code_message.txt` (کد دقیق PR 49185، قالب‌بندی PSR-12) و `fix-code-message.request.json` (پرچم processed).
 - branch `docs/pr-test-bot-skill`: حذف شد (local و remote). محتوای unique آن (skill.md و اسکریپت/workflow قدیمی editor) روی main کپی شد؛ state/runtime و فایل‌های موقت test/image منتقل نشد.
 - کد core (`PrService`/`Translator`) در main بود؛ تفاوت دو-dot علاوه بر `skill.md` و اسکریپت/workflow قدیمی editor، حذف workflow/payload نهایی و تغییر trigger `php-tests` در برنچ بود. این تغییرات برنچ حذف شدند و نسخهٔ main (workflow/payload نهایی + trigger main) باقی ماند.
 - برای اعمال تغییر از patch/cherry-pick/کپی فایل استفاده شد، نه merge؛ workflow `php-tests` با trigger main می‌ماند (نسخهٔ برنچ آن trigger branch بود و کپی نشد).
