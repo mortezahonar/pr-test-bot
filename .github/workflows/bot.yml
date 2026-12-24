@@ -109,4 +109,13 @@ jobs:
             exit 0
           fi
           git commit -m "state: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          git push
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
+              exit 0
+            fi
+            git rebase --abort || true
+            sleep 2
+          done
+          echo "state push failed after retries"
+          exit 1

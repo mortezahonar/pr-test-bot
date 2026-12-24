@@ -337,7 +337,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 - checkout main، fetch glossary به `/tmp/pr-bot/joomla-translation-glossary.md`.
 - dispatch: `GET $HOOK_URL/pending/$KEY` با `X-Bot-Secret`؛ 200/بدنه → process با `php bot.php --update-file`; 404 → skip (dispatch تکراری)؛ status دیگر → fail.
 - `workflow_dispatch`: `--once` یا `scripts/update_topic_icons.php`؛ health check `getWebhookInfo` و اگر URL غلط بود `setWebhook` با secret و allowed_updates.
-- persist state همیشه: `git add -A state`، commit، `git push` — **بدون fetch/rebase/retry** (مطابق snapshot؛ این منبع non-fast-forward است).
+- persist state همیشه: `git add -A state`، commit و در حلقه ۳ مرحله `fetch origin main` → `rebase origin/main` → `push origin HEAD:main`؛ بعد از ۳ fail exit ۱. (قبل از اصلاح، `bot.yml` فقط `git push` می‌کرد و با state هم‌زمان `fetch first` می‌داد؛ همین باعث ماندن یک pending job برای ۴۹۰۰۶ و نرسیدن آپدیت شد.)
 
 ### `.github/workflows/github-poll.yml`
 - trigger: `schedule: */5 * * * *`، `workflow_dispatch` (input `poll_github`)، `repository_dispatch: [poll_github]`.
@@ -394,6 +394,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 - `TranslatorBlockQuoteTest` برای Markdown/HTML/تودرتو/فنس/تصویر درون نقل قول تست می‌شود.
 - workflow `php-tests` روی main فعال است و trigger را main دارد؛ نسخهٔ برنچ آن trigger شاخهٔ برنچ بود و به main کپی نشد. اجرای `a604e65` سبز بود (`51604947141`)؛ fix `topic_not_modified` در `b5270a3` هم سبز بود (`51609224977`).
 - تست زندهٔ آیکون: topicهای RTC/merged درست ست شدند؛ باگ no-op topic normal اصلاح شد؛ تاپیکهای تست RTC/merged حذف شدند.
+- رفع `bot.yml`: push state با retry/fetch/rebase؛ باگ ۴۹۰۰۶ (pending job در runner گم شد) اصلاح شد و باید آپدیت ۴۹۰۰۶ دوباره trigger شود.
 - بقیه تست‌های translator/format/rate limit/GitHub URL تست واحد رشته/فراخوانی‌اند؛ ظاهر واقعی Telegram یا API زنده را اثبات نمی‌کنند.
 
 ---
@@ -419,7 +420,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 3. **`GitHub::request` و providerها** بدنه‌ی خام/URL در پیام exception/log می‌گذارند؛ گزارش نکن.
 4. **`Http::json`/form** URL را در exception می‌گذارد؛ در لاگ/گزارش آگاهانه نکن.
 5. **offset قبل از handler** ذخیره می‌شود؛ throw handler = update از دست رفته (at-most-once).
-6. **bot.yml بدون retry push**؛ `github-poll.yml` retry دارد.
+6. **push state بدون retry** می‌تواند pending job را از دست بدهد؛ هر دو `bot.yml` و `github-poll.yml` حالا fetch/rebase/retry دارند. برای ۴۹۰۰۶، آپدیت قبلی در runner گم شد؛ باید دوباره update را trigger کند.
 7. **style دکمه** استفاده نشده؛ Telegram Bot API در این مسیر `style` نمی‌گیرد (اگر می‌خواهید color، باید قرارداد API/نسخه را تأیید کنید).
 8. **`PrService::plan` review comments را نمی‌گیرد** (فایل جداگانه `reviewComments` وجود دارد).
 9. **`planTarget` برای PR معتبر نیست** (از `issue()` می‌خواند و `pull_request` را throw می‌کند).
