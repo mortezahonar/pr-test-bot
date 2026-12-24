@@ -31,8 +31,6 @@ jobs:
       FALLBACK_API_KEY: ${{ secrets.FALLBACK_API_KEY }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       PR_GLOSSARY: /tmp/pr-bot/joomla-translation-glossary.md
-      PR_HOOK_URL: ${{ secrets.PR_HOOK_URL }}
-      PR_HOOK_SECRET: ${{ secrets.PR_HOOK_SECRET }}
 
     steps:
       - name: Checkout
@@ -44,12 +42,13 @@ jobs:
         run: bash scripts/fetch_shared_glossary.sh "$PR_GLOSSARY"
 
       # One-off recovery for the stuck 49006 update (job 28f240b53724,
-      # last checkpoint 32/33 after an unlogged RuntimeException). The
-      # completeness check makes this a no-op once the job finishes.
+      # last checkpoint 32/33 after an unlogged RuntimeException). The worker
+      # no longer serves this job (/pending/... returns 404), so execute the
+      # state-file copy directly; the executor resumes from the checkpoint and
+      # the persist step commits the result. Complete/missing/404-equivalent
+      # cases are skipped.
       - name: Retry stuck pending job
         env:
-          HOOK_URL: ${{ secrets.PR_HOOK_URL }}
-          HOOK_SECRET: ${{ secrets.PR_HOOK_SECRET }}
           KEY: 28f240b53724
         run: |
           set -e
@@ -62,19 +61,7 @@ jobs:
             echo "pending job $KEY is already complete; skipping"
             exit 0
           fi
-          mkdir -p /tmp/pr-bot
-          status=$(curl -sS --retry 3 --retry-connrefused -w '%{http_code}' \
-            -H "X-Bot-Secret: $HOOK_SECRET" \
-            "$HOOK_URL/pending/$KEY" -o /tmp/pr-bot/update.json)
-          if [ "$status" = "404" ]; then
-            echo "pending job $KEY was already consumed; skipping"
-            exit 0
-          fi
-          if [ "$status" != "200" ] || [ ! -s /tmp/pr-bot/update.json ]; then
-            echo "could not fetch pending job $KEY (HTTP $status)"
-            exit 1
-          fi
-          php bot.php --update-file /tmp/pr-bot/update.json
+          php bot.php --job "$KEY"
 
       - name: Poll GitHub topic changes
         run: php bot.php --poll-github

@@ -74,8 +74,10 @@ php bot.php                       # long polling (pollTimeout=50)
 php bot.php --once                # یک batch و خروج (pollTimeout=0)
 php bot.php --poll-github         # poll topicهای ثبت‌شده
 php bot.php --update-file FILE    # یک update ذخیره‌شده
+php bot.php --job ID              # یک pending job را مستقیم از state اجرا می‌کند (recovery poll)
 ```
 - `--update-file`: اگر فایل خالی/نامعتبر بود log می‌کند و خروج می‌کند؛ اگر `github_event` دارد `handleGitHubEvent` وگرنه `handleUpdate`؛ در صورت throw `exit(1)`.
+- `--job ID`: `state/pending/ID.json` را می‌خواند، از `next_action` ادامه می‌دهد، پیام completion را در topic می‌فرستد و pending را حذف می‌کند؛ job پیدا نشده یا throw شدن با log و exit 1. برای recovery از state مستقیم استفاده می‌شود، چون worker برای job ۴۹۰۰۶ از دست رفته 404 می‌دهد و job از `/pending` در دسترس نیست.
 - `--poll-github` بدون آرگومان به `pollGitHubTopics()` می‌رود و exit می‌کند.
 - حالت پیش‌فرض: `getUpdates(offset, 50)`؛ offset ابتدا از `state/offset.json` خوانده می‌شود. برای هر update: offset = `update_id+1` و **قبل از** `handleUpdate` در state ذخیره می‌شود. اگر handler throw شود، log و ادامه؛ چون offset جلو رفته است، update at-most-once است و دوباره دریافت نمی‌شود.
 - `getUpdates` با `allowed_updates=["message","callback_query"]`.
@@ -343,7 +345,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 - trigger: `schedule: */5 * * * *`، `workflow_dispatch` (input `poll_github`)، `repository_dispatch: [poll_github]`.
 - concurrency جدا، timeout 15، permissions contents write.
 - glossary fetch، `php bot.php --poll-github`، persist: commit و در حلقه ۳ مرحله `fetch origin main` → `rebase origin/main` → `push origin HEAD:main`؛ در شکست `rebase --abort` و sleep ۲؛ بعد از ۳ fail → exit 1.
-- recovery: هر اجرا، stuck job ۴۹۰۰۶ (`28f240b53724`، checkpoint ۳۲/۳۳) را از `/pending/$KEY` می‌گیرد و با `php bot.php --update-file` اجرا می‌کند؛ job missing/complete/404 skip می‌شود. کلید برای این one-off هاردکد شده؛ بعد از تأیید کامل‌شدن می‌توان مرحله را برداشت. به `PR_HOOK_URL`/`PR_HOOK_SECRET` نیاز دارد.
+- recovery: هر اجرا، stuck job ۴۹۰۰۶ (`28f240b53724`، checkpoint ۳۲/۳۳) را از state file مستقیم با `php bot.php --job $KEY` اجرا می‌کند؛ worker برای job ۴۹۰۰۶ از دست رفته 404 می‌دهد و job از `/pending` در دسترس نیست. job missing/complete skip می‌شود. کلید برای این one-off هاردکد شده؛ بعد از تأیید کامل‌شدن می‌توان مرحله را برداشت.
 - نکتهٔ تاریخچه: نسخهٔ قبلی این مرحله state را به `docs/pr-test-bot-skill` push می‌کرد، در حالی که checkout `main` بود؛ به‌همین‌دلیل `state/topics/49025.json` add/add conflict می‌داد و ۹ اجرا fail می‌کرد. با commit `09a03c0` مقصد به `main` تغییر کرد.
 - اگر notify ارسال شود ولی push state fail باشد، هر poll بعدی همان تغییر را تکراری notify می‌کند (مشاهده شد: ۹–۱۰ پیام تکراری برای 49226 در تپیک 4916). با push موفق به main، poll `51591936384` دیگر 49226 را notify نکرد.
 - تأیید: `51591123233` (09a03c0) success و state `f377d85`؛ `51591936384` (f377d857) success. اجرای `51589496460` روی commit قدیمی است و با کد جدید معنای فعلی ندارد.
@@ -396,7 +398,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 - `TranslatorFencedCodeTest` برای فنس Markdown و بلوک HTML `<pre>`، حفظ محتوا/خط خالی و شروع LRM خطوط کد تست می‌شود.
 - workflow `php-tests` روی main فعال است و trigger را main دارد؛ نسخهٔ برنچ آن trigger شاخهٔ برنچ بود و به main کپی نشد. اجرای `a604e65` سبز بود (`51604947141`)؛ fix `topic_not_modified` در `b5270a3` هم سبز بود (`51609224977`).
 - تست زندهٔ آیکون: topicهای RTC/merged درست ست شدند؛ باگ no-op topic normal اصلاح شد؛ تاپیکهای تست RTC/merged حذف شدند.
-- رفع `bot.yml`: push state با retry/fetch/rebase؛ باگ ۴۹۰۰۶ (pending job در runner گم شد) اصلاح شد و باید آپدیت ۴۹۰۰۶ دوباره trigger شود.
+- رفع `bot.yml`: push state با retry/fetch/rebase؛ باگ ۴۹۰۰۶ (pending job در runner گم شد) اصلاح شد. چون worker هم job ۴۹۰۰۶ را از دست داد، recovery حالا state file را با `php bot.php --job` مستقیم اجرا می‌کند.
 - بقیه تست‌های translator/format/rate limit/GitHub URL تست واحد رشته/فراخوانی‌اند؛ ظاهر واقعی Telegram یا API زنده را اثبات نمی‌کنند.
 
 ---
@@ -422,7 +424,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 3. **`GitHub::request` و providerها** بدنه‌ی خام/URL در پیام exception/log می‌گذارند؛ گزارش نکن.
 4. **`Http::json`/form** URL را در exception می‌گذارد؛ در لاگ/گزارش آگاهانه نکن.
 5. **offset قبل از handler** ذخیره می‌شود؛ throw handler = update از دست رفته (at-most-once).
-6. **push state بدون retry** می‌تواند pending job را از دست بدهد؛ هر دو `bot.yml` و `github-poll.yml` حالا fetch/rebase/retry دارند. برای ۴۹۰۰۶، آپدیت قبلی در runner گم شد؛ به‌همین‌دلیل scheduled poll حالا آن job را خودش retry می‌کند (completeness-checked) و بعد از تأیید کامل‌شدن می‌توان مرحلهٔ recovery را بردار.
+6. **push state بدون retry** می‌تواند pending job را از دست بدهد؛ هر دو `bot.yml` و `github-poll.yml` حالا fetch/rebase/retry دارند. برای ۴۹۰۰۶، آپدیت قبلی در runner گم شد؛ به‌همین‌دلیل scheduled poll حالا job را مستقیم از state با `--job` اجرا می‌کند (completeness-checked) و بعد از تأیید کامل‌شدن می‌توان مرحلهٔ recovery را بردار.
 7. **style دکمه** استفاده نشده؛ Telegram Bot API در این مسیر `style` نمی‌گیرد (اگر می‌خواهید color، باید قرارداد API/نسخه را تأیید کنید).
 8. **`PrService::plan` review comments را نمی‌گیرد** (فایل جداگانه `reviewComments` وجود دارد).
 9. **`planTarget` برای PR معتبر نیست** (از `issue()` می‌خواند و `pull_request` را throw می‌کند).

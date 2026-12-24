@@ -127,6 +127,27 @@ if ($fileIndex !== false && isset($argv[$fileIndex + 1])) {
     exit(0);
 }
 
+$jobIndex = array_search('--job', $argv, true);
+
+if ($jobIndex !== false && isset($argv[$jobIndex + 1])) {
+    $jobId = (string) $argv[$jobIndex + 1];
+    $job = $store->loadPending($jobId);
+
+    if ($job === null) {
+        fwrite(STDERR, "pending job not found: {$jobId}\n");
+        exit(1);
+    }
+
+    try {
+        executePendingJob($jobId, $job);
+        $log('job ' . $jobId . ' done');
+        exit(0);
+    } catch (Throwable $e) {
+        $log('job error: ' . safeErrorSummary($e) . ' @ ' . $e->getFile() . ':' . $e->getLine());
+        exit(1);
+    }
+}
+
 $log('Bot started. mode=' . ($once ? 'once' : 'poll') . ' offset=' . $offset);
 
 while (true) {
@@ -590,6 +611,13 @@ function handleJobAction(string $action, string $jobId): void
 
         return;
     }
+
+    executePendingJob($jobId, $job);
+}
+
+function executePendingJob(string $jobId, array $job): void
+{
+    global $telegram, $store, $chatId, $jobExecutor;
 
     $result = $jobExecutor->execute($jobId, $job);
 
