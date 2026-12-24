@@ -1,13 +1,10 @@
 name: edit existing label message
 
 on:
-  repository_dispatch:
-    types: [edit_existing_label_message]
-  workflow_dispatch:
-    inputs:
-      payload:
-        description: JSON payload with url, label, actor and event
-        required: true
+  push:
+    branches: [main]
+    paths:
+      - .github/label-edit.json
 
 permissions:
   contents: read
@@ -17,7 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Read payload
+        id: payload
+        run: echo "payload=$(cat .github/label-edit.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout label branch
         uses: actions/checkout@v4
         with:
           ref: docs/pr-test-bot-skill
@@ -26,5 +30,5 @@ jobs:
         env:
           PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
           PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
-          PAYLOAD: ${{ github.event.client_payload.payload || inputs.payload }}
+          PAYLOAD: ${{ steps.payload.outputs.payload }}
         run: php scripts/edit_existing_label_message.php "$PAYLOAD"
