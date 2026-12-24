@@ -1,0 +1,25 @@
+name: delete-test-topic
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/delete_test_topic.php
+      - .github/workflows/delete-test-topic.yml
+
+permissions:
+  contents: read
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
+      PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Delete test topic
+        run: php scripts/delete_test_topic.php
