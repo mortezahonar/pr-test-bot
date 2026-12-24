@@ -22,6 +22,13 @@ if ($token === '' || $chatId === '') {
 }
 
 $telegram = new Telegram($token, new TelegramRateLimit());
+
+foreach ($telegram->getForumTopicIconStickers() as $sticker) {
+    fwrite(STDOUT, 'icon sticker: ' . ($sticker['emoji'] ?? '?') . "\t" . ($sticker['custom_emoji_id'] ?? '?') . "\n");
+}
+
+exit(0);
+
 $iconId = $telegram->laboratoryIconId();
 $topicDir = (string) $config['state_dir'] . '/topics';
 $updated = 0;
