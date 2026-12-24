@@ -1,0 +1,147 @@
+{
+    "pr": 49006,
+    "is_update": true,
+    "topic_name": "[#49006] - [6.3] افزودن پیش‌نمایش‌های امن و قابل‌اشتراک‌گذاری برای مقالات و بررسی دسترسی‌پذیری [a11y]",
+    "thread_id": 3071,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۲۵ آذر ۱۴۰۵ — ساعت ۱۳:۰۵"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/exlemor\">@exlemor</a> لطفاً دوباره تست کنید و تأیید کنید که مشکل مربوط به به‌روزرسانی‌ها برطرف شده است."
+        },
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۲۵ آذر ۱۴۰۵ — ساعت ۱۶:۳۵"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/bb0d3880beb2a043d38bc1e9196c15a3de32f9b1\">bb0d388</a> تست کردم.\n\n‏من توانستم پس از اصلاح به‌روزرسانی، این مورد را با موفقیت تست کنم. ممنون <a href=\"https://github.com/brianteeman\">@brianteeman</a> - متأسفم که کامنت اولیه شما مبنی بر اینکه این مورد دوباره قابل تست است را ندیدم.\n‏―――――――――――――――――\n‏این کامنت با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49006\">issues.joomla.org/tracker/joomla-cms/49006</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏عضو: Richard Fath\n\n<a href=\"https://github.com/richard67\">richard67</a>\n\n‏۲۵ آذر ۱۴۰۵ — ساعت ۱۶:۳۷"
+        },
+        {
+            "kind": "message",
+            "text": "RTC\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49006\">issues.joomla.org/tracker/joomla-cms/49006</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟩 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3704\">RTC</a></mark> 🟩» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۰۲:۲۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏سلام، من این PR را بررسی کردم و متأسفانه به چند مشکل برخوردم.\n\n‏مشکل بزرگ، نشت کش (cache leak) است.\n‏وقتی کش محافظه‌کارانه (conservative caching) روشن است، به محض اینکه پیش‌نمایش را می‌زنید، مطلب بدون توکن در آدرس معمولی برای همه قابل‌مشاهده می‌شود.\n\n‏یک نکته جزئی هم اینکه تنظیمات فیلد شما دارای min=1 و step=5 است، اما مقدار پیش‌فرض شما 15 است. هیچ اعتبارسنجی‌ای روی فیلد تنظیم نشده، اما در تئوری، آن 15 یک مقدار معتبر نیست."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟥 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3716\">Updates Requested</a></mark> 🟥» توسط <a href=\"https://github.com/TLWebdesign\">TLWebdesign</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۰۲:۳۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏تا زمان رفع مشکل امنیتی مربوط به کش (Caching)، وضعیت به «در انتظار» (Pending) بازگشت.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49006\">issues.joomla.org/tracker/joomla-cms/49006</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟩 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3704\">RTC</a></mark> 🟩» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۱۲:۳۶"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/TLWebdesign\">@TLWebdesign</a> مشاهده‌ی step=\"5\" یک باگ نیست: ۱۵ یک مقدار کاملاً معتبر است، زیرا مضربی از پنج و بزرگ‌تر از حداقل است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۱۲:۴۳"
+        },
+        {
+            "kind": "message",
+            "text": "<blockquote>مورد بزرگ، نشت کش (cache leak) است.\n‏هنگامی که کش محافظه‌کارانه (conservative caching) روشن است، به محض اینکه پیش‌نمایش را می‌زنید، مقاله برای همه در آدرس معمولی و بدون توکن قابل‌مشاهده است.</blockquote>\n\n‏لطفاً این را توضیح دهید.\n‏پیش‌نمایش، مقاله فعلی را در وضعیت ذخیره‌شده‌اش نشان می‌دهد. بنابراین، طبیعتاً اگر عمومی باشد، تغییر بلافاصله قابل‌مشاهده است.\n‏اگر عمومی نباشد، فقط با کلید پیش‌نمایش قابل‌مشاهده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۱۲:۴۵"
+        },
+        {
+            "kind": "message",
+            "text": "‏اگر مقاله‌ای دارید که هنوز منتشر نشده است، به‌محض اینکه پیش‌نمایش (Preview) آن را بررسی می‌کنید، محتوای صفحه تحت همان URL و بدون پارامتر، کش (Cache) می‌شود."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۱۲:۴۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏و چگونه به آن دسترسی پیدا می‌کنید"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۱۲:۵۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏بسیار خب، حالا متوجه منظور شما شدم."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۱۳:۰۰"
+        },
+        {
+            "kind": "message",
+            "text": "<blockquote><a href=\"https://github.com/TLWebdesign\">@TLWebdesign</a> مشاهده‌ی step=\"5\" یک باگ نیست: 15 یک مقدار کاملاً معتبر است، زیرا مضربی از پنج و بزرگ‌تر از حداقل است.</blockquote>\n\n‏طبق مشخصات HTML این‌طور نیست، اما چون جوملا اعتبارسنجی مرورگر را نادیده می‌گیرد، با عملکرد تداخلی ندارد.\n‏اگر مرورگر را باز کنید و مقدار را روی 1 تنظیم کنید و از فلش‌ها استفاده کنید، به 6، 11، 16 می‌پرد. به دلیل این تنظیمات، شما هرگز نمی‌توانید فقط با استفاده از فلش‌ها به 15 برسید.\n\n‏اطلاعات بیشتر: <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/step\">https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/step</a>"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۱۳:۰۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏من تولید فایل‌های کش (Cache) را زمانی که لینک پیش‌نمایش (Preview Link) است، غیرفعال کرده‌ام."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۱۳:۰۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏تنها راه‌حل برای پیکان‌ها این است که یا:\n‏۱. حداقل (minimum) را روی ۰ تنظیم کنید _که احتمالاً ایده خوبی نیست_\n‏۲. مقدار گام (step value) را روی ۱ تنظیم کنید"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۱۳:۰۴"
+        },
+        {
+            "kind": "message",
+            "text": "‏یک نگرانی جداگانه‌ای که پیدا کردم مربوط به اندازه ستون `attribs` است که کلیدها در آن ذخیره می‌شوند. در حالت پیش‌فرضِ انقضای ۱۵ دقیقه‌ای، مشکل واقعی و ملموسی نمی‌بینم، اما با حداکثر زمان ۲۴ ساعت، این مشکل به‌جای یک حالت خاص و نادر (edge case)، بیشتر به یک مسئله «واقعی» تبدیل می‌شود.\n‏خلاصه ماجرا این است که اگر در بازه ۲۴ ساعته حدود ۵۰ بار روی ذخیره کلیک کنید، دیگر نمی‌توان مقاله را تا زمان انقضای کلیدها باز کرد. شما با این خطا مواجه می‌شوید: `1406 Data too long for column 'attribs'`.\n\n‏انتظار دارم که افراد در سناریوهای واقعی، این بازه ۱۵ دقیقه‌ای را زیاد تغییر دهند."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Tom van der Laan\n\n<a href=\"https://github.com/TLWebdesign\">TLWebdesign</a>\n\n‏۱ دی ۱۴۰۵ — ساعت ۱۳:۰۵"
+        },
+        {
+            "kind": "message",
+            "text": "<blockquote>تنها راه‌حل برای فلش‌ها این است که یا\n\n1. مقدار حداقل (minimum) را روی 0 تنظیم کنید _که احتمالاً ایده خوبی نیست_\n2. مقدار گام (step) را روی 1 تنظیم کنید</blockquote>\n\n‏بله و هر دوی این‌ها واقعاً راه‌حل‌های بدی هستند. گام ۵ دقیقه‌ای روی فلش‌ها خوب است."
+        }
+    ],
+    "last_item_at": "2026-12-22T09:35:35Z",
+    "warnings": [],
+    "notification_message_id": 4966,
+    "process_message_ids": [
+        4973,
+        4974
+    ]
+}
