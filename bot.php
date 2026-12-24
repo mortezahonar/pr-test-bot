@@ -898,31 +898,11 @@ function pollGitHubTopics(): void
             continue;
         }
 
-        // Only notify if the newest comment is significantly newer than the
-        // last seen timestamp. This prevents false positives from minor
-        // timestamp discrepancies between the webhook and the API.
-        if ($after !== '' && strtotime($newest) - strtotime($after) < 60) {
-            // Update last_github_seen_at but do not notify.
-            $topic['last_github_seen_at'] = $newest;
-            if ($type === 'pr') {
-                $store->saveTopic($number, $topic);
-            } else {
-                $store->saveTypedTopic($type . '-' . $number, $topic);
-            }
-            $log('github poll: minor timestamp difference for ' . $type . '-' . $number . ', updated seen timestamp without notifying');
-            continue;
-        }
-
-        try {
-            notifyGitHubUpdate([
-                'type' => $type,
-                'number' => $number,
-            ], $topic);
-        } catch (Throwable $e) {
-            $log('github notification failed for ' . $type . '-' . $number . ': ' . safeErrorSummary($e));
-            continue;
-        }
-
+        // The poll is a safety net for missed webhooks: it keeps
+        // last_github_seen_at up to date but never sends a notification.
+        // Notifications only come from handleGitHubEvent (real GitHub
+        // events). This prevents false positive notifications when no
+        // real update occurred on GitHub.
         $topic['last_github_seen_at'] = $newest;
 
         if ($type === 'pr') {
@@ -931,7 +911,7 @@ function pollGitHubTopics(): void
             $store->saveTypedTopic($type . '-' . $number, $topic);
         }
 
-        $log('github poll notified: ' . $type . '-' . $number . ' changes=' . $count);
+        $log('github poll updated seen timestamp: ' . $type . '-' . $number . ' changes=' . $count);
     }
 }
 

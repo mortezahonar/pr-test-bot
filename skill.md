@@ -339,6 +339,7 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 - `handleGitHubEvent($envelope)`: target؛ topic با `thread_id>=1` لازم؛ dedupe با `last_github_delivery`؛ `last_github_seen_at` با eventAt بزرگ‌تر؛ `notifyGitHubUpdate`؛ برای رویداد `pull_request` آیکون topic از payload (`merged`/labels) با `TopicIcon` و `syncTopicIcon` به‌روز می‌شود؛ `topic_icon` در state مقایسه/ذخیره می‌شود؛ ذخیره delivery.
 - `syncTopicIcon`: آیکون را فقط اگر با `topic_icon` state یکسان نبود ست می‌کند؛ `topic_not_modified` هم state را به‌روز می‌کند؛ خطا لاگ می‌شود و نوتیفیکاسیون متوقف نمی‌شود.
 - `pollGitHubTopics()`: برای هر topic، after = `last_github_seen_at` یا `last_comment_at/last_item_at`؛ کامنت‌ها (discussion: nodes، غیر: issueComments) با `updated_at`؛ اگر تازه بود notify و `last_github_seen_at` را به جدیدترین بزند و save. فقط کامنت، نه review/event/ویرایش review.
+- **اصلاح:** poll دیگر اعلان نمی‌فرستد. فقط `last_github_seen_at` را به‌روز می‌کند (safety net). اعلان‌ها فقط از GitHub webhooks (`handleGitHubEvent`) می‌آیند، و آن هم فقط اگر رویداد real باشد (stale events skip می‌شوند). این از اعلان‌های اشتباه جلوگیری می‌کند.
 - `notifyGitHubUpdate`: متن `🔔 <label> #n در GitHub به‌روزرسانی شد.` با دکمهٔ `🔄 آپدیت` (`ghupd:type:n`); اگر `notification_message_id` بود edit، در صورت `message_not_found` send و ذخیره؛ thread topic.
 - `updateKeyboard`: همان دکمهٔ واحد.
 - `clearGitHubNotification`: `notification_message_id` را از topic/typed topic حذف و save.
