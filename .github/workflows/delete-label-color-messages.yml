@@ -1,0 +1,34 @@
+name: delete label color messages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/label-delete-swatches.json
+
+permissions:
+  contents: read
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Read ids
+        id: del
+        run: echo "payload=$(cat .github/label-delete-swatches.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout label branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs/pr-test-bot-skill
+
+      - name: Delete messages
+        env:
+          PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
+          PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
+          IDS: ${{ steps.del.outputs.payload }}
+        run: php scripts/delete_label_color_messages.php "$IDS"
