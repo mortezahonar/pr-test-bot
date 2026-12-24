@@ -44,7 +44,9 @@ final class Translator
      */
     public function translateBody(string $html): string
     {
-        return $this->translate($this->normalize($html), true);
+        $source = $this->looksLikeHtml($html) ? $html : $this->markdownBlockquotesToHtml($html);
+
+        return $this->translate($this->normalize($source), true);
     }
 
     private function translate(string $source, bool $markup): string
@@ -97,6 +99,71 @@ final class Translator
         $s = preg_replace('#\n{3,}#', "\n\n", $s) ?? $s;
 
         return trim($s);
+    }
+
+    private function looksLikeHtml(string $text): bool
+    {
+        return preg_match('/<(?:p|div|blockquote|img|ul|ol|table|h[1-6]|pre|figure)\b/i', $text) === 1;
+    }
+
+    private function markdownBlockquotesToHtml(string $text): string
+    {
+        $lines = explode("\n", $text);
+        $out = [];
+        $quote = null;
+        $fence = null;
+
+        $closeQuote = static function () use (&$out, &$quote): void {
+            if ($quote === null) {
+                return;
+            }
+
+            $out[] = '<blockquote>' . implode("\n", $quote) . '</blockquote>';
+            $quote = null;
+        };
+
+        foreach ($lines as $line) {
+            if ($fence !== null) {
+                $out[] = $line;
+
+                if (preg_match('/^' . $fence . '\s*$/', $line) === 1) {
+                    $fence = null;
+                }
+
+                continue;
+            }
+
+            if (preg_match('/^(\s*)(```|~~~)/', $line, $m) === 1) {
+                if ($quote !== null) {
+                    $closeQuote();
+                }
+
+                $fence = preg_quote($m[2], '/');
+                $out[] = $line;
+
+                continue;
+            }
+
+            if (preg_match('/^ {0,3}((?:[>][ \t]*)+)(.*)$/', $line, $m) === 1) {
+                if ($quote === null) {
+                    $quote = [];
+                }
+
+                $quote[] = $m[2];
+
+                continue;
+            }
+
+            if ($quote !== null) {
+                $closeQuote();
+            }
+
+            $out[] = $line;
+        }
+
+        $closeQuote();
+
+        return implode("\n", $out);
     }
 
     private function protect(string $s): string

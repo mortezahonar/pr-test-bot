@@ -32,6 +32,22 @@ $assert(str_contains($quoted, '</blockquote>'), 'quote closing tag must be kept'
 $assert(str_contains($quoted, 'Quoted text'), 'quote text must be present');
 $assert(str_contains($quoted, 'Before') && str_contains($quoted, 'After'), 'surrounding text must be present');
 
+$markdown = $translator->translateBody("> quoted line\n> second\n\nafter");
+$assert(str_contains($markdown, '<blockquote>'), 'Markdown quote must become a blockquote');
+$assert(str_contains($markdown, 'quoted line'), 'Markdown quote text must be present');
+$assert(str_contains($markdown, 'second'), 'continued Markdown quote line must be present');
+
+$open = strpos($markdown, '<blockquote>');
+$close = strpos($markdown, '</blockquote>');
+$after = strpos($markdown, 'after');
+$assert($open !== false && $close !== false && $after !== false && $open < $close && $close < $after, 'text after a Markdown quote must stay outside');
+
+$fenced = $translator->translateBody("```\n> not a quote\n```\nafter");
+$assert(!str_contains($fenced, '<blockquote>'), 'fenced code must not be treated as a quote');
+
+$nested = $translator->translateBody("> > nested");
+$assert(str_contains($nested, '<blockquote>') && str_contains($nested, 'nested'), 'nested quote must be flattened');
+
 $service = (new ReflectionClass(PrService::class))->newInstanceWithoutConstructor();
 $translatorProperty = new ReflectionProperty(PrService::class, 'translator');
 $translatorProperty->setAccessible(true);
