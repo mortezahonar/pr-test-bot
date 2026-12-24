@@ -11,31 +11,30 @@ $assert = static function (bool $condition, string $message): void {
     }
 };
 
-$assert(preg_match('#```php\n(.*?)\n```#s', $text, $m) === 1, 'the fixture must contain a PHP code fence');
+$assert(preg_match('#```php\n(.*?)```#s', $text, $m) === 1, 'the fixture must contain a PHP code fence');
 
 $code = $m[1];
 
-$expected = <<<'PHP'
-if ($items) {
-    $inputVars     = $app->getInput()->getArray();
-    $validBranches = [];
-
-    foreach ($items as $i => $item) {
-        // Exclude items whose parent is missing from the menu.
-        if ($item->level > 1 && !isset($validBranches[$item->parent_id])) {
-            unset($items[$i]);
-            continue;
-        }
-
-        $validBranches[$item->id] = true;
-
-        $item->parent = false;
-        $itemParams   = $item->getParams();
-PHP;
+$expected = "            if (\$items) {\n"
+    . "                \$inputVars     = \$app->getInput()->getArray();\n"
+    . "                \$validBranches = [];\n"
+    . "\n"
+    . "                foreach (\$items as \$i => \$item) {\n"
+    . "                    // Exclude items whose parent is missing from the menu.\n"
+    . "                    if (\$item->level > 1 && !isset(\$validBranches[\$item->parent_id])) {\n"
+    . "                        unset(\$items[\$i]);\n"
+    . "                        continue;\n"
+    . "                    }\n"
+    . "\n"
+    . "                    \$validBranches[\$item->id] = true;\n"
+    . "\n"
+    . "                    \$item->parent = false;\n"
+    . "                    \$itemParams   = \$item->getParams();\n"
+    . "\n";
 
 $assert(
     $code === $expected,
-    'the fixture must contain the exact code from PR 49185 without any changes'
+    'the fixture must contain the exact code from the GitHub API without any changes'
 );
 
-fwrite(STDOUT, "OK: code message fixture exactly matches PR 49185.\n");
+fwrite(STDOUT, "OK: code message fixture exactly matches GitHub API.\n");
