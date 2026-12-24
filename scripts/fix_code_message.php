@@ -49,6 +49,7 @@ final class CodeMessageFix
         $html = Persian::rtl($html);
         $messageId = (int) ($request['message_id'] ?? 0);
         $replyTo = (int) ($request['reply_to_message_id'] ?? 0);
+        $lastError = '';
         $chats = array_values(array_unique(array_filter([
             (string) getenv('PR_CHAT_ID'),
             (string) ($request['chat'] ?? ''),
@@ -74,6 +75,8 @@ final class CodeMessageFix
                     return 0;
                 }
 
+                $lastError = self::description($edit);
+
                 if ($replyTo > 0) {
                     $send = self::api($token, 'sendMessage', [
                         'chat_id'              => $chatId,
@@ -88,6 +91,8 @@ final class CodeMessageFix
 
                         return 0;
                     }
+
+                    $lastError = self::description($send);
                 }
             }
         } catch (Throwable) {
@@ -96,7 +101,11 @@ final class CodeMessageFix
             return 1;
         }
 
-        fwrite(STDERR, "code message: edit and reply were both rejected\n");
+        fwrite(STDERR, 'code message: edit and reply were both rejected');
+        if ($lastError !== '') {
+            fwrite(STDERR, ": {$lastError}");
+        }
+        fwrite(STDERR, "\n");
 
         return 1;
     }
@@ -125,8 +134,16 @@ final class CodeMessageFix
 
     private static function ok(array $response): bool
     {
-        return (($response['json'] ?? null) is array)
-            && (($response['json']['ok'] ?? false) === true);
+        $json = $response['json'] ?? null;
+
+        return is_array($json) && ($json['ok'] ?? false) === true;
+    }
+
+    private static function description(array $response): string
+    {
+        $json = is_array($response['json'] ?? null) ? $response['json'] : [];
+
+        return (string) ($json['description'] ?? '');
     }
 
     private static function markProcessed(string $requestPath, array $request): void
