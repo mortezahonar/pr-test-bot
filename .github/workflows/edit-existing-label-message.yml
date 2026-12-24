@@ -28,6 +28,7 @@ jobs:
 
       - name: Edit message
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
           PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
           PAYLOAD: ${{ steps.payload.outputs.payload }}
