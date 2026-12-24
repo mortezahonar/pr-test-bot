@@ -56,8 +56,8 @@ jobs:
           fi
           git commit -m "state: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           for attempt in 1 2 3; do
-            git fetch origin docs/pr-test-bot-skill
-            if git rebase origin/docs/pr-test-bot-skill && git push origin HEAD:docs/pr-test-bot-skill; then
+            git fetch origin main
+            if git rebase origin/main && git push origin HEAD:main; then
               exit 0
             fi
             git rebase --abort || true
