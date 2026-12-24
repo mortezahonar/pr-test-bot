@@ -143,5 +143,8 @@
     "process_message_ids": [
         4973,
         4974
-    ]
+    ],
+    "next_action": 32,
+    "sent": 32,
+    "photos": 0
 }
