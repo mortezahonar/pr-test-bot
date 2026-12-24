@@ -1,0 +1,25 @@
+name: test-topic-icons
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/test_topic_icons.php
+      - .github/workflows/test-topic-icons.yml
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
+      PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run topic icon test
+        run: php scripts/test_topic_icons.php
