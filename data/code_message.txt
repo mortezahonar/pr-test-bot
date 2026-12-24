@@ -2,17 +2,41 @@
 
 ```php
 if ($items) {
-    $inputVars = $app->getInput()->getArray();
-    //add
-    $branchIds = [];
+    $inputVars     = $app->getInput()->getArray();
+    $validBranches = [];
+
     foreach ($items as $i => $item) {
-        // Check the branch before applying the module's start level.
-        if ($item->level > 1 && !isset($branchIds[$item->parent_id])) {
+        // Exclude items whose parent is missing from the menu.
+        if ($item->level > 1 && !isset($validBranches[$item->parent_id])) {
             unset($items[$i]);
             continue;
         }
-        $branchIds[$item->id] = true;
-        //end
+
+        $validBranches[$item->id] = true;
+
         $item->parent = false;
-        $itemParams = $item->getParams();
+        $itemParams   = $item->getParams();
+
+        if (isset($items[$lastitem]) && $items[$lastitem]->id == $item->parent_id && $itemParams->get('menu_show', 1) == 1) {
+            $items[$lastitem]->parent = true;
+        }
+
+        if (
+            ($start && $start > $item->level)
+            || ($end && $item->level > $end)
+            || (!$showAll && $item->level > 1 && !\in_array($item->parent_id, $path))
+            || ($start > 1 && !\in_array($item->tree[$start - 2], $path))
+        ) {
+            unset($items[$i]);
+            continue;
+        }
+
+        // Exclude item with menu item option set to exclude from menu modules
+        if (($itemParams->get('menu_show', 1) == 0) || \in_array($item->parent_id, $hidden_parents)) {
+            $hidden_parents[] = $item->id;
+            unset($items[$i]);
+            continue;
+        }
+    }
+}
 ```

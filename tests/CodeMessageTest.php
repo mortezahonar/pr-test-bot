@@ -20,16 +20,24 @@ $assert(
     'the code block must start at the first column'
 );
 $assert(
-    str_contains($code, "    \$inputVars = \$app->getInput()->getArray();\n"),
-    'the assignment must be indented four spaces'
+    str_contains($code, "    \$inputVars     = \$app->getInput()->getArray();\n"),
+    'the inputVars assignment must use aligned spacing'
 );
 $assert(
-    str_contains($code, "        if (\$item->level > 1 && !isset(\$branchIds[\$item->parent_id])) {\n"),
-    'the nested condition must be indented eight spaces'
+    str_contains($code, "    \$validBranches = [];\n"),
+    'the validBranches array must be declared'
 );
 $assert(
-    str_contains($code, "        \$itemParams = \$item->getParams();"),
-    'the assignment must use one space before the equals sign'
+    str_contains($code, "        // Exclude items whose parent is missing from the menu.\n"),
+    'the exclusion comment must be present'
+);
+$assert(
+    str_contains($code, "        \$validBranches[\$item->id] = true;\n"),
+    'the branch must be marked valid'
+);
+$assert(
+    str_contains($code, "        \$itemParams   = \$item->getParams();\n"),
+    'the itemParams assignment must use aligned spacing'
 );
 
-fwrite(STDOUT, "OK: code message fixture is PSR-12 formatted.\n");
+fwrite(STDOUT, "OK: code message fixture matches the PR 49185 code.\n");
