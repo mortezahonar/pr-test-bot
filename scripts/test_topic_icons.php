@@ -22,50 +22,24 @@ if ($token === '' || $chatId === '') {
 
 $telegram = new Telegram($token, new TelegramRateLimit());
 $deleted = 0;
-$skipped = 0;
+$failed = 0;
 
-for ($threadId = 4940; $threadId <= 4960; $threadId++) {
-    try {
-        $topic = $telegram->call('getForumTopic', [
-            'chat_id' => $chatId,
-            'message_thread_id' => $threadId,
-        ]);
-    } catch (TelegramApiException) {
-        continue;
-    }
-
-    $name = (string) ($topic['name'] ?? '');
-
-    if (!str_starts_with($name, 'تست آیکون')) {
-        $skipped++;
-        continue;
-    }
-
-    $emoji = match (true) {
-        str_contains($name, 'RTC') => '🔬',
-        str_contains($name, 'ادغام') => '✅',
-        default => '🧪',
-    };
-
-    try {
-        $telegram->editForumTopicIconByEmoji($chatId, $threadId, $emoji);
-        fwrite(STDOUT, "no-op ok: {$name} thread={$threadId} icon={$emoji}\n");
-    } catch (Throwable $e) {
-        fwrite(STDERR, "no-op failed: {$name} thread={$threadId}: " . $e->getMessage() . "\n");
-        exit(1);
-    }
-
+foreach ([4949, 4950, 4951] as $threadId) {
     try {
         $telegram->call('deleteForumTopic', [
             'chat_id' => $chatId,
             'message_thread_id' => $threadId,
         ]);
-        fwrite(STDOUT, "deleted: {$name} thread={$threadId}\n");
+        fwrite(STDOUT, "deleted thread={$threadId}\n");
         $deleted++;
     } catch (Throwable $e) {
-        fwrite(STDERR, "delete failed: {$name} thread={$threadId}: " . $e->getMessage() . "\n");
-        exit(1);
+        fwrite(STDERR, "delete failed thread={$threadId}: " . $e->getMessage() . "\n");
+        $failed++;
     }
 }
 
-fwrite(STDOUT, "cleanup completed: deleted={$deleted} skipped={$skipped}\n");
+fwrite(STDOUT, "cleanup completed: deleted={$deleted} failed={$failed}\n");
+
+if ($failed > 0) {
+    exit(1);
+}
