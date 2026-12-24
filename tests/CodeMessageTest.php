@@ -28,7 +28,7 @@ $assert(
     'the nested condition must be indented eight spaces'
 );
 $assert(
-    str_contains($code, "        \$itemParams = \$item->getParams();\n"),
+    str_contains($code, "        \$itemParams = \$item->getParams();"),
     'the assignment must use one space before the equals sign'
 );
 

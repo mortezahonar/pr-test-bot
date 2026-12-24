@@ -52,7 +52,7 @@ final class CodeMessageFix
         $chats = array_values(array_unique(array_filter([
             (string) getenv('PR_CHAT_ID'),
             (string) ($request['chat'] ?? ''),
-        ]));
+        ])));
 
         try {
             foreach ($chats as $chatId) {
