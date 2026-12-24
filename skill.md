@@ -42,7 +42,8 @@
 | `scripts/edit_label_reference.php` | ویرایش دادهٔ label |
 | `scripts/edit_label_message.php` | ویرایش یک پیام label موجود و افزودن یک لینک به انتها |
 | `scripts/edit_existing_label_message.php` | ویرایش یک پیام label موجود با رنگ/مربع و رنگ فعلی از GitHub |
-| `scripts/update_topic_icons.php` | آیکون 🧪 برای همهٔ topicهای ثبت‌شده |
+| `src/TopicIcon.php` | انتخاب آیکون topic بر اساس merged/RTC |
+| `scripts/update_topic_icons.php` | همگام‌سازی آیکون topicها با وضعیت PR (RTC/merged) |
 | `.github/workflows/edit-label-message.yml` | اجرای دستی ویرایش یک پیام label با افزودن لینک |
 | `.github/workflows/edit-existing-label-message.yml` | ویرایش پیام label با رنگ/مربع و رنگ فعلی از GitHub |
 | `.github/workflows/php-tests.yml` | تست‌های PHP روی main (trigger main) |
@@ -60,7 +61,7 @@
 - `allowed_user_ids` خالی = هر کسی در chat مجاز؛ غیر آن فقط idهای فهرست‌شده.
 - نوع مورد: PR (`pull`) از REST، issue (`issues`) از REST، discussion (`discussions`) از GraphQL. URLهای host/repo دیگر رد می‌شوند و نوع حدس زده نمی‌شود.
 - کلید state: `pr-<n>`، `issue-<n>`، `discussion-<n>`.
-- Actionهای مجاز: `topic` (createForumTopic)، `message` (sendMessage)، `photo` (sendPhoto با caption اختیاری).
+- Actionهای مجاز: `topic` (createForumTopic)، `topic_icon` (editForumTopicIcon با emoji)، `message` (sendMessage)، `photo` (sendPhoto با caption اختیاری).
 - ترتیب actionها باید ترتیب منبع حفظ شود: متن قبل از تصویر `message`، تصویر `photo`، متن بعد `message`.
 
 ---
@@ -135,7 +136,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 - `github->pull($pr)`؛ اگر `title` یا `user.login` نبود → exception.
 - اگر update: `store->loadTopic($pr)`؛ null → `NO_TOPIC`؛ `thread_id` و `last_comment_at` خوانده می‌شود.
 - `topicName` (برچسب `[#pr]` + عنوان ترجمه‌شده).
-- اگر جدید: `topic` + `header` (author/association/date) + `bodyActions(title + "\n\n" + links + "\n\n" + body)` که دو لینک ابتدایی tracker و GitHub را هم دارد.
+- اگر جدید: `topic` + `header` (author/association/date) + `bodyActions(title + "\n\n" + links + "\n\n" + body)` که دو لینک ابتدایی tracker و GitHub را هم دارد؛ برای topic جدید PR یک action `topic_icon` با `TopicIcon::emoji($pull)` بلافاصله بعد از `topic` اضافه می‌شود.
 - سپس `conversationItems($pr, $lastCommentAt)` و برای هر item `itemActions` را append می‌کند.
 - اگر update و `count($actions)===0` → warning `No new items.` (اما job ساخته می‌شود).
 - خروجی: `pr, is_update, topic_name, thread_id, actions, last_item_at, warnings`.
@@ -208,7 +209,8 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 - `execute(jobId, job)`:
   1. اگر `actions` آرایه نبود → exception.
   2. `$nextAction` از job clamp می‌شود؛ `sent`/`photos` از job.
-  3. حلقه از `nextAction`: `topic` → createForumTopic و thread_id؛ `message` → sendMessage؛ `photo` → sendPhoto (caption اختیاری).
+  3. حلقه از `nextAction`: `topic` → createForumTopic و thread_id؛ `topic_icon` → editForumTopicIconByEmoji با emoji action؛ `message` → sendMessage؛ `photo` → sendPhoto (caption اختیاری).
+- action `topic_icon` باید بلافاصله پس از `topic` باشد؛ executor آن را روی topic جدید اجرا می‌کند و `topic_icon` را در state ذخیره می‌کند.
   4. بعد از هر action: `thread_id`, `next_action=index+1`, `sent`, `photos` و savePending. اگر API خطا داد، job با progress قبلی می‌ماند و exception به caller می‌رسد (no retry در executor).
   5. اگر `state_saved` نبود:
      - update و `last_item_at` غیرخالی: `updateTypedTopic(topic_key, last_item_at)` یا `updateLastCommentAt(pr, last_item_at)`.
@@ -284,7 +286,12 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 - `sendPhoto` از `sendPhoto` (not rich) با caption LRM + `parse_mode=HTML`؛ timeout 120.
 - `editMessageText` rich با retry شبکه ۲؛ `editMessageCaption`؛ `deleteMessage`؛ `answerCallbackQuery` (LRM).
 - `createForumTopic` با `icon_custom_emoji_id` از `laboratoryIconId` (کاشته‌شده؛ اگر sticker 🧪 نبود exception).
+- `iconIdByEmoji` از `getForumTopicIconStickers` شناسهٔ custom emoji را با emoji پیدا/کاشت می‌کند؛ `editForumTopicIconByEmoji` همان را روی topic ست می‌کند.
 - `editForumTopicIcon`، `editForumTopic`، `getForumTopicIconStickers`.
+
+### `TopicIcon`
+
+- `TopicIcon::emoji(array $pull): string` اول `merged` را ✅ می‌گیرد؛ بعد برچسب `RTC` را 🔬 و در غیر این صورت 🧪 را برمی‌گرداند. merged بر RTC اولویت دارد.
 - همهٔ sendهای متنی/فوتو/topic/answer از `TelegramRateLimit` رد می‌شوند؛ `editForumTopic` بدون rate limit (دقیقاً طبق کد).
 
 ### `TelegramRateLimit`
@@ -310,7 +317,8 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 
 - `githubEventTarget($event,$payload)`: mapping رویدادها به item؛ برای `issues`/`issue_comment` اگر `pull_request` بود `html_url` را به `/pull/<n>` بازنویسی؛ `parseTargetUrl`.
 - `githubEventTimestamp`: comment/pull/issue/discussion را از `updated_at`/`updatedAt`/`created_at`/`createdAt`.
-- `handleGitHubEvent($envelope)`: target؛ topic با `thread_id>=1` لازم؛ dedupe با `last_github_delivery`؛ `last_github_seen_at` با eventAt بزرگ‌تر؛ `notifyGitHubUpdate`؛ ذخیره delivery.
+- `handleGitHubEvent($envelope)`: target؛ topic با `thread_id>=1` لازم؛ dedupe با `last_github_delivery`؛ `last_github_seen_at` با eventAt بزرگ‌تر؛ `notifyGitHubUpdate`؛ برای رویداد `pull_request` آیکون topic از payload (`merged`/labels) با `TopicIcon` و `syncTopicIcon` به‌روز می‌شود؛ `topic_icon` در state مقایسه/ذخیره می‌شود؛ ذخیره delivery.
+- `syncTopicIcon`: آیکون را فقط اگر با `topic_icon` state یکسان نبود ست می‌کند؛ `topic_not_modified` هم state را به‌روز می‌کند؛ خطا لاگ می‌شود و نوتیفیکاسیون متوقف نمی‌شود.
 - `pollGitHubTopics()`: برای هر topic، after = `last_github_seen_at` یا `last_comment_at/last_item_at`؛ کامنت‌ها (discussion: nodes، غیر: issueComments) با `updated_at`؛ اگر تازه بود notify و `last_github_seen_at` را به جدیدترین بزند و save. فقط کامنت، نه review/event/ویرایش review.
 - `notifyGitHubUpdate`: متن `🔔 <label> #n در GitHub به‌روزرسانی شد.` با دکمهٔ `🔄 آپدیت` (`ghupd:type:n`); اگر `notification_message_id` بود edit، در صورت `message_not_found` send و ذخیره؛ thread topic.
 - `updateKeyboard`: همان دکمهٔ واحد.
@@ -342,7 +350,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 - `fetch_shared_glossary.sh`: دریافت URL مشترک به مسیر داده‌شده.
 - `publish_label_reference.php`: `--update` پیام‌های موجود را با شناسهٔ URL ویرایش می‌کند (`topic_not_modified` نادیده)؛ `--summary` خلاصه؛ حالت عادی رکوردهای فاقد لینک را منتشر می‌کند.
 - `edit_label_reference.php`: ویرایش داده.
-- `update_topic_icons.php`: فقط رکوردهای `state/topics` را می‌خواند و با `editForumTopic` آیکون 🧪 را ست می‌کند؛ `TOPIC_NOT_MODIFIED` = unchanged.
+- `update_topic_icons.php`: رکوردهای topic را می‌خواند؛ برای PR شماره را از key/URL می‌گیرد، PR را از GitHub می‌خواند و آیکون را با `TopicIcon` می‌سازد (merged ✅، RTC 🔬، غیر آن 🧪)؛ اگر با `topic_icon` state یکسان بود دست نمی‌زند، وگرنه با `editForumTopicIconByEmoji` ست و `topic_icon` را save می‌کند. برای غیر PR آیکون 🧪 است. `TOPIC_NOT_MODIFIED` = unchanged؛ خطاها در stderr و exit ۱.
 
 ---
 
@@ -377,12 +385,13 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 
 ## ۱۳) تست‌ها (PHP سفارشی، بدون PHPUnit)
 
-فایل‌ها: `GitHubTargetUrlTest.php`، `PrJobExecutorTest.php`، `PrServiceInitialLinksTest.php`، `PrServiceLabelLinkTest.php`، `PrServiceLabelColorsTest.php`، `PrServiceTargetImageTest.php`، `TelegramMessageFormatterTest.php`، `TelegramRateLimitTest.php`، `TranslatorAiPolicyTest.php`، `TranslatorDocumentationTest.php`، `TranslatorPullRequestLinkTest.php`، `TranslatorRedCircleTest.php`، `TranslatorWhiteCheckMarkTest.php`، `TranslatorBlockQuoteTest.php`.
+فایل‌ها: `GitHubTargetUrlTest.php`، `PrJobExecutorTest.php`، `PrServiceInitialLinksTest.php`، `PrServiceLabelLinkTest.php`، `PrServiceLabelColorsTest.php`، `PrServiceTargetImageTest.php`، `TopicIconTest.php`، `TelegramMessageFormatterTest.php`، `TelegramRateLimitTest.php`، `TranslatorAiPolicyTest.php`، `TranslatorDocumentationTest.php`، `TranslatorPullRequestLinkTest.php`، `TranslatorRedCircleTest.php`، `TranslatorWhiteCheckMarkTest.php`، `TranslatorBlockQuoteTest.php`.
 
-- `PrJobExecutorTest` با fake `TelegramSender` و temp store: preview counts، checkpoint بعد از خطای photo، نگه‌داشتن pending، thread/sent/next_action.
+- `PrJobExecutorTest` با fake `TelegramSender` و temp store: preview counts، checkpoint بعد از خطای photo، نگه‌داشتن pending، thread/sent/next_action و action `topic_icon` با emoji 🧪/🔬.
+- `TopicIconTest` اولویت merged ✅، RTC 🔬 و پیش‌فرض 🧪 را بررسی می‌کند.
 - `PrServiceLabelColorsTest` با reflection `eventMessage` برای `#000000`، `#0e8a16` و `#8b4513` دو مربع/<mark> و بدون inline background را بررسی می‌کند؛ `#8b4513` باید قهوهای باشد.
 - `TranslatorBlockQuoteTest` برای Markdown/HTML/تودرتو/فنس/تصویر درون نقل قول تست می‌شود.
-- workflow `php-tests` روی main فعال است و trigger را main دارد؛ نسخهٔ برنچ آن trigger شاخهٔ برنچ بود و به main کپی نشد. اجرای `623e1d5` سبز بود (`51593191000`).
+- workflow `php-tests` روی main فعال است و trigger را main دارد؛ نسخهٔ برنچ آن trigger شاخهٔ برنچ بود و به main کپی نشد. اجرای `a604e65` سبز بود (`51604947141`).
 - بقیه تست‌های translator/format/rate limit/GitHub URL تست واحد رشته/فراخوانی‌اند؛ ظاهر واقعی Telegram یا API زنده را اثبات نمی‌کنند.
 
 ---
@@ -414,6 +423,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 9. **`planTarget` برای PR معتبر نیست** (از `issue()` می‌خواند و `pull_request` را throw می‌کند).
 10. **هدف push state در `github-poll` باید همان شاخهٔ چک‌اوت‌شده باشد**؛ push به شاخهٔ دیگر باعث conflict و باز گرفتن نوتیفیکاسیون‌های تکراری می‌شود.
 11. **poll قبل از persist notify می‌کند**؛ اگر push state fail شود، تغییر دوباره notify می‌شود. retry state push و هدف درست را حفظ کن.
+12. **استیکرهای 🔬/✅ باید در ست آیکون topic chat وجود داشته باشند**؛ اگر نبودند، edit icon با runtime error خطا می‌دهد و state `topic_icon` جلو نمی‌رود. پس از افزودن استیکر با `update_topic_icons` ترمیم شود.
 
 ---
 
@@ -430,6 +440,7 @@ git diff --check
 - پس از تغییر glossary: `scripts/fetch_shared_glossary.sh` و بررسی non-empty.
 - validator YAML فقط با تغییر workflow و ابزار موجود.
 - بعد از انتقال `skill.md` به main: `test -f skill.md` و `git ls-remote --heads origin docs/pr-test-bot-skill` باید خالی/خطا باشد؛ `php-tests` باید روی main trigger و سبز باشد.
+- برای همگام‌سازی/ترمیم آیکون‌ها: workflow input `update_topic_icons` یا `php scripts/update_topic_icons.php`؛ اگر 🔬/✅ نبود، اول استیکر را اضافه کن.
 - unit test اثبات نمایش بصری Telegram یا موفقیت API واقعی نیست؛ live smoke فقط با مجوز.
 
 ---
@@ -447,3 +458,4 @@ git diff --check
 - کد core (`PrService`/`Translator`) در main بود؛ تفاوت دو-dot علاوه بر `skill.md` و اسکریپت/workflow قدیمی editor، حذف workflow/payload نهایی و تغییر trigger `php-tests` در برنچ بود. این تغییرات برنچ حذف شدند و نسخهٔ main (workflow/payload نهایی + trigger main) باقی ماند.
 - برای اعمال تغییر از patch/cherry-pick/کپی فایل استفاده شد، نه merge؛ workflow `php-tests` با trigger main می‌ماند (نسخهٔ برنچ آن trigger branch بود و کپی نشد).
 - اجرای لینک‌شدهٔ `51589496460` روی commit قدیمی (`e4a0469`) بوده؛ با `09a03c0` و `f377d85` pollها success شدند (`51591123233`, `51591936384`) و تکرار notify 49226 متوقف شد.
+- آیکون topic: برای topic جدید PR action `topic_icon` اضافه می‌شود؛ رویدادهای `pull_request` (اضافه/حذف RTC، ادغام، دوبارهٔ باز شدن) با `syncTopicIcon` آیکون را به‌روز می‌کنند؛ ✅ merged، 🔬 RTC، 🧪 سایر. topicهای موجود با `update_topic_icons` یک‌بار همگام می‌شوند. اجرای `a604e65` و تست `51604947141` سبز بود.
