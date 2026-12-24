@@ -106,21 +106,18 @@ $assert(
     str_starts_with($preLines[2], "\u{200E}") && !str_starts_with($preLines[2], Persian::RLM),
     'HTML <pre> opening line must start with LRM, not RLM'
 );
+$assert($preLines[3] === '', 'blank line inside HTML <pre> must stay blank');
 $assert(
-    str_starts_with($preLines[3], "\u{200E}"),
-    'HTML <pre> code line must start with LRM'
-);
-$assert($preLines[4] === '', 'blank line inside HTML <pre> must stay blank');
-$assert(
-    str_starts_with($preLines[5], "\u{200E}"),
+    str_starts_with($preLines[4], "\u{200E}"),
     'HTML <pre> second code line must start with LRM'
 );
 $assert(
-    str_starts_with($preLines[6], "\u{200E}"),
+    str_starts_with($preLines[5], "\u{200E}"),
     'HTML <pre> closing line must start with LRM'
 );
+$assert($preLines[6] === '', 'blank line after HTML <pre> must stay blank');
 $assert(
-    str_starts_with($preLines[8], Persian::RLM),
+    str_starts_with($preLines[7], Persian::RLM),
     'Persian text after an HTML <pre> block must start with RLM'
 );
 
