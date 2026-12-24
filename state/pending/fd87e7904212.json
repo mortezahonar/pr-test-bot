@@ -1,0 +1,23 @@
+{
+    "pr": 49025,
+    "is_update": true,
+    "topic_name": "[#49025] - [6.3] شفاف‌سازی پیام تست ایمیل",
+    "thread_id": 2863,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۳ دی ۱۴۰۵ — ساعت ۰۶:۳۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/0f042c3a1e547c69a276f224971d5c11b88cb9ee\">0f042c3</a> تست کردم.\n\n‏من مجدداً این را با موفقیت تست کردم. :) با تشکر از <a href=\"https://github.com/brianteeman\">@brianteeman</a> - تعطیلات فوق‌العاده‌ای داشته باشید!\n‏―――――――――――――――――\n‏این کامنت با <a href=\"https://github.com/joomla/jissues\">اپلیکیشن J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49025\">issues.joomla.org/tracker/joomla-cms/49025</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-24T03:00:31Z",
+    "warnings": [],
+    "notification_message_id": 4798,
+    "process_message_ids": [
+        4799,
+        4800
+    ]
+}
