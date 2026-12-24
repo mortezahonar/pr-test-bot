@@ -36,6 +36,10 @@ final class LabelColorIcon
             return $l >= 0.5 ? '⬜' : '⬛';
         }
 
+        if ($h >= 15 && $h < 45 && $l < 0.45) {
+            return '🟫';
+        }
+
         return match (true) {
             $h < 15 || $h >= 340 => '🟥',
             $h < 45 => '🟧',

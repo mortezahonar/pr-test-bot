@@ -59,4 +59,17 @@ $assert(str_contains($unlabeled, 'label%3AFeature'), 'unlabeled label must fall 
 $assert(str_contains($unlabeled, 'Feature'), 'unlabeled label must keep its name');
 $assert(!str_contains($unlabeled, 'background:#'), 'unlabeled label must not use an inline background');
 
+$brown = $method->invoke($service, [
+    'type'       => 'event',
+    'event'      => 'labeled',
+    'created_at' => '2026-01-01T00:00:00Z',
+    'login'      => 'octocat',
+    'raw'        => ['label' => ['name' => 'Brown', 'color' => '8b4513']],
+]);
+
+$assert(substr_count($brown, '🟫') === 2, 'labeled label must use a brown square at both ends');
+$assert(str_contains($brown, '<mark>'), 'labeled label must keep the mark background');
+$assert(!str_contains($brown, '🟧'), 'brown label must not use an orange square');
+$assert(!str_contains($brown, 'background:#'), 'labeled label must not use an inline background');
+
 fwrite(STDOUT, "OK: labeled events include colors, links, and fallback.\n");

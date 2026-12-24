@@ -177,7 +177,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 - خروجی `Persian::rtl`.
 
 ### `coloredLabelLink` / `LabelColorIcon`
-- `LabelColorIcon::forHex(string $hex): string` رنگ hex label گیتهاب را به نزدیک‌ترین مربع رنگی استاندارد (`⬛ ⬜ 🟥 🟧 🟨 🟩 🟦 🟪`) نگاشت می‌کند؛ این تقریب رنگی است، نه hex دقیق.
+- `LabelColorIcon::forHex(string $hex): string` رنگ hex label گیتهاب را به نزدیک‌ترین مربع رنگی استاندارد (`⬛ ⬜ 🟥 🟧 🟨 🟩 🟦 🟪 🟫`) نگاشت می‌کند؛ این تقریب رنگی است، نه hex دقیق. قهوه‌ای برای نارنجی/زرد تیره استفاده می‌شود.
 - `coloredLabelLink` خروجی `$icon . ' <mark>' . labelLink($name) . '</mark> ' . $icon` را می‌سازد؛ `<mark>` هایلایت پیش‌فرض تلگرام را می‌دهد (استایل inline `background` در پیام غنی تلگرام پشتیبانی نمی‌شود) و مربع‌ها ابتدا و انتهای لیبل‌اند.
 - اگر رنگ خالی بود، فقط `labelLink` برمی‌گردد.
 - `scripts/edit_existing_label_message.php` همین منطق را دارد و رنگ را از GitHub می‌خواند؛ `GITHUB_TOKEN` اختیاری برای پرهیز از rate limit است.
@@ -380,7 +380,7 @@ php bot.php --update-file FILE    # یک update ذخیره‌شده
 فایل‌ها: `GitHubTargetUrlTest.php`، `PrJobExecutorTest.php`، `PrServiceInitialLinksTest.php`، `PrServiceLabelLinkTest.php`، `PrServiceLabelColorsTest.php`، `PrServiceTargetImageTest.php`، `TelegramMessageFormatterTest.php`، `TelegramRateLimitTest.php`، `TranslatorAiPolicyTest.php`، `TranslatorDocumentationTest.php`، `TranslatorPullRequestLinkTest.php`، `TranslatorRedCircleTest.php`، `TranslatorWhiteCheckMarkTest.php`، `TranslatorBlockQuoteTest.php`.
 
 - `PrJobExecutorTest` با fake `TelegramSender` و temp store: preview counts، checkpoint بعد از خطای photo، نگه‌داشتن pending، thread/sent/next_action.
-- `PrServiceLabelColorsTest` با reflection `eventMessage` برای `#000000` و `#0e8a16` دو مربع/<mark> و بدون inline background را بررسی می‌کند.
+- `PrServiceLabelColorsTest` با reflection `eventMessage` برای `#000000`، `#0e8a16` و `#8b4513` دو مربع/<mark> و بدون inline background را بررسی می‌کند؛ `#8b4513` باید قهوهای باشد.
 - `TranslatorBlockQuoteTest` برای Markdown/HTML/تودرتو/فنس/تصویر درون نقل قول تست می‌شود.
 - workflow `php-tests` روی main فعال است و trigger را main دارد؛ نسخهٔ برنچ آن trigger شاخهٔ برنچ بود و به main کپی نشد. اجرای `623e1d5` سبز بود (`51593191000`).
 - بقیه تست‌های translator/format/rate limit/GitHub URL تست واحد رشته/فراخوانی‌اند؛ ظاهر واقعی Telegram یا API زنده را اثبات نمی‌کنند.
