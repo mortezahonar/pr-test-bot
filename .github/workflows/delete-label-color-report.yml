@@ -1,0 +1,34 @@
+name: delete label color report
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/label-delete.json
+
+permissions:
+  contents: read
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Read message id
+        id: del
+        run: echo "id=$(jq -r .message_id .github/label-delete.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout label branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs/pr-test-bot-skill
+
+      - name: Delete message
+        env:
+          PR_BOT_TOKEN: ${{ secrets.PR_BOT_TOKEN }}
+          PR_CHAT_ID: ${{ secrets.PR_CHAT_ID }}
+          MESSAGE_ID: ${{ steps.del.outputs.id }}
+        run: php scripts/delete_label_color_report.php
