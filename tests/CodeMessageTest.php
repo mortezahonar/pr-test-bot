@@ -15,29 +15,27 @@ $assert(preg_match('#```php\n(.*?)\n```#s', $text, $m) === 1, 'the fixture must 
 
 $code = $m[1];
 
+$expected = <<<'PHP'
+if ($items) {
+    $inputVars     = $app->getInput()->getArray();
+    $validBranches = [];
+
+    foreach ($items as $i => $item) {
+        // Exclude items whose parent is missing from the menu.
+        if ($item->level > 1 && !isset($validBranches[$item->parent_id])) {
+            unset($items[$i]);
+            continue;
+        }
+
+        $validBranches[$item->id] = true;
+
+        $item->parent = false;
+        $itemParams   = $item->getParams();
+PHP;
+
 $assert(
-    str_starts_with($code, "if (\$items) {\n"),
-    'the code block must start at the first column'
-);
-$assert(
-    str_contains($code, "    \$inputVars     = \$app->getInput()->getArray();\n"),
-    'the inputVars assignment must use aligned spacing'
-);
-$assert(
-    str_contains($code, "    \$validBranches = [];\n"),
-    'the validBranches array must be declared'
-);
-$assert(
-    str_contains($code, "        // Exclude items whose parent is missing from the menu.\n"),
-    'the exclusion comment must be present'
-);
-$assert(
-    str_contains($code, "        \$validBranches[\$item->id] = true;\n"),
-    'the branch must be marked valid'
-);
-$assert(
-    str_contains($code, "        \$itemParams   = \$item->getParams();\n"),
-    'the itemParams assignment must use aligned spacing'
+    $code === $expected,
+    'the fixture must contain the exact code from PR 49185 without any changes'
 );
 
-fwrite(STDOUT, "OK: code message fixture matches the PR 49185 code.\n");
+fwrite(STDOUT, "OK: code message fixture exactly matches PR 49185.\n");
