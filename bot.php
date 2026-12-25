@@ -54,10 +54,15 @@ $store = new Store($stateDir);
 
 $systemPrompt = (string) file_get_contents(__DIR__ . '/data/translate_system.txt');
 $glossary = '';
-
+$glossaryLoaded = false;
 if ((string) $config['glossary_path'] !== '' && is_file((string) $config['glossary_path'])) {
     $glossary = "دایره‌المعارف ترجمه جوملا (ترجمه‌های استاندارد — این‌ها را عیناً استفاده کن):\n\n"
         . (string) file_get_contents((string) $config['glossary_path']);
+    $glossaryLoaded = true;
+} elseif (is_file(__DIR__ . '/data/joomla-translation-glossary.md')) {
+    $glossary = "دایره‌المعارف ترجمه جوملا (ترجمه‌های استاندارد — این‌ها را عیناً استفاده کن):\n\n"
+        . (string) file_get_contents(__DIR__ . '/data/joomla-translation-glossary.md');
+    $glossaryLoaded = true;
 } elseif ((string) ($config['glossary_url'] ?? '') !== '') {
     $cachedGlossary = (string) $config['state_dir'] . '/glossary_cache.md';
     $response = null;
@@ -75,16 +80,19 @@ if ((string) $config['glossary_path'] !== '' && is_file((string) $config['glossa
             fwrite(STDERR, "Shared Joomla glossary fetch failed. Using cached version.\n");
             $glossary = "دایره‌المعارف ترجمه جوملا (ترجمه‌های استاندارد — این‌ها را عیناً استفاده کن):\n\n"
                 . (string) file_get_contents($cachedGlossary);
-        } else {
-            throw new RuntimeException('Shared Joomla glossary could not be fetched and no cached version available.');
+            $glossaryLoaded = true;
         }
     } else {
         $glossary = "دایره‌المعارف ترجمه جوملا (ترجمه‌های استاندارد — این‌ها را عیناً استفاده کن):\n\n"
             . $response['raw'];
+        $glossaryLoaded = true;
         @file_put_contents($cachedGlossary, $response['raw'], LOCK_EX);
     }
 }
 
+if ($glossary === '') {
+    throw new RuntimeException('Shared Joomla glossary could not be loaded from any source.');
+}
 $labels = json_decode((string) file_get_contents(__DIR__ . '/data/labels.json'), true) ?: [];
 $labelReference = json_decode((string) file_get_contents(__DIR__ . '/data/label_reference.json'), true) ?: [];
 $labelLinks = [];
