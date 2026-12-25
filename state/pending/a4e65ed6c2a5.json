@@ -1,0 +1,23 @@
+{
+    "pr": 49220,
+    "is_update": true,
+    "topic_name": "[#49220] - [6.2] [AI] بازیابی گوشه‌های گرد در ورودی جستجو.",
+    "thread_id": 5193,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۵ دی ۱۴۰۵ — ساعت ۰۰:۵۶"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/939cebf37c349aba74498aa32df932badaaaa325\">939cebf</a> تست کردم.\n‏―――――――――――――――――\n‏این کامنت با <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49220\">issues.joomla.org/tracker/joomla-cms/49220</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-25T21:26:50Z",
+    "warnings": [],
+    "notification_message_id": 5230,
+    "process_message_ids": [
+        5231,
+        5232
+    ]
+}
