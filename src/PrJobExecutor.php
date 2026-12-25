@@ -126,13 +126,14 @@ final class PrJobExecutor
                 }
             } else {
                 $topic = [
-                    'thread_id'       => $threadId,
-                    'topic'           => (string) ($job['topic_name'] ?? ''),
-                    'source_type'     => (string) ($job['source_type'] ?? 'pr'),
-                    'source_url'      => (string) ($job['source_url'] ?? ''),
-                    'last_comment_at' => (string) ($job['last_item_at'] ?? ''),
-                    'last_item_at'    => (string) ($job['last_item_at'] ?? ''),
-                    'created_at'      => gmdate('Y-m-d\TH:i:s\Z'),
+                    'thread_id'            => $threadId,
+                    'topic'                => (string) ($job['topic_name'] ?? ''),
+                    'source_type'          => (string) ($job['source_type'] ?? 'pr'),
+                    'source_url'           => (string) ($job['source_url'] ?? ''),
+                    'last_comment_at'      => (string) ($job['last_item_at'] ?? ''),
+                    'last_item_at'         => (string) ($job['last_item_at'] ?? ''),
+                    'last_github_seen_at'  => (string) ($job['last_item_at'] ?? ''),
+                    'created_at'           => gmdate('Y-m-d\TH:i:s\Z'),
                 ];
 
                 if ($topicIconEmoji !== null) {
