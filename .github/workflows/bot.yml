@@ -44,7 +44,7 @@ jobs:
           ref: main
 
       - name: Fetch shared Joomla glossary
-        run: bash scripts/fetch_shared_glossary.sh "$PR_GLOSSARY"
+        run: bash scripts/fetch_shared_glossary.sh "$PR_GLOSSARY" || echo "glossary fetch failed; continuing without glossary"
 
       - name: Fetch the pending update
         id: pending
