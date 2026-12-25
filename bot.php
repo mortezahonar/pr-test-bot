@@ -183,9 +183,13 @@ while (true) {
 
 function safeErrorSummary(Throwable $error): string
 {
-    return $error instanceof TelegramApiException
-        ? $error->getMessage()
-        : get_class($error);
+    if ($error instanceof TelegramApiException) {
+        return $error->getMessage();
+    }
+
+    $message = $error->getMessage();
+
+    return $message !== '' ? get_class($error) . ': ' . $message : get_class($error);
 }
 
 /**
