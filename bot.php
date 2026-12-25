@@ -59,16 +59,29 @@ if ((string) $config['glossary_path'] !== '' && is_file((string) $config['glossa
     $glossary = "دایره‌المعارف ترجمه جوملا (ترجمه‌های استاندارد — این‌ها را عیناً استفاده کن):\n\n"
         . (string) file_get_contents((string) $config['glossary_path']);
 } elseif ((string) ($config['glossary_url'] ?? '') !== '') {
-    try {
+    $cachedGlossary = (string) $config['state_dir'] . '/glossary_cache.md';
+    $response = null;
+    for ($attempt = 1; $attempt <= 3; $attempt++) {
         $response = Http::json('GET', (string) $config['glossary_url'], [], null, 30);
         if ($response['status'] === 200 && is_string($response['raw']) && trim($response['raw']) !== '') {
-            $glossary = "دایره‌المعارف ترجمه جوملا (ترجمه‌های استاندارد — این‌ها را عیناً استفاده کن):\n\n"
-                . $response['raw'];
-        } else {
-            fwrite(STDERR, "Shared Joomla glossary could not be fetched (status: {$response['status']}). Continuing without glossary.\n");
+            break;
         }
-    } catch (Throwable $e) {
-        fwrite(STDERR, "Shared Joomla glossary could not be fetched: " . $e->getMessage() . ". Continuing without glossary.\n");
+        if ($attempt < 3) {
+            sleep($attempt * 2);
+        }
+    }
+    if ($response['status'] !== 200 || !is_string($response['raw']) || trim($response['raw']) === '') {
+        if (is_file($cachedGlossary) && filesize($cachedGlossary) > 0) {
+            fwrite(STDERR, "Shared Joomla glossary fetch failed. Using cached version.\n");
+            $glossary = "دایره‌المعارف ترجمه جوملا (ترجمه‌های استاندارد — این‌ها را عیناً استفاده کن):\n\n"
+                . (string) file_get_contents($cachedGlossary);
+        } else {
+            throw new RuntimeException('Shared Joomla glossary could not be fetched and no cached version available.');
+        }
+    } else {
+        $glossary = "دایره‌المعارف ترجمه جوملا (ترجمه‌های استاندارد — این‌ها را عیناً استفاده کن):\n\n"
+            . $response['raw'];
+        @file_put_contents($cachedGlossary, $response['raw'], LOCK_EX);
     }
 }
 
