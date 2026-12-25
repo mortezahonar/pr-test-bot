@@ -52,9 +52,7 @@
 | `data/translate_system.txt` | prompt سیستم ترجمه |
 | `data/labels.json` | labelها، associationها، event templates، review states |
 | `data/label_reference.json` | فرهنگ‌نامهٔ پایدار Topic 3101 |
-| `data/code_message.txt` | متن پیام کد PSR-12 برای اصلاح/ارسال یک‌بارمصور |
-| `scripts/fix_code_message.php` | ویرایش/ارسال پیام ۵۰۴۲ با fixture، edit-first و reply fallback |
-| `tests/CodeMessageTest.php` | قالب‌بندی fixture پیام کد را بررسی می‌کند |
+| `data/joomla-translation-glossary.md` | گلوساری ترجمه جوملا (bundle شده در مخزن) |
 
 ---
 
@@ -361,7 +359,6 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 - `publish_label_reference.php`: `--update` پیام‌های موجود را با شناسهٔ URL ویرایش می‌کند (`topic_not_modified` نادیده)؛ `--summary` خلاصه؛ حالت عادی رکوردهای فاقد لینک را منتشر می‌کند.
 - `edit_label_reference.php`: ویرایش داده.
 - `update_topic_icons.php`: رکوردهای topic را می‌خواند؛ برای PR شماره را از key/URL می‌گیرد، PR را از GitHub می‌خواند و آیکون را با `TopicIcon` می‌سازد (merged ✅، RTC 🔬، غیر آن 🧪)؛ اگر با `topic_icon` state یکسان بود دست نمی‌زند، وگرنه با `editForumTopicIconByEmoji` ست و `topic_icon` را save می‌کند. برای غیر PR آیکون 🧪 است. `TOPIC_NOT_MODIFIED` = unchanged؛ خطاها در stderr و exit ۱.
-- `fix_code_message.php`: اسکریپت یک‌بارمصور پیام کد ۵۰۴۲ است؛ متن را از `data/code_message.txt` می‌گیرد، بلوک را به `<pre><code>` تبدیل و `Persian::rtl` را اعمال می‌کند، اول edit و بعد reply ارسال می‌کند. کد هیچ‌گاه تغییر داده نمی‌شود؛ دقیقاً همان چیزی که در PR/source است باید بیاید، بدون هیچ تغییری در منطق، کامنت‌ها، فاصله‌ها یا خطوط خالی. فقط قالب‌بندی PSR-12 مجاز است. PSR-12 استاندارد عمومی است؛ همهٔ کدهای این مخزن و هر کدی که در Telegram ارسال می‌شود باید مطابق PSR-12 قالب‌بندی شوند. این مخزن فرمت‌زن عمومی PHP ندارد و کد از یک گزارش جوملا می‌آید، اما مخزن جوملا دست نمی‌زنیم؛ همهٔ تغییرات در این ربات است.
 
 ---
 
@@ -396,7 +393,7 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 
 ## ۱۳) تست‌ها (PHP سفارشی، بدون PHPUnit)
 
-فایل‌ها: `GitHubTargetUrlTest.php`، `PrJobExecutorTest.php`، `PrServiceInitialLinksTest.php`، `PrServiceLabelLinkTest.php`، `PrServiceLabelColorsTest.php`، `PrServiceTargetImageTest.php`، `TopicIconTest.php`، `TelegramMessageFormatterTest.php`، `TelegramRateLimitTest.php`، `TranslatorAiPolicyTest.php`، `TranslatorDocumentationTest.php`، `TranslatorFencedCodeTest.php`، `TranslatorPullRequestLinkTest.php`، `TranslatorRedCircleTest.php`، `TranslatorWhiteCheckMarkTest.php`، `TranslatorBlockQuoteTest.php`، `CodeMessageTest.php`.
+فایل‌ها: `GitHubTargetUrlTest.php`، `PrJobExecutorTest.php`، `PrServiceInitialLinksTest.php`، `PrServiceLabelLinkTest.php`، `PrServiceLabelColorsTest.php`، `PrServiceTargetImageTest.php`، `TopicIconTest.php`، `TelegramMessageFormatterTest.php`، `TelegramRateLimitTest.php`، `TranslatorAiPolicyTest.php`، `TranslatorDocumentationTest.php`، `TranslatorFencedCodeTest.php`، `TranslatorPullRequestLinkTest.php`، `TranslatorRedCircleTest.php`، `TranslatorWhiteCheckMarkTest.php`، `TranslatorBlockQuoteTest.php`.
 
 - `PrJobExecutorTest` با fake `TelegramSender` و temp store: preview counts، checkpoint بعد از خطای photo، نگه‌داشتن pending، thread/sent/next_action و action `topic_icon` با emoji 🧪/🔬.
 - `TopicIconTest` اولویت merged ✅، RTC 🔬 و پیش‌فرض 🧪 را بررسی می‌کند.
