@@ -2,7 +2,7 @@
     "pr": 47667,
     "is_update": false,
     "topic_name": "[#47667] - [6.3] افزودن پلاگین نوع اسکیمای LocalBusiness",
-    "thread_id": null,
+    "thread_id": 5117,
     "actions": [
         {
             "kind": "topic",
@@ -290,5 +290,8 @@
         }
     ],
     "last_item_at": "2026-11-12T08:33:59Z",
-    "warnings": []
+    "warnings": [],
+    "next_action": 19,
+    "sent": 17,
+    "photos": 0
 }
