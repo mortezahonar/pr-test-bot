@@ -219,7 +219,7 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
   4. بعد از هر action: `thread_id`, `next_action=index+1`, `sent`, `photos` و savePending. اگر API خطا داد، job با progress قبلی می‌ماند و exception به caller می‌رسد (no retry در executor).
   5. اگر `state_saved` نبود:
      - update و `last_item_at` غیرخالی: `updateTypedTopic(topic_key, last_item_at)` یا `updateLastCommentAt(pr, last_item_at)`.
-     - جدید: ساخت topic با `thread_id`, `topic`, `source_type/url`, `last_comment_at/last_item_at`, `created_at`؛ اگر `topic_key` بود `saveTypedTopic` وگرنه `saveTopic` با `tracker`/`github` links.
+     - جدید: ساخت topic با `thread_id`, `topic`, `source_type/url`, `last_comment_at/last_item_at`, `last_github_seen_at` (به `last_item_at` تنظیم می‌شود)، `created_at`؛ اگر `topic_key` بود `saveTypedTopic` وگرنه `saveTopic` با `tracker`/`github` links.
   6. `state_saved=true`, `next_action=actionCount`, save.
   7. خروجی: `thread_id` و متن فارسی `انجام شد. پیام: X — عکس: Y`.
 - **مشکل شناخته‌شده:** اگر `actions` خالی باشد، حلقه اجرا نمی‌شود، اما به completion می‌رسد و متن 0/0 ارسال می‌شود؛ در حالت جدید یک topic رکورد با `thread_id=0` هم ساخته می‌شود. در آپدیت فقط timestamp topic به‌روز می‌شود. باید قبل از loop بررسی و job را no-op/حذف کند.
@@ -279,16 +279,6 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 - `date($iso)`: UTC → Iran (+3:30) با تبدیل جلالی الگوریتمی (تقویم جلالی با طول ماه ثابت ۳۱/۳۱/۳۱/۳۱/۳۱/۳۱/۳۰/۳۰/۳۰/۳۰/۳۰/۲۹ و سال غیابی)، خروجی `روز ماه سال — ساعت HH:MM` با اعداد فارسی؛ timestamp نامعتبر → خام.
 - `rtl`: هر خط؛ خط خالی، خطی که از RLM شروع شده، و خطی که اولین کاراکترش `[A-Za-z0-9/<]` است را عوض نمی‌کند؛ بقیه با RLM شروع می‌شوند. خطوط داخل فنس کد (```/~~~) یا بلوک HTML `<pre>` با LRM `U+200E` شروع می‌شوند (نه RLM) و خط خالی آن‌ها دست‌نخورده می‌ماند، پس کد درون متن RTL به‌صورت LTR isolated می‌ماند. خط HTML هم عوض نمی‌شود.
 - `separator()`: RLM + ۱۷ خط تیره.
-### Persian
-- ثابتها: RLM `U+200F`، ZWNJ، NBSP، SEPARATOR_DASH `U+2015`.
-- `date($iso)`: UTC → Iran (+3:30) با تبدیل جلالی الگوریتمی (تقویم جلالی با طول ماه ثابت ۳۱/۳۱/۳۱/۳۱/۳۱/۳۱/۳۰/۳۰/۳۰/۳۰/۳۰/۲۹ و سال غیابی)، خروجی `روز ماه سال — ساعت HH:MM` با اعداد فارسی؛ timestamp نامعتبر → خام.
-- `rtl`: هر خط؛ خط خالی، خطی که از RLM شروع شده، و خطی که اولین کاراکترش `[A-Za-z0-9/<]` است را عوض نمی‌کند؛ بقیه با RLM شروع می‌شوند. خطوط داخل فنس کد (```/~~~) یا بلوک HTML `<pre>` با LRM `U+200E` شروع می‌شوند (نه RLM) و خط خالی آن‌ها دست‌نخورده می‌ماند، پس کد درون متن RTL به‌صورت LTR isolated می‌ماند. خط HTML هم عوض نمی‌شود.
-- `separator()`: RLM + ۱۷ خط تیره.
-### Persian
-- ثابتها: RLM `U+200F`، ZWNJ، NBSP، SEPARATOR_DASH `U+2015`.
-- `date($iso)`: UTC → Iran (+3:30) با تبدیل جلالی الگوریتمی (تقویم جلالی با طول ماه ثابت ۳۱/۳۱/۳۱/۳۱/۳۱/۳۱/۳۰/۳۰/۳۰/۳۰/۳۰/۲۹ و سال غیابی)، خروجی `روز ماه سال — ساعت HH:MM` با اعداد فارسی؛ timestamp نامعتبر → خام.
-- `rtl`: هر خط؛ خط خالی، خطی که از RLM شروع شده، و خطی که اولین کاراکترش `[A-Za-z0-9/<]` است را عوض نمی‌کند؛ بقیه با RLM شروع می‌شوند. خطوط داخل فنس کد (```/~~~) یا بلوک HTML `<pre>` با LRM `U+200E` شروع می‌شوند (نه RLM) و خط خالی آن‌ها دست‌نخورده می‌ماند، پس کد درون متن RTL به‌صورت LTR isolated می‌ماند. خط HTML هم عوض نمی‌شود.
-- `separator()`: RLM + ۱۷ خط تیره.
 - `faDigits` / `latinDigits` (فارسی/عربی → لاتین).
 - کد PHP باید همیشه مطابق PSR-12 قالب‌بندی شود؛ این قاعده برای همهٔ کدهای مخزن، fixtureهای پیام و هر کدی که در Telegram ارسال می‌شود اعمال می‌شود. استاندارد عمومی است و فقط محدود به یک PR یا fixture نیست. فرمت‌زن عمومی PHP در این مخزن وجود ندارد؛ قالب‌بندی دستی و بررسی با `php -l` و تست‌های اختصاصی انجام می‌شود.
 - **کد هیچ‌گاه تغییر داده نمی‌شود**: هر کدی که از GitHub به Telegram منتقل می‌شود باید دقیقاً همان چیزی باشد که در PR/source است، بدون هیچ تغییری در منطق، کامنت‌ها، فاصله‌ها یا خطوط خالی. فقط قالب‌بندی PSR-12 (چندخطی کردن کد یک‌خطی) مجاز است، و آن هم باید دقیقاً مطابق استاندارد باشد. از این به بعد هم همین باید باشد و نباید عوض شود.
@@ -337,8 +327,8 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 - `githubEventTimestamp`: comment/pull/issue/discussion را از `updated_at`/`updatedAt`/`created_at`/`createdAt`.
 - `handleGitHubEvent($envelope)`: target؛ topic با `thread_id>=1` لازم؛ dedupe با `last_github_delivery`؛ `last_github_seen_at` با eventAt بزرگ‌تر؛ `notifyGitHubUpdate`؛ برای رویداد `pull_request` آیکون topic از payload (`merged`/labels) با `TopicIcon` و `syncTopicIcon` به‌روز می‌شود؛ `topic_icon` در state مقایسه/ذخیره می‌شود؛ ذخیره delivery.
 - `syncTopicIcon`: آیکون را فقط اگر با `topic_icon` state یکسان نبود ست می‌کند؛ `topic_not_modified` هم state را به‌روز می‌کند؛ خطا لاگ می‌شود و نوتیفیکاسیون متوقف نمی‌شود.
-- `pollGitHubTopics()`: برای هر topic، after = `last_github_seen_at` یا `last_comment_at/last_item_at`؛ کامنت‌ها (discussion: nodes، غیر: issueComments) با `updated_at`؛ اگر تازه بود notify و `last_github_seen_at` را به جدیدترین بزند و save. فقط کامنت، نه review/event/ویرایش review.
-- **اصلاح:** poll دیگر اعلان نمی‌فرستد. فقط `last_github_seen_at` را به‌روز می‌کند (safety net). اعلان‌ها فقط از GitHub webhooks (`handleGitHubEvent`) می‌آیند، و آن هم فقط اگر رویداد real باشد (stale events skip می‌شوند). این از اعلان‌های اشتباه جلوگیری می‌کند.
+- `pollGitHubTopics()`: برای هر topic، after = `last_github_seen_at` یا `last_comment_at/last_item_at`؛ کامنت‌ها (discussion: nodes، غیر: issueComments) با `updated_at`؛ اگر تازه بود notify و `last_github_seen_at` را به جدیدترین بزند و save. فقط کامنت، نه review/event/ویرایش review. برای topicهای جدید، `last_github_seen_at` از `updated_at` آخرین comment به‌عنوان baseline تنظیم می‌شود (نه `created_at`).
+- `handleGitHubEvent($envelope)`: target؛ topic با `thread_id>=1` لازم؛ dedupe با `last_github_delivery`؛ `last_github_seen_at` با eventAt بزرگ‌تر؛ `notifyGitHubUpdate` (فقط اگر رویداد stale نباشد)؛ برای رویداد `pull_request` آیکون topic از payload (`merged`/labels) با `TopicIcon` و `syncTopicIcon` به‌روز می‌شود؛ `topic_icon` در state مقایسه/ذخیره می‌شود؛ ذخیره delivery.
 - `notifyGitHubUpdate`: متن `🔔 <label> #n در GitHub به‌روزرسانی شد.` با دکمهٔ `🔄 آپدیت` (`ghupd:type:n`); اگر `notification_message_id` بود edit، در صورت `message_not_found` send و ذخیره؛ thread topic.
 - `updateKeyboard`: همان دکمهٔ واحد.
 - `clearGitHubNotification`: `notification_message_id` را از topic/typed topic حذف و save.
