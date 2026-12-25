@@ -1,0 +1,38 @@
+{
+    "pr": 49204,
+    "is_update": false,
+    "topic_name": "[#49204] - [6.2] خطای صفحه اصلی روتر",
+    "thread_id": null,
+    "actions": [
+        {
+            "kind": "topic",
+            "name": "[#49204] - [6.2] خطای صفحه اصلی روتر"
+        },
+        {
+            "kind": "topic_icon",
+            "emoji": "🧪"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۳:۲۹"
+        },
+        {
+            "kind": "message",
+            "text": "‏[6.2] خطای صفحه اصلی روتر\n\n<a href=\"https://issues.joomla.org/tracker/joomla-cms/49204\">https://issues.joomla.org/tracker/joomla-cms/49204</a>\n<a href=\"https://github.com/joomla/joomla-cms/pull/49204\">https://github.com/joomla/joomla-cms/pull/49204</a>\n\n\n\n‏درخواست ادغام (Pull Request) شماره # را حل میکند.\n\n‏―――――――――――――――――\n‏- [x] <a href=\"https://developer.joomla.org/generative-ai-policy.html\">سیاست هوش مصنوعی مولد</a> را مطالعه کردم و مشارکت من یا با کمک هوش مصنوعی ایجاد نشده است و یا با <a href=\"https://t.me/Joomla_PR_test/211\">این سیاست</a> و مجوز GNU/GPL نسخه ۲ یا بالاتر سازگار است.\n‏―――――――――――――――――\n\n‏### خلاصه تغییرات (Summary of Changes)\n\n‏هنگامی که درخواستی به صفحه اصلی حاوی یک Itemid نامعتبر باشد، جوملا در شناسایی کامپوننت جهت رندر ناکام مانده و یک خطای 404 با پیام \"Component not found\" برمی‌گرداند.\n\n‏این درخواست ادغام (Pull Request) منطق مسیریابی را تغییر می‌دهد تا هر زمان که Itemid ارائه‌شده قابل حل نباشد، جوملا به آیتم منوی (Menu Item) پیش‌فرض بازگردد.\n\n‏### دستورالعمل‌های تست\n\n1. از صفحه اصلی با یک Itemid نامعتبر بازدید کنید، برای مثال /?Itemid=1099.\n2. از یک صفحه SEF با یک Itemid نامعتبر بازدید کنید، برای مثال /typography/?Itemid=1099.\n3. از صفحه اصلی بدون Itemid بازدید کنید.\n4. از صفحه اصلی با یک Itemid معتبر بازدید کنید.\n5. درخواستی را که یک کامپوننت صریح را با استفاده از ?option=com_content مشخص می‌کند تست کنید.\n\n‏### نتیجه واقعی پیش از اعمال این درخواست ادغام (Pull Request)\n\n‏بازدید از صفحه اصلی با یک Itemid نامعتبر منجر به خطای 404 می‌شود:\n\n404 Component not found.\n\n‏### نتیجه مورد انتظار پس از اعمال این درخواست ادغام (Pull Request)\n‏یک Itemid نامعتبر در صفحه اصلی به آیتم منوی (Menu Item) پیش‌فرض بازمی‌گردد، که به جوملا اجازه می‌دهد کامپوننت صحیح را شناسایی کرده و رندر کند.\n\n<b>پیوند به مستندات</b>\n\n‏لطفاً انتخاب کنید:\n\n‏- [ ] پیوند مستندات برای guide.joomla.org:\n\n‏- [x] نیازی به تغییر مستندات برای guide.joomla.org نیست\n\n‏- [ ] پیوند Pull Request برای manual.joomla.org:\n\n‏- [x] نیازی به تغییر مستندات برای manual.joomla.org نیست"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟪 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3699\">PR-6.2-dev</a></mark> 🟪» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Stefan Wendhausen\n\n<a href=\"https://github.com/tecpromotion\">tecpromotion</a>\n\n‏۳۰ آذر ۱۴۰۵ — ساعت ۱۹:۵۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/1321324475d21209c974d9bf9ebecce0539adce5\">1321324</a> تست کردم.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49204\">issues.joomla.org/tracker/joomla-cms/49204</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-21T16:23:07Z",
+    "warnings": []
+}
