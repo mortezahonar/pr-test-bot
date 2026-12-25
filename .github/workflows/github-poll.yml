@@ -38,9 +38,6 @@ jobs:
         with:
           ref: main
 
-      - name: Fetch shared Joomla glossary
-        run: bash scripts/fetch_shared_glossary.sh "$PR_GLOSSARY"
-
       # One-off recovery for the stuck 49006 update (job 28f240b53724,
       # last checkpoint 32/33 after an unlogged RuntimeException). The worker
       # no longer serves this job (/pending/... returns 404), so execute the
