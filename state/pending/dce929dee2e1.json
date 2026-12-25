@@ -1,0 +1,23 @@
+{
+    "pr": 49220,
+    "is_update": true,
+    "topic_name": "[#49220] - [6.2] [AI] بازگردانی گوشه‌های گرد در فیلد جستجو (search input).",
+    "thread_id": 5193,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Morteza Honar\n\n<a href=\"https://github.com/mortezahonar\">mortezahonar</a>\n\n‏۴ دی ۱۴۰۵ — ساعت ۱۶:۰۵"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/939cebf37c349aba74498aa32df932badaaaa325\">939cebf</a> تست کردم.\n\n‏ممنون.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49220\">issues.joomla.org/tracker/joomla-cms/49220</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-25T12:35:38Z",
+    "warnings": [],
+    "notification_message_id": 5202,
+    "process_message_ids": [
+        5203,
+        5204
+    ]
+}
