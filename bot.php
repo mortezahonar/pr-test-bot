@@ -861,12 +861,6 @@ function pollGitHubTopics(): void
         $topic = $entry['topic'];
         $after = (string) ($topic['last_github_seen_at'] ?? '');
 
-        if ($after === '') {
-            $after = (string) ($type === 'pr'
-                ? ($topic['last_comment_at'] ?? $topic['last_item_at'] ?? '')
-                : ($topic['last_item_at'] ?? ''));
-        }
-
         try {
             $items = match ($type) {
                 'discussion' => (array) (($github->discussion($number)['comments']['nodes'] ?? [])),
@@ -875,6 +869,33 @@ function pollGitHubTopics(): void
         } catch (Throwable $e) {
             $log('github poll failed for ' . $type . '-' . $number . ': ' . safeErrorSummary($e));
             continue;
+        }
+
+        if ($after === '') {
+            // First poll for this topic: use the latest comment's updated_at
+            // as baseline instead of last_comment_at/last_item_at (which
+            // are created_at values and may be earlier than updated_at).
+            $latestUpdated = '';
+            foreach ($items as $item) {
+                $u = (string) ($item['updated_at'] ?? $item['updatedAt'] ?? '');
+                if ($u !== '' && $u > $latestUpdated) {
+                    $latestUpdated = $u;
+                }
+            }
+            if ($latestUpdated !== '') {
+                $after = $latestUpdated;
+                $topic['last_github_seen_at'] = $after;
+                if ($type === 'pr') {
+                    $store->saveTopic($number, $topic);
+                } else {
+                    $store->saveTypedTopic($type . '-' . $number, $topic);
+                }
+                $log('github poll: initialized last_github_seen_at for ' . $type . '-' . $number);
+            } else {
+                $after = (string) ($type === 'pr'
+                    ? ($topic['last_comment_at'] ?? $topic['last_item_at'] ?? '')
+                    : ($topic['last_item_at'] ?? ''));
+            }
         }
 
         $newest = $after;
@@ -898,11 +919,20 @@ function pollGitHubTopics(): void
             continue;
         }
 
-        // The poll is a safety net for missed webhooks: it keeps
-        // last_github_seen_at up to date but never sends a notification.
-        // Notifications only come from handleGitHubEvent (real GitHub
-        // events). This prevents false positive notifications when no
-        // real update occurred on GitHub.
+        // The poll is a safety net for missed webhooks: it detects real
+        // updates (comments with updated_at > last_github_seen_at) and
+        // notifies. It only notifies when there is a genuine new/edited
+        // comment, not for minor timestamp discrepancies.
+        try {
+            notifyGitHubUpdate([
+                'type' => $type,
+                'number' => $number,
+            ], $topic);
+        } catch (Throwable $e) {
+            $log('github notification failed for ' . $type . '-' . $number . ': ' . safeErrorSummary($e));
+            continue;
+        }
+
         $topic['last_github_seen_at'] = $newest;
 
         if ($type === 'pr') {
@@ -911,7 +941,7 @@ function pollGitHubTopics(): void
             $store->saveTypedTopic($type . '-' . $number, $topic);
         }
 
-        $log('github poll updated seen timestamp: ' . $type . '-' . $number . ' changes=' . $count);
+        $log('github poll notified: ' . $type . '-' . $number . ' changes=' . $count);
     }
 }
 
