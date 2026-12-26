@@ -1,0 +1,63 @@
+{
+    "pr": 49226,
+    "is_update": true,
+    "topic_name": "[#49226] - [6.2] پیوندها با زبان‌های محتوای دستی",
+    "thread_id": 4916,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Adarsh Dubey\n\n<a href=\"https://github.com/adarshdubey03\">adarshdubey03</a>\n\n‏۵ دی ۱۴۰۵ — ساعت ۱۵:۵۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏من پس از اعمال پچ، برچسب انجمن (association label) را برای آیتم منو دریافت نمی‌کنم. من این مورد را تست کردم و هیچ هشداری دریافت نکردم و برچسب انجمن را روی چهار مورد از آن‌ها (مقالات، دسته‌ها، تماس و ماژول) مشاهده کردم، اما برچسب انجمن را برای آیتم منو دریافت نکردم."
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/c24b7239-ee20-4712-9ab3-6e6e3bbcaba5",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "message",
+            "text": "‏چهار مورد دیگر، آن‌ها را متوجه شدم،\n\n‏مقالات -"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/25cc8607-29e1-4e7d-88bd-4493f7971d22",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "message",
+            "text": "‏دسته‌بندی‌ها -"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/b1cfeb82-0fce-49ce-8119-0bdbcd12fecd",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "message",
+            "text": "‏مخاطبین -"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/9c5e449f-9f08-47ef-aaa1-e44efac46551",
+            "caption": "‏تصویر"
+        },
+        {
+            "kind": "message",
+            "text": "‏ماژول -"
+        },
+        {
+            "kind": "photo",
+            "url": "https://github.com/user-attachments/assets/075f60c9-9346-43b8-9052-59a95f91d88b",
+            "caption": "‏تصویر"
+        }
+    ],
+    "last_item_at": "2026-12-26T12:22:52Z",
+    "warnings": [],
+    "notification_message_id": 5249,
+    "process_message_ids": [
+        5250
+    ]
+}
