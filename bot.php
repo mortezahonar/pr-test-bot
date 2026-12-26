@@ -998,7 +998,9 @@ function pollGitHubTopics(): void
                 if ($pull === null) {
                     $pull = $github->pull($number);
                 }
-                $iconChanged = syncTopicIcon($topic, TopicIcon::emoji($pull));
+                $computedEmoji = TopicIcon::emoji($pull);
+                $log('topic icon check for ' . $type . '-' . $number . ': current=' . ($topic['topic_icon'] ?? '?') . ' computed=' . $computedEmoji . ' labels=' . implode(',', array_map(fn($l) => $l['name'] ?? '?', is_array($pull['labels'] ?? null) ? $pull['labels'] : [])) . ' state=' . ($pull['state'] ?? '?') . ' merged=' . var_export($pull['merged'] ?? null, true));
+                $iconChanged = syncTopicIcon($topic, $computedEmoji);
             } catch (Throwable $e) {
                 $log('topic icon poll failed for ' . $type . '-' . $number . ': ' . safeErrorSummary($e));
             }
