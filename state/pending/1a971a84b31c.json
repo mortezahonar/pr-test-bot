@@ -1,0 +1,35 @@
+{
+    "pr": 49254,
+    "is_update": true,
+    "topic_name": "[#49254] - [6.2] جستجوی هوشمند (Smart Search): کوتاه‌سازی عنوان‌های طبقه‌بندی (Taxonomy) به اندازه ستون آن‌ها",
+    "thread_id": 5299,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Hitesh M\n\n<a href=\"https://github.com/hiteshm0\">hiteshm0</a>\n\n‏۵ دی ۱۴۰۵ — ساعت ۱۹:۳۱"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/bd2bdb40c69426af0a0d1e156c3012a7cf8ba722\">bd2bdb4</a> تست کردم.\n\n‏دستورالعمل‌های تست تأیید شد.\n‏―――――――――――――――――\n‏این نظر با استفاده از <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49254\">issues.joomla.org/tracker/joomla-cms/49254</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Quy Ton\n\n<a href=\"https://github.com/QuyTon\">QuyTon</a>\n\n‏۵ دی ۱۴۰۵ — ساعت ۲۰:۰۶"
+        },
+        {
+            "kind": "message",
+            "text": "RTC\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49254\">issues.joomla.org/tracker/joomla-cms/49254</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟩 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3704\">RTC</a></mark> 🟩» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        }
+    ],
+    "last_item_at": "2026-12-26T16:36:10Z",
+    "warnings": [],
+    "notification_message_id": 5345,
+    "process_message_ids": [
+        5357,
+        5358
+    ]
+}
