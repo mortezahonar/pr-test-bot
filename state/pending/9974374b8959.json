@@ -23,5 +23,9 @@
     "process_message_ids": [
         5352,
         5353
-    ]
+    ],
+    "next_action": 3,
+    "sent": 3,
+    "photos": 0,
+    "state_saved": true
 }
