@@ -333,6 +333,20 @@ final class Store
     private function writeJson(string $path, array $data): void
     {
         $json = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-        file_put_contents($path, $json . "\n", LOCK_EX);
+
+        if ($json === false) {
+            throw new RuntimeException('Failed to encode JSON for ' . $path);
+        }
+
+        $dir = dirname($path);
+        if (!is_dir($dir)) {
+            mkdir($dir, 0775, true);
+        }
+
+        // Atomic write: write to temp file, then rename.
+        // This prevents file corruption if the write is interrupted.
+        $tmpFile = $path . '.tmp.' . getmypid();
+        file_put_contents($tmpFile, $json . "\n", LOCK_EX);
+        rename($tmpFile, $path);
     }
 }
