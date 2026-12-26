@@ -8,7 +8,7 @@ final class TopicIcon
     public const MERGED = '✅';
     public const RTC = '🔬';
     public const LAB = '🧪';
-    public const CLOSED = '📁';
+    public const CLOSED = '🗂️';
 
     public static function emoji(array $pull): string
     {

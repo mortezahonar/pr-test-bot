@@ -34,11 +34,11 @@ $cases = [
     ],
     'closed (not merged) uses closed folder' => [
         ['merged' => false, 'state' => 'closed', 'labels' => [['name' => 'bug']]],
-        '📁',
+        '🗂️',
     ],
     'closed wins over RTC' => [
         ['merged' => false, 'state' => 'closed', 'labels' => [['name' => 'RTC']]],
-        '📁',
+        '🗂️',
     ],
     'merged wins over closed' => [
         ['merged' => true, 'state' => 'closed', 'labels' => [['name' => 'RTC']]],
