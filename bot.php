@@ -769,32 +769,35 @@ function updateKeyboard(string $type, int $number): array
     ]]]];
 }
 
-function syncTopicIcon(array &$topic, string $emoji): void
+function syncTopicIcon(array &$topic, string $emoji): bool
 {
     global $telegram, $chatId, $log;
 
     $threadId = (int) ($topic['thread_id'] ?? 0);
 
     if ($threadId < 1) {
-        return;
+        return false;
     }
 
     if (($topic['topic_icon'] ?? '') === $emoji) {
-        return;
+        return false;
     }
 
     try {
         $telegram->editForumTopicIconByEmoji($chatId, $threadId, $emoji);
         $topic['topic_icon'] = $emoji;
+        return true;
     } catch (TelegramApiException $e) {
         if ($e->reason === 'topic_not_modified') {
             $topic['topic_icon'] = $emoji;
-            return;
+            return true;
         }
 
         $log('topic icon update failed for thread ' . $threadId . ': ' . $e->reason);
+        return false;
     } catch (Throwable) {
         $log('topic icon update failed for thread ' . $threadId . ': runtime');
+        return false;
     }
 }
 
@@ -949,16 +952,31 @@ function pollGitHubTopics(): void
         }
 
         // Sync topic icon based on PR state (merged/closed/RTC label).
+        $iconChanged = false;
         if ($type === 'pr') {
             try {
                 $pull = $github->pull($number);
-                syncTopicIcon($topic, TopicIcon::emoji($pull));
+                $iconChanged = syncTopicIcon($topic, TopicIcon::emoji($pull));
             } catch (Throwable $e) {
                 $log('topic icon poll failed for ' . $type . '-' . $number . ': ' . safeErrorSummary($e));
             }
         }
 
         if ($count === 0 || $newest === $after) {
+            // If icon changed, send a notification so the user understands
+            // why the icon changed.
+            if ($iconChanged) {
+                try {
+                    notifyGitHubUpdate([
+                        'type' => $type,
+                        'number' => $number,
+                    ], $topic);
+                } catch (Throwable $e) {
+                    $log('github notification failed for ' . $type . '-' . $number . ': ' . safeErrorSummary($e));
+                }
+                $topic['last_github_seen_at'] = $newest;
+            }
+
             if ($type === 'pr') {
                 $store->saveTopic($number, $topic);
             } else {
