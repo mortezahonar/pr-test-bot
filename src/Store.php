@@ -19,11 +19,63 @@ final class Store
                 mkdir($path, 0775, true);
             }
         }
+
+        $this->migrateTopicFiles();
+    }
+
+    /**
+     * Migrate flat topic files into subdirectories by first 3 chars.
+     * This prevents GitHub from truncating directory listings.
+     */
+    private function migrateTopicFiles(): void
+    {
+        foreach (glob($this->topicsDir . '/*.json') ?: [] as $path) {
+            $base = basename($path, '.json');
+
+            // Determine subdirectory
+            $subdir = substr($base, 0, 3);
+            if ($subdir === '' || $subdir === false) {
+                continue;
+            }
+
+            $targetDir = $this->topicsDir . '/' . $subdir;
+            if (!is_dir($targetDir)) {
+                mkdir($targetDir, 0775, true);
+            }
+
+            $target = $targetDir . '/' . basename($path);
+            if (!is_file($target)) {
+                rename($path, $target);
+            }
+        }
+
+        // Also migrate .bak files
+        foreach (glob($this->topicsDir . '/*.bak.*') ?: [] as $path) {
+            $base = basename($path);
+            // Extract the json filename part (before .bak.)
+            if (preg_match('/^(.+?)\.bak\./', $base, $m)) {
+                $jsonBase = $m[1];
+                $subdir = substr($jsonBase, 0, 3);
+                if ($subdir === '' || $subdir === false) {
+                    continue;
+                }
+                $targetDir = $this->topicsDir . '/' . $subdir;
+                if (!is_dir($targetDir)) {
+                    mkdir($targetDir, 0775, true);
+                }
+                $target = $targetDir . '/' . basename($path);
+                if (!is_file($target)) {
+                    rename($path, $target);
+                }
+            }
+        }
     }
 
     public function topicPath(int $pr): string
     {
-        return $this->topicsDir . '/' . $pr . '.json';
+        $base = (string) $pr;
+        $subdir = substr($base, 0, 3);
+        return $this->topicsDir . '/' . $subdir . '/' . $base . '.json';
     }
 
     public function typedTopicPath(string $key): string
@@ -32,7 +84,8 @@ final class Store
             throw new InvalidArgumentException('Invalid topic key.');
         }
 
-        return $this->topicsDir . '/' . $key . '.json';
+        $subdir = substr($key, 0, 3);
+        return $this->topicsDir . '/' . $subdir . '/' . $key . '.json';
     }
 
     public function topicExists(int $pr): bool
@@ -67,9 +120,9 @@ final class Store
     public function saveTopic(int $pr, array $topic): void
     {
         $path = $this->topicPath($pr);
-
-        if (is_file($path)) {
-            copy($path, $path . '.bak.' . date('Ymd-His'));
+        $dir = dirname($path);
+        if (!is_dir($dir)) {
+            mkdir($dir, 0775, true);
         }
 
         $this->writeJson($path, [(string) $pr => $topic]);
@@ -78,6 +131,10 @@ final class Store
     public function saveTypedTopic(string $key, array $topic): void
     {
         $path = $this->typedTopicPath($key);
+        $dir = dirname($path);
+        if (!is_dir($dir)) {
+            mkdir($dir, 0775, true);
+        }
         $this->writeJson($path, [$key => $topic]);
     }
 
@@ -116,7 +173,7 @@ final class Store
     {
         $topics = [];
 
-        foreach (glob($this->topicsDir . '/*.json') ?: [] as $path) {
+        foreach (glob($this->topicsDir . '/*/*.json') ?: [] as $path) {
             $base = basename($path, '.json');
 
             if (preg_match('/^[0-9]+$/', $base) === 1) {

@@ -33,7 +33,7 @@ $unchanged = 0;
 $skipped = 0;
 $failed = [];
 
-$files = glob($topicDir . '/*.json') ?: [];
+$files = glob($topicDir . '/*/*.json') ?: [];
 sort($files, SORT_STRING);
 
 foreach ($files as $file) {
