@@ -1,0 +1,23 @@
+{
+    "pr": 49226,
+    "is_update": true,
+    "topic_name": "[#49226] - [6.2] پیوندهای چندزبانه (Multilingual Associations) با زبان‌های محتوای دستی",
+    "thread_id": 4916,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Mohsen sadjadii\n\n<a href=\"https://github.com/sadjadii-sadjadii\">sadjadii-sadjadii</a>\n\n‏۵ دی ۱۴۰۵ — ساعت ۱۸:۲۹"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/379642b87923587576590b9a97bc9f9955cc4761\">379642b</a> تست کردم.\n\n‏من این آیتم ✅ را با موفقیت در Joomla 6.3-dev (محیط محلی Laragon، PHP 8.3.30) تست کردم.\n\n‏**پیش از این PR:**\n‏- یک زبان محتوا (Content Language) دستی (`Armenian`، `hy-AM`، منتشرشده) بدون نصب بسته زبانی آن ایجاد کردم، در حالی که `System - Language Filter` فعال بود.\n‏- یک مقاله انگلیسی (`en-GB`) را با یک مقاله ارمنی (`hy-AM`) مرتبط کردم.\n‏- در فهرست مقالات، جوملا هشدار `Some associated items are assigned to the hy-AM Content Language but that Content Language is trashed or deleted.` را نمایش داد و نشان (badge) ارتباط `hy-AM` روی مقاله انگلیسی وجود نداشت.\n\n‏**پس از این PR:**\n‏- دستور `php -l` را روی هر ۶ فایل تغییریافته بررسی کردم (بدون خطای نحوی).\n‏- در مقالات، دسته‌بندی‌ها، مخاطبین، آیتم‌های منو و ماژول‌ها بررسی کردم: هشدار برطرف شده است و هر دو نشان ارتباط `hy-AM` و `en-GB` به‌درستی نمایش داده می‌شوند.\n‏―――――――――――――――――\n‏این کامنت با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49226\">issues.joomla.org/tracker/joomla-cms/49226</a> ایجاد شد."
+        }
+    ],
+    "last_item_at": "2026-12-26T14:59:27Z",
+    "warnings": [],
+    "notification_message_id": 5322,
+    "process_message_ids": [
+        5323,
+        5325
+    ]
+}
