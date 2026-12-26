@@ -1,0 +1,82 @@
+{
+    "pr": 49250,
+    "is_update": false,
+    "topic_name": "[#49250] - [6.2] ویرایشگر گردش کار (Workflow Editor) را به فهرست راهنما اضافه کنید",
+    "thread_id": null,
+    "actions": [
+        {
+            "kind": "topic",
+            "name": "[#49250] - [6.2] ویرایشگر گردش کار (Workflow Editor) را به فهرست راهنما اضافه کنید"
+        },
+        {
+            "kind": "topic_icon",
+            "emoji": "🧪"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Herman Peeren\n\n<a href=\"https://github.com/HermanPeeren\">HermanPeeren</a>\n\n‏۵ دی ۱۴۰۵ — ساعت ۱۴:۳۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏[6.2] ویرایشگر گردش کار (Workflow Editor) را به فهرست راهنما اضافه کنید\n\n<a href=\"https://issues.joomla.org/tracker/joomla-cms/49250\">https://issues.joomla.org/tracker/joomla-cms/49250</a>\n<a href=\"https://github.com/joomla/joomla-cms/pull/49250\">https://github.com/joomla/joomla-cms/pull/49250</a>\n\n\n\n‏- [x] <a href=\"https://developer.joomla.org/generative-ai-policy.html\">سیاست هوش مصنوعی مولد</a> را مطالعه کردم و مشارکت من یا با کمک هوش مصنوعی ایجاد نشده است و یا با <a href=\"https://t.me/Joomla_PR_test/211\">این سیاست</a> و مجوز GNU/GPL نسخه ۲ یا بالاتر سازگار است.\n\n‏### خلاصه تغییرات (Summary of Changes)\n\n‏صفحه راهنمای ویرایشگر گردش کار (Workflow Editor) را به فهرست راهنما اضافه می‌کند.\n\n‏### دستورالعمل تست (Testing Instructions)\n\n‏در بخش مدیریت به مسیر **Help > Joomla! Help** بروید و **Workflows** را در فهرست باز کنید.\n\n‏### نتیجه واقعی پیش از اعمال این درخواست ادغام (Pull Request)\n\n‏ویرایشگر گردش کار (Workflow Editor) در لیست وجود ندارد.\n\n‏### نتیجه مورد انتظار پس از اعمال این درخواست ادغام (Pull Request)\n\n‏**ویرایشگر گردش کار (Workflow Editor)** در لیست وجود دارد و صفحه راهنمای آن باز می‌شود.\n\n‏### لینک به مستندات\n‏لطفاً انتخاب کنید:\n‏- [x] لینک مستندات برای راهنمای جوملا (guide.joomla.org): <a href=\"https://guide.joomla.org/help-pages-references/workflows/workflow-editor\">https://guide.joomla.org/help-pages-references/workflows/workflow-editor</a>\n‏- [ ] نیازی به تغییرات مستندات برای راهنمای جوملا (guide.joomla.org) نیست\n\n‏- [ ] لینک درخواست ادغام (Pull Request) برای مستندات جوملا (manual.joomla.org): &lt;link&gt;\n‏- [x] نیازی به تغییرات مستندات برای مستندات جوملا (manual.joomla.org) نیست"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟩 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3701\">Language Change</a></mark> 🟩» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟩 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3702\">PR-6.3-dev</a></mark> 🟩» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏عنوان از «[6.3] Add the Workflow Editor to the help index» به «[6.2] Add the Workflow Editor to the help index» تغییر کرد"
+        },
+        {
+            "kind": "message",
+            "text": "‏درخواست بازبینی"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟪 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3699\">PR-6.2-dev</a></mark> 🟪» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟪 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3699\">PR-6.2-dev</a></mark> 🟪» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> اضافه شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۵ دی ۱۴۰۵ — ساعت ۱۴:۴۵"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این آیتم ✅ را با موفقیت در <a href=\"https://github.com/joomla/joomla-cms/commit/7ab5c3c2a46832e5eb6fae34c9ac35dcb0f7c33c\">7ab5c3c</a> تست کردم.\n‏―――――――――――――――――\n‏این دیدگاه با استفاده از <a href=\"https://github.com/joomla/jissues\">J!Tracker Application</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49250\">issues.joomla.org/tracker/joomla-cms/49250</a> ایجاد شده است."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۵ دی ۱۴۰۵ — ساعت ۱۴:۵۰"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این مورد را به‌عنوان یک تست موفق علامت‌گذاری کرده‌ام، زیرا در داخل جوملا درست است. اما در مورد خودِ محتوای راهنما تردید دارم - به‌ویژه اصطلاح «ویرایشگر نمودار گردش کار (Workflow Graph Editor)».\n\n‏همچنین تفاوتی بین «graph» و «graphical» وجود دارد. «Graph» نمایشی از گره‌ها و روابط متصل به هم است؛ «graphical» چیزی را توصیف می‌کند که به‌صورت بصری ارائه شده است. بنابراین «graphical» انگلیسی دقیق‌تری خواهد بود، اما فکر نمی‌کنم به هیچ‌کدام از این دو کلمه نیاز داشته باشیم.\n\n<blockquote>ویرایشگر گردش کار (Workflow Editor) نمایی کلی از مراحل و انتقال‌ها در یک گردش کار را ارائه می‌دهد.</blockquote>"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Herman Peeren\n\n<a href=\"https://github.com/HermanPeeren\">HermanPeeren</a>\n\n‏۵ دی ۱۴۰۵ — ساعت ۱۵:۲۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏ممنون بابت نکته‌ای که در مورد خودِ محتوا مطرح کردید. من همین الان دارم روی آن صفحه کار می‌کنم، چون قبلاً فقط در ویکی (docs.joomla.org) بود و هنوز در راهنمای کاربر (guide.joomla.org) قرار نداشت. ما در حال انتقال از ویکی به راهنمای کاربر هستیم تا به‌زودی صفحات راهنما را از آنجا ارائه دهیم؛ دارم آخرین موارد را برای آن آماده می‌کنم. در آنجا ویرایش صفحه بسیار ساده است.\n\n‏در مورد «graph» و «graphical»: من زبان مادری‌ام انگلیسی نیست، اما همان‌طور که می‌بینم، هر دو توصیف شما برای این ویرایشگر گردش‌کار (workflow editor) صدق می‌کند: این یک نمایش بصری از گره‌های متصل (مراحل) و روابط (انتقال‌ها) است. پیشنهاد شما را درک می‌کنم که نیازی به هیچ‌کدام از این دو کلمه نداریم و می‌توانیم فقط آن را «ویرایشگر گردش‌کار (workflow editor)» بنامیم و هر دو کلمه «graph» و «graphical» را حذف کنیم، چرا که هیچ‌چیز را شفاف‌تر نمی‌کنند، حداقل نه برای کاربرانی که این مستندات برای آن‌ها هدف‌گذاری شده است. متن را اصلاح خواهم کرد. متن اصلی از PR دیلیپ (Dileep) برای آن ویرایشگر گردش‌کار کپی شده بود."
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۵ دی ۱۴۰۵ — ساعت ۱۵:۴۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏این یک نمودار است\n\n‏این یک ویرایشگر گرافیکی است"
+        }
+    ],
+    "last_item_at": "2026-12-26T12:12:31Z",
+    "warnings": []
+}
