@@ -10,6 +10,7 @@
         "created_at": "2026-12-25T12:33:27Z",
         "topic_icon": "🔬",
         "tracker": "https://issues.joomla.org/tracker/joomla-cms/49220",
-        "github": "https://github.com/joomla/joomla-cms/pull/49220"
+        "github": "https://github.com/joomla/joomla-cms/pull/49220",
+        "github_state": "open"
     }
 }
