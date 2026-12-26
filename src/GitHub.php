@@ -105,6 +105,7 @@ query ($number: Int!) {
       title
       body
       createdAt
+      closed
       author { login }
       comments(first: 100) {
         nodes {

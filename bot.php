@@ -897,11 +897,51 @@ function pollGitHubTopics(): void
         $topic = $entry['topic'];
         $after = (string) ($topic['last_github_seen_at'] ?? '');
 
+        // Fetch the current state of the PR/issue/discussion.
+        $currentState = '';
+        $pull = null;
+        $discussion = null;
         try {
-            $items = match ($type) {
-                'discussion' => (array) (($github->discussion($number)['comments']['nodes'] ?? [])),
-                default => $github->issueComments($number),
-            };
+            if ($type === 'pr') {
+                $pull = $github->pull($number);
+                if (($pull['merged'] ?? false) === true) {
+                    $currentState = 'merged';
+                } elseif (($pull['state'] ?? '') === 'closed') {
+                    $currentState = 'closed';
+                } else {
+                    $currentState = 'open';
+                }
+            } elseif ($type === 'issue') {
+                $issue = $github->issue($number);
+                $currentState = (string) ($issue['state'] ?? '');
+            } elseif ($type === 'discussion') {
+                $discussion = $github->discussion($number);
+                $currentState = ($discussion['closed'] ?? false) ? 'closed' : 'open';
+            }
+        } catch (Throwable $e) {
+            $log('github poll state fetch failed for ' . $type . '-' . $number . ': ' . safeErrorSummary($e));
+        }
+
+        // Check if state changed.
+        $stateChanged = false;
+        $oldState = (string) ($topic['github_state'] ?? '');
+        if ($currentState !== '' && $oldState !== '' && $currentState !== $oldState) {
+            $stateChanged = true;
+        }
+        if ($currentState !== '' && $oldState === '') {
+            // First time: just store the state, don't notify.
+            $topic['github_state'] = $currentState;
+        }
+
+        try {
+            if ($type === 'discussion' && $discussion !== null) {
+                $items = (array) ($discussion['comments']['nodes'] ?? []);
+            } elseif ($type === 'discussion') {
+                $disc = $github->discussion($number);
+                $items = (array) ($disc['comments']['nodes'] ?? []);
+            } else {
+                $items = $github->issueComments($number);
+            }
         } catch (Throwable $e) {
             $log('github poll failed for ' . $type . '-' . $number . ': ' . safeErrorSummary($e));
             continue;
@@ -955,17 +995,25 @@ function pollGitHubTopics(): void
         $iconChanged = false;
         if ($type === 'pr') {
             try {
-                $pull = $github->pull($number);
+                if ($pull === null) {
+                    $pull = $github->pull($number);
+                }
                 $iconChanged = syncTopicIcon($topic, TopicIcon::emoji($pull));
             } catch (Throwable $e) {
                 $log('topic icon poll failed for ' . $type . '-' . $number . ': ' . safeErrorSummary($e));
             }
         }
 
+        // Update github_state if changed.
+        if ($currentState !== '' && $oldState !== '' && $currentState !== $oldState) {
+            $topic['github_state'] = $currentState;
+        } elseif ($currentState !== '' && $oldState === '') {
+            $topic['github_state'] = $currentState;
+        }
+
         if ($count === 0 || $newest === $after) {
-            // If icon changed, send a notification so the user understands
-            // why the icon changed.
-            if ($iconChanged) {
+            // If icon changed or state changed, send a notification.
+            if ($iconChanged || $stateChanged) {
                 try {
                     notifyGitHubUpdate([
                         'type' => $type,
@@ -974,7 +1022,9 @@ function pollGitHubTopics(): void
                 } catch (Throwable $e) {
                     $log('github notification failed for ' . $type . '-' . $number . ': ' . safeErrorSummary($e));
                 }
-                $topic['last_github_seen_at'] = $newest;
+                if ($iconChanged) {
+                    $topic['last_github_seen_at'] = $newest;
+                }
             }
 
             if ($type === 'pr') {
