@@ -1,0 +1,15 @@
+{
+    "49094": {
+        "thread_id": 5213,
+        "topic": "[#49094] - [6.2] جستجوی هوشمند (Smart Search): اصلاح گره‌های طبقه‌بندی (taxonomy nodes) فیلترهای جستجو",
+        "source_type": "pr",
+        "source_url": "",
+        "last_comment_at": "2026-12-26T14:46:55Z",
+        "last_item_at": "2026-12-16T13:02:08Z",
+        "last_github_seen_at": "2026-12-26T14:44:00Z",
+        "created_at": "2026-12-25T15:45:44Z",
+        "topic_icon": "🧪",
+        "tracker": "https://issues.joomla.org/tracker/joomla-cms/49094",
+        "github": "https://github.com/joomla/joomla-cms/pull/49094"
+    }
+}
