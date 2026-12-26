@@ -1,0 +1,16 @@
+{
+    "48887": {
+        "thread_id": 4566,
+        "topic": "[#48887] - [6.2] Com_config: اصلاح نمایش و بازچینی گروه‌های تو در توی فیلترهای متنی",
+        "source_type": "pr",
+        "source_url": "",
+        "last_comment_at": "2026-12-21T11:09:43Z",
+        "last_item_at": "2026-12-21T11:09:43Z",
+        "created_at": "2026-12-21T23:53:14Z",
+        "tracker": "https://issues.joomla.org/tracker/joomla-cms/48887",
+        "github": "https://github.com/joomla/joomla-cms/pull/48887",
+        "last_github_seen_at": "2026-12-21T11:09:43Z",
+        "topic_icon": "🧪",
+        "github_state": "open"
+    }
+}
