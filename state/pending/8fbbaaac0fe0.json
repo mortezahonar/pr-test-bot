@@ -1,0 +1,23 @@
+{
+    "pr": 49204,
+    "is_update": true,
+    "topic_name": "[#49204] - [6.2] خطای صفحه اصلی روتر",
+    "thread_id": 5099,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏عضو: Hannes Papenberg\n\n<a href=\"https://github.com/Hackwar\">Hackwar</a>\n\n‏۵ دی ۱۴۰۵ — ساعت ۰۳:۲۲"
+        },
+        {
+            "kind": "message",
+            "text": "‏من واقعاً از این تغییر راضی نیستم. اگر یک URL وجود نداشته باشد، باید خطای 404 بدهد و نه اینکه بی‌سروصدا به چیز دیگری برگردد. این همان باگی است که ما در <a href=\"https://github.com/joomla/joomla-cms/blob/6.2-dev/libraries/src/Component/Router/Rules/MenuRules.php#L174\">https://github.com/joomla/joomla-cms/blob/6.2-dev/libraries/src/Component/Router/Rules/MenuRules.php#L174</a> برای نسخه 7.0 سعی در رفع آن داریم، فقط در شکلی دیگر. یک URL اشتباه باید به‌درستی خطای 404 بدهد یا به URL صحیح هدایت شود، اما نباید بی‌سروصدا از یک پیکربندی متفاوت استفاده کند، به این امید که همه‌چیز به این شکل درست است..."
+        }
+    ],
+    "last_item_at": "2026-12-25T23:52:02Z",
+    "warnings": [],
+    "notification_message_id": 5236,
+    "process_message_ids": [
+        5237,
+        5238
+    ]
+}
