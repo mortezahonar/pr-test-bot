@@ -832,7 +832,11 @@ function handleGitHubEvent(array $envelope): void
         $topic['last_github_seen_at'] = $eventAt;
     }
 
-    notifyGitHubUpdate($target, $topic);
+    try {
+        notifyGitHubUpdate($target, $topic);
+    } catch (Throwable $e) {
+        $log('github notification failed for ' . $target['type'] . '-' . $target['number'] . ': ' . safeErrorSummary($e));
+    }
 
     if (($envelope['event'] ?? '') === 'pull_request') {
         $pull = $envelope['github_event']['pull_request'] ?? null;
@@ -944,7 +948,22 @@ function pollGitHubTopics(): void
             }
         }
 
+        // Sync topic icon based on PR state (merged/closed/RTC label).
+        if ($type === 'pr') {
+            try {
+                $pull = $github->pull($number);
+                syncTopicIcon($topic, TopicIcon::emoji($pull));
+            } catch (Throwable $e) {
+                $log('topic icon poll failed for ' . $type . '-' . $number . ': ' . safeErrorSummary($e));
+            }
+        }
+
         if ($count === 0 || $newest === $after) {
+            if ($type === 'pr') {
+                $store->saveTopic($number, $topic);
+            } else {
+                $store->saveTypedTopic($type . '-' . $number, $topic);
+            }
             continue;
         }
 
