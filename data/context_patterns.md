@@ -2,7 +2,6 @@
 
 ## Recent Code Changes
 
-a57629e add automatic context extraction to poll workflow
 
 ## Key Decisions (from skill.md)
 
