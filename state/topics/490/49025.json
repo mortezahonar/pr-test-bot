@@ -9,8 +9,9 @@
         "created_at": "2026-12-24T10:18:28Z",
         "tracker": "https://issues.joomla.org/tracker/joomla-cms/49025",
         "github": "https://github.com/joomla/joomla-cms/pull/49025",
-        "last_github_seen_at": "2026-12-27T13:07:33Z",
+        "last_github_seen_at": "2026-12-27T13:33:41Z",
         "topic_icon": "✅",
-        "github_state": "merged"
+        "github_state": "merged",
+        "notification_message_id": 5448
     }
 }
