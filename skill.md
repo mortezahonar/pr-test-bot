@@ -42,7 +42,7 @@
 | `scripts/edit_label_reference.php` | ویرایش دادهٔ label |
 | `scripts/edit_label_message.php` | ویرایش یک پیام label موجود و افزودن یک لینک به انتها |
 | `scripts/edit_existing_label_message.php` | ویرایش یک پیام label موجود با رنگ/مربع و رنگ فعلی از GitHub |
-| `src/TopicIcon.php` | انتخاب آیکون topic بر اساس merged/RTC |
+| `src/TopicIcon.php` | انتخاب آیکون topic بر اساس merged/closed/RTC (۴ آیکون: 🧪/🔬/✅/🗂️) |
 | `scripts/update_topic_icons.php` | همگام‌سازی آیکون topicها با وضعیت PR (RTC/merged) |
 | `.github/workflows/edit-label-message.yml` | اجرای دستی ویرایش یک پیام label با افزودن لینک |
 | `.github/workflows/edit-existing-label-message.yml` | ویرایش پیام label با رنگ/مربع و رنگ فعلی از GitHub |
@@ -297,7 +297,9 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 
 ### `TopicIcon`
 
-- `TopicIcon::emoji(array $pull): string` اول `merged` را ✅ می‌گیرد؛ بعد برچسب `RTC` را 🔬 و در غیر این صورت 🧪 را برمی‌گرداند. merged بر RTC اولویت دارد.
+- `TopicIcon::emoji(array $pull): string` اول `merged` را ✅ می‌گیرد؛ بعد `state === 'closed'` را 🗂️؛ بعد برچسب `RTC` را 🔬 و در غیر این صورت 🧪 را برمی‌گرداند. اولویت: merged ✅ > closed 🗂️ > RTC 🔬 > default 🧪. کلاً ۴ آیکون.
+- `syncTopicIcon` آیکون را فقط اگر با `topic_icon` state یکسان نبود ست می‌کند؛ `topic_not_modified` هم state را به‌روز می‌کند؛ خطا لاگ می‌شود.
+- Poll هر ۵ دقیقه آیکون topic را بر اساس وضعیت PR همگام‌سازی می‌کند. اگر آیکون تغییر کرد، notification هم فرستاده می‌شود.
 - همهٔ sendهای متنی/فوتو/topic/answer از `TelegramRateLimit` رد می‌شوند؛ `editForumTopic` بدون rate limit (دقیقاً طبق کد).
 
 ### `TelegramRateLimit`
@@ -358,7 +360,7 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 - `fetch_shared_glossary.sh`: دریافت URL مشترک به مسیر داده‌شده.
 - `publish_label_reference.php`: `--update` پیام‌های موجود را با شناسهٔ URL ویرایش می‌کند (`topic_not_modified` نادیده)؛ `--summary` خلاصه؛ حالت عادی رکوردهای فاقد لینک را منتشر می‌کند.
 - `edit_label_reference.php`: ویرایش داده.
-- `update_topic_icons.php`: رکوردهای topic را می‌خواند؛ برای PR شماره را از key/URL می‌گیرد، PR را از GitHub می‌خواند و آیکون را با `TopicIcon` می‌سازد (merged ✅، RTC 🔬، غیر آن 🧪)؛ اگر با `topic_icon` state یکسان بود دست نمی‌زند، وگرنه با `editForumTopicIconByEmoji` ست و `topic_icon` را save می‌کند. برای غیر PR آیکون 🧪 است. `TOPIC_NOT_MODIFIED` = unchanged؛ خطاها در stderr و exit ۱.
+- `update_topic_icons.php`: رکوردهای topic را می‌خواند؛ برای PR شماره را از key/URL می‌گیرد، PR را از GitHub می‌خواند و آیکون را با `TopicIcon` می‌سازد (merged ✅، closed 🗂️، RTC 🔬، غیر آن 🧪)؛ اگر با `topic_icon` state یکسان بود دست نمی‌زند، وگرنه با `editForumTopicIconByEmoji` ست و `topic_icon` را save می‌کند. برای غیر PR آیکون 🧪 است. `TOPIC_NOT_MODIFIED` = unchanged؛ خطاها در stderr و exit ۱.
 
 ---
 
