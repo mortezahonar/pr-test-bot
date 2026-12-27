@@ -1,0 +1,23 @@
+{
+    "pr": 49250,
+    "is_update": true,
+    "topic_name": "[#49250] - [6.2] افزودن ویرایشگر گردش کار (Workflow Editor) به نمایه راهنما (Help Index)",
+    "thread_id": 5403,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Herman Peeren\n\n<a href=\"https://github.com/HermanPeeren\">HermanPeeren</a>\n\n‏۶ دی ۱۴۰۵ — ساعت ۱۵:۳۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏متن <a href=\"https://guide.joomla.org/help-pages-references/workflows/workflow-editor\">صفحه راهنمای جدیدی که در راهنمای کاربر ایجاد کرده بودم</a> تنها از واژه Graph برای نشان دادن محل یافتن یک دکمه استفاده می‌کند: \n‏* در مرور گردش‌های کاری: \"دکمه موجود در ستون Graphِ گردش کار را انتخاب کنید.\"\n‏* برای مشاهده گذارهای بعدی ممکن برای یک مقاله: \"Graph View را در کنار مرحله گردش کار انتخاب کنید.\"\n\n‏من دیگر در بقیه آن متن از واژه 'graph' یا 'graphical' استفاده نکردم. اگر پیشنهادی برای بهبود آن متن راهنمای جدید دارید، خوشحال می‌شوم آن را تغییر دهم. اگر درخواست ادغام (Pull Request) <a href=\"https://github.com/joomla/joomla-cms/pull/49014\">#49014</a> ادغام شود، صفحه راهنما و اسکرین‌شات‌ها را نیز به‌روزرسانی خواهم کرد.\n\n‏همه چیز برای انتقال به صفحات راهنما در راهنمای جوملا (guide.joomla.org) آماده است. من <a href=\"https://help.joomla.org/proxy?keyref=Help62:Workflow\">صفحه راهنمای فعلی در docs.joomla.org</a> را به‌روزرسانی خواهم کرد، اما انتظار دارم که فقط برای مدت کوتاهی مورد استفاده قرار گیرد."
+        }
+    ],
+    "last_item_at": "2026-12-27T12:07:42Z",
+    "warnings": [],
+    "notification_message_id": 5425,
+    "process_message_ids": [
+        5426,
+        5427
+    ]
+}
