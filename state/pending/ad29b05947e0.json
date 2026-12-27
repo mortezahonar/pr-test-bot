@@ -1,0 +1,35 @@
+{
+    "pr": 49025,
+    "is_update": true,
+    "topic_name": "[#49025] - [6.3] شفاف‌سازی پیام تست ایمیل",
+    "thread_id": 4862,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏ادغام شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏بسته شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏برچسب «🟩 <mark><a href=\"https://t.me/Joomla_PR_test/3101/3704\">RTC</a></mark> 🟩» توسط <a href=\"https://github.com/joomla-cms-bot\">joomla-cms-bot</a> حذف شد"
+        },
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Roland Dalmulder\n\n<a href=\"https://github.com/roland-d\">roland-d</a>\n\n‏۶ دی ۱۴۰۵ — ساعت ۱۶:۳۷"
+        },
+        {
+            "kind": "message",
+            "text": "‏با تشکر از <a href=\"https://github.com/brianteeman\">@brianteeman</a> بابت این درخواست ادغام (Pull Request). با تشکر از <a href=\"https://github.com/exlemor\">@exlemor</a> ، <a href=\"https://github.com/mortezahonar\">@mortezahonar</a> ، <a href=\"https://github.com/TLWebdesign\">@TLWebdesign</a> برای تست."
+        }
+    ],
+    "last_item_at": "2026-12-27T13:07:33Z",
+    "warnings": [],
+    "notification_message_id": 5431,
+    "process_message_ids": [
+        5432,
+        5433
+    ]
+}
