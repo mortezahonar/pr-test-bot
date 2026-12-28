@@ -42,7 +42,7 @@
 | `scripts/edit_label_reference.php` | ویرایش دادهٔ label |
 | `scripts/edit_label_message.php` | ویرایش یک پیام label موجود و افزودن یک لینک به انتها |
 | `scripts/edit_existing_label_message.php` | ویرایش یک پیام label موجود با رنگ/مربع و رنگ فعلی از GitHub |
-| `src/TopicIcon.php` | انتخاب آیکون topic بر اساس merged/closed/RTC (۴ آیکون: 🧪/🔬/✅/🗂️) |
+| `src/TopicIcon.php` | انتخاب آیکون topic بر اساس merged/closed/RTC (۴ آیکون: 🧪/🔬/✅/📁) |
 | `scripts/update_topic_icons.php` | همگام‌سازی آیکون topicها با وضعیت PR (RTC/merged) |
 | `.github/workflows/edit-label-message.yml` | اجرای دستی ویرایش یک پیام label با افزودن لینک |
 | `.github/workflows/edit-existing-label-message.yml` | ویرایش پیام label با رنگ/مربع و رنگ فعلی از GitHub |
@@ -297,7 +297,7 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 
 ### `TopicIcon`
 
-- `TopicIcon::emoji(array $pull): string` اول `merged` را ✅ می‌گیرد؛ بعد `state === 'closed'` را 🗂️؛ بعد برچسب `RTC` را 🔬 و در غیر این صورت 🧪 را برمی‌گرداند. اولویت: merged ✅ > closed 🗂️ > RTC 🔬 > default 🧪. کلاً ۴ آیکون.
+- `TopicIcon::emoji(array $pull): string` اول `merged` را ✅ می‌گیرد؛ بعد `state === 'closed'` را 📁؛ بعد برچسب `RTC` را 🔬 و در غیر این صورت 🧪 را برمی‌گرداند. اولویت: merged ✅ > closed 📁 > RTC 🔬 > default 🧪. کلاً ۴ آیکون.
 - `syncTopicIcon` آیکون را فقط اگر با `topic_icon` state یکسان نبود ست می‌کند؛ `topic_not_modified` هم state را به‌روز می‌کند؛ خطا لاگ می‌شود.
 - Poll هر ۵ دقیقه آیکون topic را بر اساس وضعیت PR همگام‌سازی می‌کند. اگر آیکون تغییر کرد، notification هم فرستاده می‌شود.
 - همهٔ sendهای متنی/فوتو/topic/answer از `TelegramRateLimit` رد می‌شوند؛ `editForumTopic` بدون rate limit (دقیقاً طبق کد).
@@ -360,7 +360,7 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 - `fetch_shared_glossary.sh`: دریافت URL مشترک به مسیر داده‌شده.
 - `publish_label_reference.php`: `--update` پیام‌های موجود را با شناسهٔ URL ویرایش می‌کند (`topic_not_modified` نادیده)؛ `--summary` خلاصه؛ حالت عادی رکوردهای فاقد لینک را منتشر می‌کند.
 - `edit_label_reference.php`: ویرایش داده.
-- `update_topic_icons.php`: رکوردهای topic را می‌خواند؛ برای PR شماره را از key/URL می‌گیرد، PR را از GitHub می‌خواند و آیکون را با `TopicIcon` می‌سازد (merged ✅، closed 🗂️، RTC 🔬، غیر آن 🧪)؛ اگر با `topic_icon` state یکسان بود دست نمی‌زند، وگرنه با `editForumTopicIconByEmoji` ست و `topic_icon` را save می‌کند. برای غیر PR آیکون 🧪 است. `TOPIC_NOT_MODIFIED` = unchanged؛ خطاها در stderr و exit ۱.
+- `update_topic_icons.php`: رکوردهای topic را می‌خواند؛ برای PR شماره را از key/URL می‌گیرد، PR را از GitHub می‌خواند و آیکون را با `TopicIcon` می‌سازد (merged ✅، closed 📁، RTC 🔬، غیر آن 🧪)؛ اگر با `topic_icon` state یکسان بود دست نمی‌زند، وگرنه با `editForumTopicIconByEmoji` ست و `topic_icon` را save می‌کند. برای غیر PR آیکون 🧪 است. `TOPIC_NOT_MODIFIED` = unchanged؛ خطاها در stderr و exit ۱.
 
 ---
 
@@ -398,7 +398,7 @@ php bot.php --job ID              # یک pending job را مستقیم از stat
 فایل‌ها: `GitHubTargetUrlTest.php`، `PrJobExecutorTest.php`، `PrServiceInitialLinksTest.php`، `PrServiceLabelLinkTest.php`، `PrServiceLabelColorsTest.php`، `PrServiceTargetImageTest.php`، `TopicIconTest.php`، `TelegramMessageFormatterTest.php`، `TelegramRateLimitTest.php`، `TranslatorAiPolicyTest.php`، `TranslatorDocumentationTest.php`، `TranslatorFencedCodeTest.php`، `TranslatorPullRequestLinkTest.php`، `TranslatorRedCircleTest.php`، `TranslatorWhiteCheckMarkTest.php`، `TranslatorBlockQuoteTest.php`.
 
 - `PrJobExecutorTest` با fake `TelegramSender` و temp store: preview counts، checkpoint بعد از خطای photo، نگه‌داشتن pending، thread/sent/next_action و action `topic_icon` با emoji 🧪/🔬.
-- `TopicIconTest` اولویت merged ✅، RTC 🔬 و پیش‌فرض 🧪 را بررسی می‌کند.
+- `TopicIconTest` اولویت merged ✅، closed 📁، RTC 🔬 و پیش‌فرض 🧪 را بررسی می‌کند (۸ case).
 - `PrServiceLabelColorsTest` با reflection `eventMessage` برای `#000000`، `#0e8a16` و `#8b4513` دو مربع/<mark> و بدون inline background را بررسی می‌کند؛ `#8b4513` باید قهوهای باشد.
 - `TranslatorBlockQuoteTest` برای Markdown/HTML/تودرتو/فنس/تصویر درون نقل قول تست می‌شود.
 - `TranslatorFencedCodeTest` برای فنس Markdown و بلوک HTML `<pre>`، حفظ محتوا/خط خالی و شروع LRM خطوط کد تست می‌شود.
@@ -478,10 +478,11 @@ git diff --check
 ## ۱۸) وضعیت نهایی
 
 - main: patch label (`LabelColorIcon` + `coloredLabelLink` + mark/squares)، اسکریپت/workflow ویرایش نهایی (`edit_existing_label_message.php` + `edit-existing-label-message.yml` + `.github/label-edit.json`)، ابزار قدیمی append-link (`edit_label_message.php` + `edit-label-message.yml`)، تست‌ها (`PrServiceLabelColorsTest` + `TranslatorBlockQuoteTest` + بقیه)، `skill.md`، و workflowهای `bot`/`github-poll`/`php-tests` روی main. `github-poll` state را به main push می‌کند.
+- main: TopicIcon closed icon changed from 🗂️ to 📁 (issue #1, PR #2 merged); 🗂️ not in Telegram sticker set, 📁 is available. TopicIconTest updated.
 - main: بلوک‌های کد فنس و HTML `<pre>` در `Translator` atom می‌شوند و جهت‌دهی LRM/RLM در `Persian::rtl` رعایت می‌شود (`TranslatorFencedCodeTest`).
 - main: recovery ۴۹۰۰۶ با `--job` و یک‌بارمصور پیام کد ۵۰۴۲ با `scripts/fix_code_message.php` از `data/code_message.txt` (کد دقیق PR 49185، قالب‌بندی PSR-12) و `fix-code-message.request.json` (پرچم processed).
 - branch `docs/pr-test-bot-skill`: حذف شد (local و remote). محتوای unique آن (skill.md و اسکریپت/workflow قدیمی editor) روی main کپی شد؛ state/runtime و فایل‌های موقت test/image منتقل نشد.
 - کد core (`PrService`/`Translator`) در main بود؛ تفاوت دو-dot علاوه بر `skill.md` و اسکریپت/workflow قدیمی editor، حذف workflow/payload نهایی و تغییر trigger `php-tests` در برنچ بود. این تغییرات برنچ حذف شدند و نسخهٔ main (workflow/payload نهایی + trigger main) باقی ماند.
 - برای اعمال تغییر از patch/cherry-pick/کپی فایل استفاده شد، نه merge؛ workflow `php-tests` با trigger main می‌ماند (نسخهٔ برنچ آن trigger branch بود و کپی نشد).
 - اجرای لینک‌شدهٔ `51589496460` روی commit قدیمی (`e4a0469`) بوده؛ با `09a03c0` و `f377d85` pollها success شدند (`51591123233`, `51591936384`) و تکرار notify 49226 متوقف شد.
-- آیکون topic: برای topic جدید PR action `topic_icon` اضافه می‌شود؛ رویدادهای `pull_request` (اضافه/حذف RTC، ادغام، دوبارهٔ باز شدن) با `syncTopicIcon` آیکون را به‌روز می‌کنند؛ ✅ merged، 🔬 RTC، 🧪 سایر. topicهای موجود با `update_topic_icons` یک‌بار همگام می‌شوند. اجرای `a604e65` و تست `51604947141` سبز بود.
+- آیکون topic: برای topic جدید PR action `topic_icon` اضافه می‌شود؛ رویدادهای `pull_request` (اضافه/حذف RTC، ادغام، دوبارهٔ باز شدن) با `syncTopicIcon` آیکون را به‌روز می‌کنند؛ ✅ merged، 📁 closed، 🔬 RTC، 🧪 سایر. topicهای موجود با `update_topic_icons` یک‌بار همگام می‌شوند. اجرای `a604e65` و تست `51604947141` سبز بود.
