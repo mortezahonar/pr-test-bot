@@ -35,13 +35,18 @@ foreach ($stickers as $sticker) {
     }
 }
 
-$needed = ['🧪', '🔬', '✅', '🗂️'];
+$needed = ['🧪', '🔬', '✅', '🗂️', '📁', '📂', '📋', '🔒', '❌', '🚫', '⛔', '🔴', '🟡', '🟢', '🔵', '🟣', '⬛', '⬜'];
 foreach ($needed as $emoji) {
     if (isset($available[$emoji])) {
         fwrite(STDOUT, "OK: $emoji is available (id: {$available[$emoji]})\n");
     } else {
         fwrite(STDERR, "MISSING: $emoji is NOT in the sticker set\n");
     }
+}
+
+fwrite(STDOUT, "\nAll available emojis:\n");
+foreach (array_keys($available) as $emoji) {
+    fwrite(STDOUT, "  $emoji\n");
 }
 
 // Check topic state for 49077 (topic 3944).
