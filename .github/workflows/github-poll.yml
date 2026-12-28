@@ -63,9 +63,6 @@ jobs:
       - name: Poll GitHub topic changes
         run: php bot.php --poll-github
 
-      - name: Check topic icon stickers
-        run: php scripts/check_topic_icon.php
-
       - name: Persist state
         if: always()
         run: |
