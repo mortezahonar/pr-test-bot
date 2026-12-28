@@ -63,9 +63,6 @@ jobs:
       - name: Poll GitHub topic changes
         run: php bot.php --poll-github
 
-      - name: Create test topic
-        run: php scripts/create_test_topic.php
-
       - name: Persist state
         if: always()
         run: |
