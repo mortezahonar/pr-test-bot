@@ -1,0 +1,16 @@
+{
+    "pr": 48590,
+    "is_update": true,
+    "topic_name": "[#48590] - [6.2] نمایش دسته‌بندی (Category) راست‌به‌چپ (RTL) در لیست مقالات (Article List)",
+    "thread_id": 259,
+    "actions": [],
+    "last_item_at": null,
+    "warnings": [
+        "No new items."
+    ],
+    "notification_message_id": 5463,
+    "process_message_ids": [
+        5465,
+        5466
+    ]
+}
