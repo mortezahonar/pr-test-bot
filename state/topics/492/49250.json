@@ -11,7 +11,6 @@
         "topic_icon": "🧪",
         "tracker": "https://issues.joomla.org/tracker/joomla-cms/49250",
         "github": "https://github.com/joomla/joomla-cms/pull/49250",
-        "github_state": "open",
-        "notification_message_id": 5498
+        "github_state": "open"
     }
 }
