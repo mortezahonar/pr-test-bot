@@ -1,0 +1,23 @@
+{
+    "pr": 49006,
+    "is_update": true,
+    "topic_name": "[#49006] - [6.3] افزودن پیش‌نمایش‌های امن و قابل‌اشتراک‌گذاری برای مقالات و بررسی دسترسی‌پذیری [a11y]",
+    "thread_id": 3071,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "‏مشارکت‌کننده: Brian Teeman\n\n<a href=\"https://github.com/brianteeman\">brianteeman</a>\n\n‏۹ دی ۱۴۰۵ — ساعت ۱۹:۰۹"
+        },
+        {
+            "kind": "message",
+            "text": "<a href=\"https://github.com/TLWebdesign\">@TLWebdesign</a> من گام و کش (Cache) را تغییر دادم، بنابراین چیز دیگری برای تغییر وجود ندارد - آیا هست؟"
+        }
+    ],
+    "last_item_at": "2026-12-30T15:39:08Z",
+    "warnings": [],
+    "notification_message_id": 5535,
+    "process_message_ids": [
+        5536,
+        5537
+    ]
+}
