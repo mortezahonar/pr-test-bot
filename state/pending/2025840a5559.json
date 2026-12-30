@@ -23,5 +23,8 @@
     "process_message_ids": [
         5523,
         5524
-    ]
+    ],
+    "next_action": 2,
+    "sent": 2,
+    "photos": 0
 }
