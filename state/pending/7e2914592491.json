@@ -1,0 +1,23 @@
+{
+    "pr": 49242,
+    "is_update": true,
+    "topic_name": "[#49242] - [6.2] ارسال لینک‌ها به صفحات راهنمای ویکی از طریق پروکسی راهنما",
+    "thread_id": 5389,
+    "actions": [
+        {
+            "kind": "message",
+            "text": "Emmanuel Lemor\n\n<a href=\"https://github.com/exlemor\">exlemor</a>\n\n‏۹ دی ۱۴۰۵ — ساعت ۰۹:۴۳"
+        },
+        {
+            "kind": "message",
+            "text": "‏من این مورد ✅ را با موفقیت روی <a href=\"https://github.com/joomla/joomla-cms/commit/7d2e9c814d54149f9eab09a994ed604f712d5e13\">7d2e9c8</a> تست کردم.\n\n‏سلام <a href=\"https://github.com/HermanPeeren\">@HermanPeeren</a>، من این را با موفقیت تست کردم. متشکرم.\n‏―――――――――――――――――\n‏این دیدگاه با <a href=\"https://github.com/joomla/jissues\">برنامه J!Tracker</a> در <a href=\"https://issues.joomla.org/tracker/joomla-cms/49242\">issues.joomla.org/tracker/joomla-cms/49242</a> ایجاد شده است."
+        }
+    ],
+    "last_item_at": "2026-12-30T06:13:58Z",
+    "warnings": [],
+    "notification_message_id": 5509,
+    "process_message_ids": [
+        5510,
+        5511
+    ]
+}
